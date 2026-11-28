@@ -85,7 +85,7 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
   <nav class="top">
     <a href="index.html">首页</a>
     <a href="api.html">脚本 API</a>
-    <a href="https://my.feishu.cn/file/RS2QbD4YEo8KajxccQpcAxPE62d" target="_blank" rel="noopener">下载 APK</a>
+    <a href="https://my.feishu.cn/file/HO9yb17DIoxilqxuBSfcHXsN6So" target="_blank" rel="noopener">下载 APK v1.9.166</a>
   </nav>
 </div></header>
 
@@ -117,11 +117,12 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 <li><a href="#6">6. 调试建议</a></li>
 <li><a href="#7">7. 限制与后续</a></li>
 <li><a href="#8">8. 安全</a></li>
-<li><a href="#9-v19157">9. 内置插件与协议速查（v1.9.157）</a><ul>
+<li><a href="#9-v19157">9. 内置插件与协议速查（v1.9.163）</a><ul>
 <li><a href="#91-plugin_treasure_droppy-v220">9.1 天降宝箱（plugin_treasure_drop.py v2.2.0）</a></li>
 <li><a href="#92-plugin_minigame_ddppy-v100">9.2 星魂对对碰（plugin_minigame_ddp.py v1.0.0）</a></li>
-<li><a href="#93-plugin_forgepy-v220">9.3 锻造锤击（plugin_forge.py v2.2.0）</a></li>
+<li><a href="#93-plugin_forgepy-v220">9.3 锻造锤击（已移除，接口保留）</a></li>
 <li><a href="#94-vs">9.4 协议编号 vs 用途（易错）</a></li>
+<li><a href="#95-v19163">9.5 战魂殿攻打 &amp; 轮换副本（v1.9.163）</a></li>
 </ul>
 </li>
 </ul>
@@ -129,7 +130,7 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 </aside>
   <article><h1 id="09-api-v1">09 - 脚本 API 参考（v1）</h1>
 <blockquote>
-<p>适用版本：Android App <strong>1.9.1+</strong>（脚本宿主 API v1）<br />
+<p>适用版本：Android App <strong>1.9.166+</strong>（脚本宿主 API v1）<br />
 脚本目录：<code>/data/data/com.sjsj.bot/files/scripts/&lt;id&gt;/main.py</code><br />
 目的：让第三方脚本以“插件”方式复用 App 内<strong>已经登录</strong>的连接，不需要在脚本里再登录一次。</p>
 </blockquote>
@@ -1392,7 +1393,7 @@ def run(ctx):
 <li>只运行你信任的脚本；脚本导致的封号、回档、装备损失无法恢复。</li>
 </ul>
 <hr />
-<h2 id="9-v19157">9. 内置插件与协议速查（v1.9.157）</h2>
+<h2 id="9-v19157">9. 内置插件与协议速查（v1.9.163）</h2>
 <h3 id="91-plugin_treasure_droppy-v220">9.1 天降宝箱（<code>plugin_treasure_drop.py</code> v2.2.0）</h3>
 <ul>
 <li>前置：新桃源村（<code>ctx.gs.login_mode == 1</code>）；<code>login_mode == 0</code> 时提示退出，<code>2</code>（未知）时继续以 801 下发为准。</li>
@@ -1411,11 +1412,11 @@ def run(ctx):
 <li><code>8273 ret</code>：0=成功、1=物品不存在、2=积分不足、3=已达最大兑换次数、4=背包已满。</li>
 <li>脚本会在今日积分已满时自动跳过上报，直接兑换。</li>
 </ul>
-<h3 id="93-plugin_forgepy-v220">9.3 锻造锤击（<code>plugin_forge.py</code> v2.2.0）</h3>
+<h3 id="93-plugin_forgepy-v220">9.3 锻造锤击（已移除，接口保留）</h3>
 <ul>
-<li>协议：<code>30902→30903</code> 查询、<code>30992(hit)</code>→<code>30993</code> 锤击。</li>
-<li><code>hit</code> 由客户端计算，脚本固定上报 <code>hit=1</code>（完美命中）。</li>
-<li><code>30903</code> 尾部：<code>short duanZaoCount</code>（-1 归一化为 0）+ <code>int duanzaoEndTime</code>（0=无冷却）。</li>
+<li>v1.9.163 起删除内置插件 <code>plugin_forge.py</code>（无双孙尚香·锻造武器），新装与升级都会被清理，不再出现在脚本列表。</li>
+<li>协议 <code>30902→30903</code> 查询、<code>30992(hit)→30993</code> 锤击与 <code>stage/forge_handler.py</code> 全部保留，下次官方活动可直接复用。</li>
+<li>原实现：<code>hit</code> 由客户端计算，脚本固定上报 <code>hit=1</code>（完美命中）；<code>30903</code> 尾部：<code>short duanZaoCount</code>（-1 归一化为 0）+ <code>int duanzaoEndTime</code>（0=无冷却）。</li>
 </ul>
 <h3 id="94-vs">9.4 协议编号 vs 用途（易错）</h3>
 <table>
@@ -1443,9 +1444,23 @@ def run(ctx):
 <td>无读条</td>
 </tr>
 </tbody>
-</table></article>
+</table>
+<h3 id="95-v19163">9.5 战魂殿攻打 &amp; 轮换副本（v1.9.163）</h3>
+<ul>
+<li>战魂殿：<code>5419</code> 直连进入（前置 <code>8344</code> 拉武魂 → <code>5425</code> 选武魂 → 间隔 150ms → <code>5419</code>）。</li>
+<li>开放接口：<code>list_hunter_souls()</code>（武魂列表）、<code>start_hunter(style, sn, hit_all, resource, times)</code>（<code>times</code> 1~99 连刷行酒令）、<code>stop_hunter()</code>。</li>
+<li>轮换副本：登录后发 <code>5513</code> → 回 <code>5514</code> 两个 int：第 1 个=兵贵神速（700001~700007 组），第 2 个=秣马厉兵（710001~710007 组）。</li>
+<li>PVE 卡只显示当前轮换副本，其余隐藏；副本 ID 输入框锁定，开始时会强制使用当前轮换 ID；每次登录只请求一次 5513。</li>
+</ul>
+<h3 id="96-v19164">9.6 煮酒 9003 / 9013 字段单位（v1.9.164 修正）</h3>
+<ul>
+<li><code>9003 int progress, int rewardStatus, int rewardTime</code>：<code>progress</code> 是本轮煮酒结束的<strong>绝对时间戳</strong>，不是百分比；客户端按 <code>(180-(progress-now))/180*100</code> 显示进度；<code>rewardStatus=1</code> 时显示 <code>rewardTime-now</code> 倒计时。</li>
+<li><code>9013 int toastStatus, int toastProgress, int myToastValue, int toastTime, int toastRewardStatus</code>：<code>toastTime</code> 是财神离开的绝对时间戳；<code>toastProgress</code> 单位 0.01%，显示时除以 100。</li>
+<li><code>9016 int 酒道具ID</code>（22001~22004）→ <code>9017 int ret, itemId, progress, myToastValue</code>；ret：0 成功 / 1 道具不足 / 2 活动未开启。</li>
+<li>状态字典不要命名为 <code>self.toast</code>，会覆盖同名方法（v1.9.164 改为 <code>self.toast_info</code>）。</li>
+</ul></article>
 </div></div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.157 · 脚本 API 参考 · 文档随版本更新</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.166 · 脚本 API 参考 · 文档随版本更新</div></footer>
 </body>
 </html>

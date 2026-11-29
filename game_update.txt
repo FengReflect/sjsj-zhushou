@@ -1,0 +1,8 @@
+app=15
+swf=2.379.0.143824
+res=2026112717
+apk=
+file=sj_include_plain.swf|https://fengreflect.github.io/sjsj-zhushou/game/sj_include_plain.swf
+file=main_plain.swf|https://fengreflect.github.io/sjsj-zhushou/game/main_plain.swf
+file=sj_code_plain.swf|https://fengreflect.github.io/sjsj-zhushou/game/sj_code_plain.swf
+file=sj_activity_plain.swf|https://fengreflect.github.io/sjsj-zhushou/game/sj_activity_plain.swf

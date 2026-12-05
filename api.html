@@ -55,6 +55,7 @@ aside.toc a:hover{color:var(--text);background:var(--card);text-decoration:none}
 article h1{font-size:30px;margin:0 0 18px;letter-spacing:-.4px}
 article h2{font-size:21px;margin:38px 0 14px;padding-top:6px;border-top:1px solid var(--stroke);padding-top:18px}
 article h3{font-size:16.5px;margin:26px 0 10px;color:var(--accent)}
+article h2,article h3{scroll-margin-top:84px}
 article p{color:#cfd9e8;font-size:14.5px}
 article li{color:#cfd9e8;font-size:14.5px}
 article strong{color:var(--text)}
@@ -71,10 +72,13 @@ article blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--a
   background:var(--card);border-radius:0 10px 10px 0;color:var(--dim)}
 article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 @media(max-width:900px){
+  header.top .wrap{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
+  nav.top{width:100%;margin-left:0;gap:8px 16px;flex-wrap:wrap;line-height:1.5}
   .layout{grid-template-columns:1fr;gap:18px}
   aside.toc{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--stroke);
     padding:0 0 14px}
   article h2{border-top:none;padding-top:0}
+  article h2,article h3{scroll-margin-top:130px}
   .hero h1{font-size:28px}
 }
 </style>
@@ -84,8 +88,10 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
   <div class="brand">神将世界<span>助手</span></div>
   <nav class="top">
     <a href="index.html">首页</a>
+    <a href="help.html">使用帮助</a>
     <a href="api.html">脚本 API</a>
-    <a href="https://my.feishu.cn/file/HO9yb17DIoxilqxuBSfcHXsN6So" target="_blank" rel="noopener">下载 APK v1.9.166</a>
+    <a href="index.html#changelog">更新日志</a>
+    <a href="https://fcn6jrwjwn46.feishu.cn/file/IZG6b21ABoS6Hoxg8sLcV4wy6Qd" target="_blank" rel="noopener">下载 APK v1.9.223</a>
   </nav>
 </div></header>
 
@@ -107,6 +113,8 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 <li><a href="#34">3.4 战斗与数据</a></li>
 <li><a href="#341">3.4.1 异兽营 / 孵蛋</a></li>
 <li><a href="#342">3.4.2 煮酒答题</a></li>
+<li><a href="#343">3.4.3 篝火品酒 / 财神敬酒</a></li>
+<li><a href="#344">3.4.4 神秘商店</a></li>
 <li><a href="#35">3.5 已登录对象（高级）</a></li>
 <li><a href="#36">3.6 原始协议（危险）</a></li>
 <li><a href="#37-v19157">3.7 协议级开放接口（v1.9.157 新增）</a></li>
@@ -130,7 +138,7 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 </aside>
   <article><h1 id="09-api-v1">09 - 脚本 API 参考（v1）</h1>
 <blockquote>
-<p>适用版本：Android App <strong>1.9.166+</strong>（脚本宿主 API v1）<br />
+<p>适用版本：Android App <strong>1.9.166+</strong>（脚本宿主 API v1；本文档核对至 <strong>v1.9.223</strong>）<br />
 脚本目录：<code>/data/data/com.sjsj.bot/files/scripts/&lt;id&gt;/main.py</code><br />
 目的：让第三方脚本以“插件”方式复用 App 内<strong>已经登录</strong>的连接，不需要在脚本里再登录一次。</p>
 </blockquote>
@@ -1006,6 +1014,83 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 </tbody>
 </table>
 <p>节奏要点：答完后需<strong>主动再发一次 9006</strong> 才会推进到下一题（约 2~3 秒）；只在 <code>answerStatus=2</code> 或 <code>selectAnswerIndex&gt;0</code> 时学习答案，未作答时 <code>sel=0/ans=0</code> 不能学。</p>
+<h3 id="343">3.4.3 篝火品酒 / 财神敬酒</h3>
+<p>品酒状态来自服务器 9002 / 9003 / 9005 被动包。App 解析到活动已开启、奖励可领取且未达到每日上限时，会自动领取奖励；重复状态包不会并发或频繁重复请求。脚本通常只需读取状态，不必编写领取循环。</p>
+<table>
+<thead>
+<tr><th>接口</th><th>返回</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ctx.bonfire_drink()</code></td><td><code>dict</code></td><td>最近一次品酒状态快照；<strong>不主动发送查询</strong></td></tr>
+<tr><td><code>ctx.bonfire_drink_claim(timeout=8)</code></td><td><code>dict</code>/<code>None</code></td><td>手动领取品酒奖励（9004 → 9005）；成功活力 +10，每日最多 8 次</td></tr>
+<tr><td><code>ctx.bonfire_toast_state(timeout=6)</code></td><td><code>dict</code>/<code>None</code></td><td>主动查询财神敬酒状态（9012 → 9013）</td></tr>
+<tr><td><code>ctx.bonfire_toast(wine, timeout=6)</code></td><td><code>dict</code>/<code>None</code></td><td>消耗对应酒道具敬酒（9016 → 9017）；<code>wine</code> 只能取 <code>22001~22004</code></td></tr>
+<tr><td><code>ctx.bonfire_toast_claim(timeout=8)</code></td><td><code>dict</code>/<code>None</code></td><td>领取财神敬酒奖励（9014 → 9015）</td></tr>
+</tbody>
+</table>
+<p><code>bonfire_drink()</code> 常用字段：<code>open</code>（活动是否开启）、<code>rewardCount</code>（已领次数）、<code>progress</code>（品酒进度）、<code>rewardStatus</code>（<code>1</code> 表示可领取）、<code>rewardTime</code>（奖励时间）。<code>bonfire_toast_state()</code> 返回 <code>toastStatus</code>、<code>toastProgress</code>、<code>myToastValue</code>、<code>toastTime</code>、<code>toastRewardStatus</code> 等字段。</p>
+<pre><code class="language-python">drink = ctx.bonfire_drink()
+ctx.log("品酒进度 %s，已领取 %s/8" % (
+    drink.get("progress"), drink.get("rewardCount", 0)))
+
+# 通常由 App 自动领取；仅需要主动补领时调用：
+# result = ctx.bonfire_drink_claim()
+
+toast = ctx.bonfire_toast_state()
+if toast:
+    ctx.log("敬酒进度：%s" % toast.get("toastProgress"))
+
+# 确认要消耗酒道具后再调用：
+# ctx.bonfire_toast(22001)
+</code></pre>
+<blockquote><p><code>bonfire_drink()</code> 读取的是缓存快照，刚登录时可能尚无数据；高频调用不会促使服务器更新状态。主动操作超时返回 <code>None</code>，无效酒道具 ID 会抛出 <code>ValueError</code>。</p></blockquote>
+<h3 id="344">3.4.4 神秘商店</h3>
+<p>查看商品、补券刷新和购买商品均复用 App 当前登录连接。<strong>刷新与购买会实际消耗刷新券或银两</strong>，脚本应先展示商品与费用，再由用户确认。</p>
+<table>
+<thead>
+<tr><th>接口</th><th>返回</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ctx.shop_view(timeout=8)</code></td><td><code>dict</code></td><td>重新获取商店，返回商品、银两、刷新券和倒计时</td></tr>
+<tr><td><code>ctx.shop_refresh(timeout=8)</code></td><td><code>dict</code></td><td>刷新商品；券不足时先按 <strong>200 银两/张</strong>购买所缺数量（商城序号 <code>429</code>），再刷新</td></tr>
+<tr><td><code>ctx.shop_buy(ui_index, timeout=8)</code></td><td><code>dict</code></td><td>购买指定商品；<code>ui_index</code> 必须传商品的 <code>ui</code> 字段（从 1 开始），不是数组下标</td></tr>
+</tbody>
+</table>
+<p><code>shop_view()</code> 主要返回字段：</p>
+<table>
+<thead>
+<tr><th>字段</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ok</code> / <code>msg</code></td><td>操作是否成功 / 提示文本</td></tr>
+<tr><td><code>money</code></td><td>当前银两；未知时为 <code>-1</code></td></tr>
+<tr><td><code>scroll</code></td><td>当前刷新券数量</td></tr>
+<tr><td><code>refreshCount</code></td><td>已刷新次数</td></tr>
+<tr><td><code>staticNeed</code></td><td>本次刷新所需刷新券总数</td></tr>
+<tr><td><code>need</code></td><td>当前还需补购的刷新券数量</td></tr>
+<tr><td><code>couponPrice</code></td><td>每张刷新券价格，当前为 <code>200</code> 银两</td></tr>
+<tr><td><code>tick</code></td><td>距下次固定刷新的倒计时文本</td></tr>
+<tr><td><code>items</code></td><td>商品列表；每项含 <code>ui</code>、<code>configId</code>、<code>name</code>、<code>num</code>、<code>price</code>、<code>resType</code>、<code>resName</code>、<code>treasure</code>、<code>buyed</code></td></tr>
+</tbody>
+</table>
+<p><code>shop_refresh()</code> 的结果还包含 <code>bought</code>（本次补购券数）、<code>cost</code>（补购花费银两）和 <code>refreshCount</code>。若补购成功但刷新失败，也会返回已产生的 <code>bought</code> 与 <code>cost</code>。</p>
+<pre><code class="language-python">shop = ctx.shop_view()
+if not shop.get("ok"):
+    ctx.log(shop.get("msg", "读取商店失败"))
+else:
+    ctx.log("银两 %s，刷新券 %s，还需补购 %s 张" % (
+        shop.get("money"), shop.get("scroll"), shop.get("need")))
+    items = shop.get("items") or []
+    if items:
+        first = items[0]
+        ctx.log("首件商品 ui=%s：%s" % (first["ui"], first.get("name")))
+        # 确认商品和价格后，使用 ui，而不是列表下标 0：
+        # result = ctx.shop_buy(first["ui"])
+
+    # 确认愿意补购所缺刷新券并刷新后再执行：
+    # result = ctx.shop_refresh()
+    # ctx.log(result.get("msg"))
+</code></pre>
 <h3 id="35">3.5 已登录对象（高级）</h3>
 <table>
 <thead>
@@ -1461,6 +1546,6 @@ def run(ctx):
 </ul></article>
 </div></div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.166 · 脚本 API 参考 · 文档随版本更新</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.223 · <a href="help.html">使用帮助</a> · <a href="index.html#changelog">更新日志</a> · 脚本 API 参考</div></footer>
 </body>
 </html>

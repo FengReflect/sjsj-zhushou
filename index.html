@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>神将世界助手 · 脚本 API 开放文档</title>
+<title>神将世界助手 · 自动副本与日常任务</title>
 <style>
 :root{
   --bg:#0b111c; --bg2:#111a29; --card:#16202f; --card2:#1d2a3f;
   --stroke:#26354d; --text:#e9eff9; --dim:#8fa0ba; --accent:#4fc3f7; --ok:#4ade80;
 }
 *{box-sizing:border-box}
+html{scroll-padding-top:84px}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;line-height:1.75}
@@ -41,7 +42,26 @@ nav.top a:hover{color:var(--accent)}
 .card h3{margin:0 0 8px;font-size:15px;color:var(--text)}
 .card p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.7}
 .card .k{color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.section-title{font-size:20px;margin:10px 0 6px}
+.section-sub{color:var(--dim);font-size:13px;margin:0 0 18px}
+.changelog{margin:0 0 60px;padding:0;list-style:none}
+.changelog li{background:var(--card);border:1px solid var(--stroke);border-radius:14px;
+  padding:16px 20px;margin-bottom:12px}
+.changelog .ver{color:var(--accent);font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.changelog .date{color:var(--dim);font-size:12px;margin-left:10px}
+.changelog ul{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:13.5px}
 footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);font-size:12.5px;text-align:center}
+.meta{overflow-wrap:anywhere}
+@media(max-width:760px){
+  html{scroll-padding-top:130px}
+  header.top .wrap{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
+  nav.top{width:100%;margin-left:0;gap:8px 16px;flex-wrap:wrap;line-height:1.5}
+  .hero{padding:44px 0 30px}
+  .hero h1{font-size:30px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:42px}
+  .card{padding:16px}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -49,32 +69,77 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <div class="brand">神将世界<span>助手</span></div>
   <nav class="top">
     <a href="index.html">首页</a>
+    <a href="help.html">使用帮助</a>
     <a href="api.html">脚本 API</a>
-    <a href="https://my.feishu.cn/file/HO9yb17DIoxilqxuBSfcHXsN6So" target="_blank" rel="noopener">下载 APK v1.9.166</a>
+    <a href="#changelog">更新日志</a>
+    <a href="https://fcn6jrwjwn46.feishu.cn/file/IZG6b21ABoS6Hoxg8sLcV4wy6Qd" target="_blank" rel="noopener">下载 APK v1.9.223</a>
   </nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">v1.9.166 · Android · Python 内核</div>
-  <h1>神将世界助手<br><em>脚本 API 开放文档</em></h1>
-  <p>协议级脚本接口，插件由开发者自己写：收包监听、自定义发包、编解码、等待与自动应答，进副本、放技能、点活动都能自己封装。</p>
+  <div class="badge">v1.9.223 · Android · 2026-12-05</div>
+  <h1>神将世界助手<br><em>自动副本，轻松日常</em></h1>
+  <p>副本、活动、定时任务，一个助手搞定。</p>
   <div class="actions">
-    <a class="btn" href="https://my.feishu.cn/file/HO9yb17DIoxilqxuBSfcHXsN6So" target="_blank" rel="noopener">下载 APK（v1.9.166 最新发布版）</a>
-    <a class="btn ghost" href="api.html">查看脚本 API 文档</a>
+    <a class="btn" href="https://fcn6jrwjwn46.feishu.cn/file/IZG6b21ABoS6Hoxg8sLcV4wy6Qd" target="_blank" rel="noopener">下载最新版 v1.9.223</a>
+    <a class="btn ghost" href="help.html">查看使用帮助</a>
+    <a class="btn ghost" href="api.html">脚本 API</a>
   </div>
-  <div class="meta">APK 28.90 MB · 建议 Android 8.0 及以上 · 安装包托管在飞书云盘，下载最新版覆盖安装即可</div>
+  <div class="meta">APK 32.03 MB · Android 8.0 及以上<br>SHA256 C643391CE27B21F6117C4531E0ECBD27634AF0FD39A00D21F888659CCC69A3DD</div>
+  <div class="meta">飞书如要求登录，请按页面提示登录后下载；覆盖安装即可。若文件名变成 <b>.apk.1</b>，重命名为 <b>.apk</b> 再安装。</div>
 </div></section>
 
 <div class="wrap">
   <div class="grid">
-    <div class="card"><h3>协议级原语</h3><p><span class="k">ctx.listen / ctx.send_fields / ctx.request</span>，收到指定协议或字节段就回调，也可以直接按字段发包。</p></div>
-    <div class="card"><h3>AS3 风格编解码</h3><p><span class="k">ctx.writer() / ctx.reader()</span> 小端读写，<span class="k">writeUTF</span> 为 ushort 长度 + UTF-8，与客户端 ByteArray 一致。</p></div>
-    <div class="card"><h3>状态与节奏</h3><p><span class="k">wait / wait_any / sleep_jitter / save_state</span>，脚本级 JSON 持久化，随机抖动降低机械特征。</p></div>
-    <div class="card"><h3>内置脚本</h3><p>天降宝箱 v2.2.0、星魂对对碰 v1.0.0 等，均可作为插件写法示例参考。</p></div>
-    <div class="card"><h3>安装说明</h3><p>若下载后文件名变成 <span class="k">.apk.1</span>，重命名为 <span class="k">.apk</span> 再安装；系统需允许「未知来源」安装。</p></div>
+    <div class="card"><h3>自动副本</h3><p>选副本，自动打。</p></div>
+    <div class="card"><h3>定时任务</h3><p>到点执行，不用守。</p></div>
+    <div class="card"><h3>抓器灵</h3><p>选品质，抓满即停。</p></div>
+    <div class="card"><h3>煮酒答题</h3><p>自动答题，品酒自动领。</p></div>
+    <div class="card"><h3>神秘商店</h3><p>查商品，补券刷新。</p></div>
+    <div class="card"><h3>自定义脚本</h3><p>导入 Python，扩展玩法。</p></div>
   </div>
+
+  <h2 class="section-title" id="changelog">更新日志</h2>
+  <p class="section-sub">最近几个版本的主要变化（只列与使用体验相关的部分）。</p>
+  <ul class="changelog">
+    <li>
+      <span class="ver">v1.9.211 ~ v1.9.223</span><span class="date">2026-12-05</span>
+      <ul>
+        <li>副本走位按当前地图真实尺寸计算边界，不再依赖固定坐标。</li>
+        <li>修复特殊模式清场与结算流程，并优化关羽日志节流和零进展退避，降低刷屏与卡顿风险。</li>
+        <li>秣马厉兵异常或零击杀时不再冒险自动重登，避免奖励次数损失。</li>
+        <li>普通副本关羽采用 10 秒领域上报节奏，减少提前收刀。</li>
+        <li>神秘商店支持「购买刷新券并刷新商店」：券不足时按 200 银两/张补购所需数量，再自动刷新。</li>
+        <li>品酒奖励可领取时自动领取，无需反复打开个人面板手动操作。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">v1.9.210</span><span class="date">2026-12-04</span>
+      <ul>
+        <li>背包 1068 解析改为「扫描优先」：不再因武魂球变长尾段解析失败而整包中断，彻底消除反复刷屏的 <span class="k">1068 越界</span> 报错。</li>
+        <li>背包条目完整恢复（实测 6 包共 1151 件），活力果等道具可稳定查到，不再出现「900 多个活力果却判断没有」。</li>
+        <li>链式解析降级为兜底，并增加 key 格式与头部字段校验，避免把二进制尾段误当成背包记录。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">v1.9.207 ~ v1.9.209</span><span class="date">2026-12-03 ~ 12-04</span>
+      <ul>
+        <li>活力不足自动使用活力果：按优先级依次尝试活力果、活力果（5 天）、活力药剂，某个不可用会自动换下一个。</li>
+        <li>副本建房失败时显示服务器返回的提示文本（542），不再只显示「建房无响应」。</li>
+        <li>三种打法（无双关羽 / 无双赵云 / 界鲁肃）走门逻辑统一；「直接传送门」改为置位 + 门口细网格探测，被 5587 拒绝时立即回退。</li>
+        <li>秣马厉兵补给关空等缩短，整体耗时明显下降。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">特殊模式：兵贵神速 / 秣马厉兵</span><span class="date">近期实测</span>
+      <ul>
+        <li>按当天服务器轮换自动匹配副本 ID；波次预热、塔防追怪、补给关打桶等流程持续优化。</li>
+        <li>实测：无双关羽 · 兵贵神速 700004，42 杀、Boss 1/1，477s 通关。</li>
+      </ul>
+    </li>
+  </ul>
 </div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.166 · 脚本 API 参考 · 文档随版本更新</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.223 · <a href="help.html">使用帮助</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
 </body>
 </html>

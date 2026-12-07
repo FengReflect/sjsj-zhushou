@@ -91,7 +91,7 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
     <a href="help.html">使用帮助</a>
     <a href="api.html">脚本 API</a>
     <a href="index.html#changelog">更新日志</a>
-    <a href="https://fcn6jrwjwn46.feishu.cn/file/IZG6b21ABoS6Hoxg8sLcV4wy6Qd" target="_blank" rel="noopener">下载 APK v1.9.223</a>
+    <a href="https://my.feishu.cn/file/ZRkhbU6InoI8aUx5293cVD7A6cc" target="_blank" rel="noopener">下载 APK v1.9.231</a>
   </nav>
 </div></header>
 
@@ -138,7 +138,7 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 </aside>
   <article><h1 id="09-api-v1">09 - 脚本 API 参考（v1）</h1>
 <blockquote>
-<p>适用版本：Android App <strong>1.9.166+</strong>（脚本宿主 API v1；本文档核对至 <strong>v1.9.223</strong>）<br />
+<p>适用版本：Android App <strong>1.9.166+</strong>（脚本宿主 API v1；本文档核对至 <strong>v1.9.231</strong>）<br />
 脚本目录：<code>/data/data/com.sjsj.bot/files/scripts/&lt;id&gt;/main.py</code><br />
 目的：让第三方脚本以“插件”方式复用 App 内<strong>已经登录</strong>的连接，不需要在脚本里再登录一次。</p>
 </blockquote>
@@ -562,7 +562,7 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
 </tr>
 <tr>
 <td><code>ctx.bag(timeout=10)</code></td>
-<td>刷新背包，返回 <code>list[dict]</code>，每条带 <code>name</code>（本地名称映射）</td>
+<td>刷新背包，返回 <code>list[dict]</code>，每条带 <code>name</code>（本地名称映射）；武魂异宝（<code>type=5</code>）额外带 <code>treasureLevel</code>、<code>treasureEquip</code></td>
 </tr>
 <tr>
 <td><code>ctx.bag_use(index, timeout=6)</code></td>
@@ -1546,6 +1546,6 @@ def run(ctx):
 </ul></article>
 </div></div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.223 · <a href="help.html">使用帮助</a> · <a href="index.html#changelog">更新日志</a> · 脚本 API 参考</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.231 · <a href="help.html">使用帮助</a> · <a href="index.html#changelog">更新日志</a> · 脚本 API 参考</div></footer>
 </body>
 </html>

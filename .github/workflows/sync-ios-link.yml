@@ -45,7 +45,7 @@ jobs:
 
           def clean(raw):
               u = raw.replace("\\/", "/").strip()
-              u = u.strip("\"'"),)
+              u = u.strip("\"'")
               u = u.rstrip("),.;:'\"，。）】")
               return u
 

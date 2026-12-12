@@ -1,7 +1,8 @@
 name: sync-ios-link
 
-# 自动读取腾讯网盘分享链里的下载链接，写入站点同源的 ios_link.txt，
-# 让 download.html 能直接跳到飞书安装包，而不是打开网盘页面。
+# 读取腾讯网盘分享链里的下载链接，写入站点同源的 ios_link.txt，
+# 让 download.html 直接跳到飞书安装包，而不是打开网盘页面。
+# 只接受含 feishu 的链接；解析失败时保留原值，绝不写入图片/无效地址。
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -16,31 +17,72 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch sharechain content
+      - name: Resolve sharechain link
         run: |
           python3 - <<'PY'
           import re
           import urllib.request
 
-          url = "https://sharechain.qq.com/75572fc7e2865e5540cfd0b7586491f3"
-          req = urllib.request.Request(url, headers={
-              "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-                            "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
-              "Accept": "text/html,application/xhtml+xml",
-          })
-          html = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+          SHARE = "https://sharechain.qq.com/75572fc7e2865e5540cfd0b7586491f3"
+          UAS = [
+              ("desktop",
+               "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+               "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"),
+              ("mobile",
+               "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+               "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"),
+              ("plain", "Mozilla/5.0"),
+          ]
+          BAD_EXT = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".ico", ".css", ".js")
+
+          def fetch(ua):
+              req = urllib.request.Request(SHARE, headers={
+                  "User-Agent": ua,
+                  "Referer": "https://sharechain.qq.com/",
+                  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              })
+              return urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+
+          def clean(raw):
+              u = raw.replace("\\/", "/").strip()
+              u = u.strip("\"'"),)
+              u = u.rstrip("),.;:'\"，。）】")
+              return u
+
+          def pick(html):
+              cands = []
+              m = re.search(r'"brief"\s*:\s*"([^"]+)"', html)
+              if m:
+                  cands.append(m.group(1))
+              cands.extend(re.findall(r'https?://[^\s"\'<>\\]+', html))
+              for c in cands:
+                  u = clean(c)
+                  if not u.startswith("http"):
+                      continue
+                  if "feishu" not in u.lower():
+                      continue
+                  if u.lower().split("?")[0].endswith(BAD_EXT):
+                      continue
+                  return u
+              return ""
+
           link = ""
-          m = re.search(r'"brief"\s*:\s*"([^"]+)"', html)
-          if m:
-              link = m.group(1).replace("\\/", "/")
-          if not link.startswith("http"):
-              m = re.search(r'https?://[^\s"<>\\]+', html)
-              link = m.group(0) if m else ""
-          print("resolved:", link)
-          if link.startswith("http"):
+          for name, ua in UAS:
+              try:
+                  html = fetch(ua)
+              except Exception as exc:
+                  print("fetch-fail[%s]: %s" % (name, exc))
+                  continue
+              link = pick(html)
+              print("try[%s] html_len=%d resolved=%r" % (name, len(html), link))
+              if link:
+                  break
+
+          if link:
               open("ios_link.txt", "w", encoding="utf-8").write(link + "\n")
+              print("写入 ios_link.txt:", link)
           else:
-              raise SystemExit("no link found in sharechain page")
+              print("未解析到飞书链接，保留 ios_link.txt 原值")
           PY
 
       - name: Commit if changed

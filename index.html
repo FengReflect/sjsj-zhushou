@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">v1.9.233+ · Android / iOS · 2026-12-12</div>
+  <div class="badge">v1.9.248 · Android / iOS · 2026-12-13</div>
   <h1>神将世界助手<br><em>自动副本，轻松日常</em></h1>
   <p>副本、活动、定时任务，一个助手搞定。</p>
   <div class="actions">
@@ -104,6 +104,28 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <h2 class="section-title" id="changelog">更新日志</h2>
   <p class="section-sub">最近几个版本的主要变化（只列与使用体验相关的部分）。</p>
   <ul class="changelog">
+    <li>
+      <span class="ver">v1.9.242 ~ v1.9.248</span><span class="date">2026-12-13</span>
+      <ul>
+        <li><b>赵云 · 施法确认窗口 1.5s → 8s</b>：原来服务器确认包（1305）晚到 4~10 秒就被判「施法被拒」，一刀白扔还白扣内力；现在按包内 x/y 精确认领本刀子弹，迟到也能救回。实测同一关 16 刀里 5 刀被救回、真被拒仅 2 次，184s 通关 61 杀（改前内力耗尽卡死）。</li>
+        <li>被拒退避不再雪崩：等待期间确认包到达即把连续被拒计数归零，但仍等满本轮退避再开火（避免 CD 未转好硬开火反而更慢）。</li>
+        <li><b>秣马厉兵提速</b>：走门后不再空等自动切图，撞门确认 0.5s 未切就立刻发过图包，过图从 6~11s 降到 1.5~2.6s，无双关羽整关 <span class="k">124s → 87s</span>。</li>
+        <li>兵贵神速修复卡关：场上「陷阱印记 / 陷阱水墙」被当成活怪反复战斗上报，导致服务器丢弃后续施法包、残怪死循环；现已跳过这类机关实体，关羽 / 赵云 / 界·鲁肃三武魂 700001 全部 62/62 通关。</li>
+        <li>副本排队节流：排队项之间加 3s 间隔（失败 12s），次数用尽时不再连续建房被踢线；某项失败会熔断同副本剩余项，排队中也禁用「0 击杀自动重登」。</li>
+        <li>界·鲁肃 71025 站位回退为质心 / 怪群左下角（站门口会让左侧怪出攻击盒，出现「存活 8 只 0 命中」软锁）；<span class="k">71025 之后走 71026 还是 71027 由服务器进图决定</span>，客户端无法干预，走 71026 只是多打一张图，属正常。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">v1.9.233 ~ v1.9.241</span><span class="date">2026-12-11 ~ 12-12</span>
+      <ul>
+        <li>背包扩展续费对齐游戏规则：剩余 6 天以下才能续费，≥7 天直接提示不可续费，并显示两种扩展的剩余天数与能量余额。</li>
+        <li>个人面板新增「检测手机端游戏更新」：直接拉起游戏客户端（带账号锁定参数）完成更新，不用手动找安装包。</li>
+        <li>抓器灵支持按品质单独计数：某个品质抓取失败达到上限只切换该品质，不影响其它品质继续抓。</li>
+        <li>副本页新增「副本排队」：可添加 / 编辑 / 删除 / 清空排队项，按顺序自动开打（结果记录到日志）。</li>
+        <li>活动大副本自动展开：按服务器配置把「大副本」拆成三级小关卡，选关自动填副本 ID，活动页不再空白。</li>
+        <li>新增脚本「分解心法」：可批量分解闲置心法，与「学习 / 替换 / 强化」配套使用。</li>
+      </ul>
+    </li>
     <li>
       <span class="ver">2026-12-12</span><span class="date">下载方式</span>
       <ul>
@@ -184,6 +206,6 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   </ul>
 </div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.233+ · <a href="help.html">使用帮助</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.248 · <a href="help.html">使用帮助</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
 </body>
 </html>

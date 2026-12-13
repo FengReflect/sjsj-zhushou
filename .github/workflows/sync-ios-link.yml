@@ -23,7 +23,7 @@ jobs:
           import re
           import urllib.request
 
-          SHARE = "https://sharechain.qq.com/75572fc7e2865e5540cfd0b7586491f3"
+          SHARE = "https://sharechain.qq.com/75572fc7e2865e5540cfd0b7586491f3?qq_aio_chat_type=2"
           UAS = [
               ("desktop",
                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

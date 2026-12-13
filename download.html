@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>获取最新安装包 · 神将世界助手</title>
+<!-- 作者：风兮 -->
 <style>
   :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e8ecf4;--sub:#9aa4b8;--acc:#4f8cff;}
   *{box-sizing:border-box}
@@ -23,18 +24,23 @@
 </head>
 <body>
 <div class="box">
-  <h1 id="title">正在获取最新安装包</h1>
+  <h1 id="title">正在准备最新安装包</h1>
   <div class="spinner" id="spin"></div>
-  <p id="msg">正在读取下载地址，马上自动跳转…</p>
-  <p><a class="btn" id="go" href="#" rel="noopener" style="display:none">手动前往下载</a>
+  <p id="msg">马上开始下载…</p>
+  <p><a class="btn" id="go" href="#" rel="noopener" style="display:none">手动下载</a>
      <a class="btn ghost" href="index.html">返回首页</a></p>
   <p class="tip" id="hint"></p>
 </div>
 <script>
 (function () {
-  // 网盘分享链：作者只改网盘里的内容，站点与下面常量都不用动
+  // Android：站点内直接放最新安装包，点按钮就是本站下载
+  var APK_FILE = "SjsjBot-v1.9.254.apk";
+  var APK_URL = "apk/" + APK_FILE;
+
+  // iOS：仍走网盘（站内放不下双端安装包）
   var SHARE_KEY = "75572fc7e2865e5540cfd0b7586491f3";
   var SHARE_URL = "https://sharechain.qq.com/" + SHARE_KEY;
+
   var isIOS = new URLSearchParams(location.search).get("to") === "ios" ||
               /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
@@ -44,9 +50,24 @@
   var go = document.getElementById("go");
   var spin = document.getElementById("spin");
 
-  hint.innerHTML = isIOS
-    ? "iOS 安装包为未签名 IPA，下载后需自签（爱思助手 / AltStore / 自有证书）。"
-    : "若浏览器没自动跳转，点上面按钮手动打开。";
+  if (!isIOS) {
+    title.textContent = "最新安装包 v1.9.254";
+    msg.textContent = "正在开始下载…如果没有反应，点下面的按钮。";
+    hint.textContent = "覆盖安装即可；若文件名变成 .apk.1，重命名为 .apk 再安装。";
+    go.textContent = "下载 Android 安装包";
+    go.href = APK_URL;
+    go.setAttribute("download", APK_FILE);
+    go.style.display = "inline-block";
+    spin.style.display = "none";
+    var a = document.createElement("a");
+    a.href = APK_URL;
+    a.setAttribute("download", APK_FILE);
+    document.body.appendChild(a);
+    setTimeout(function () { try { a.click(); } catch (e) {} }, 400);
+    return;
+  }
+
+  hint.innerHTML = "iOS 安装包为未签名 IPA，下载后需自签（爱思助手 / AltStore / 自有证书）。";
 
   function jump(url) {
     msg.textContent = "已获取下载地址，正在跳转…";

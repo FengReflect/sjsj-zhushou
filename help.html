@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">适用于 v1.9.248 · 2026-12-13</div>
+  <div class="badge">适用于 v1.9.254 · 2026-12-13</div>
   <h1>使用帮助</h1>
   <p>下载、安装、任务操作与安全说明，一页看懂。</p>
   <div class="actions">
@@ -124,6 +124,8 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
       <li>登录当前游戏账号后，选择需要的功能，检查副本、品质、时间或消耗设置，再启动。</li>
       <li>任务运行时以助手日志为准。需要切换账号或退出时，先停止当前任务，避免流程停在战斗、领奖或结算阶段。</li>
       <li>网络异常时先查看日志与网络状态，不要连续重登或同时启动多个相同任务。</li>
+      <li><b>停止与取消排队会真正退出副本：</b>停止任务、取消排队里“正在执行”的那一项、清空排队，都会发送退副本请求并等待服务器确认回到主城（最多重发 2 次，约数秒）。看到「退副本完成」日志后再操作账号，避免角色停在副本里。</li>
+      <li><b>任务运行期间会保持屏幕常亮：</b>跑图时屏幕不会自动熄灭，任务结束后自动恢复。如果希望息屏也不中断，另外在系统里给助手「电池优化 → 不限制 / 允许后台活动」。</li>
     </ul>
     <div class="note warn"><p><strong>秣马厉兵特别注意：</strong>异常或零击杀时不要贸然重新登录，重登可能损失奖励次数。当前版本已避免在这些情况下冒险自动重登；手动操作前也应先停止任务并确认状态。</p></div>
   </section>
@@ -132,6 +134,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
     <h2>3. 常用功能</h2>
     <div class="function-list">
       <div><h3>自动副本</h3><p>选择副本与打法，自动走位、战斗和结算。</p></div>
+      <div><h3>副本排队</h3><p>一次加入多个副本，按顺序自动刷完；每行只有「编辑 / 取消」，「全部命中」「直接传送门」在编辑弹窗里逐项设置；取消正在执行的那一项会等角色真正回主城。</p></div>
       <div><h3>定时任务</h3><p>配置执行时间，到点运行已选任务。</p></div>
       <div><h3>抓器灵</h3><p>按目标品质抓取，达到条件后停止。</p></div>
       <div><h3>煮酒答题 / 品酒</h3><p>自动答题；品酒奖励可领取时自动领取。</p></div>
@@ -175,6 +178,14 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <section class="panel" id="faq">
     <h2>7. 常见问题</h2>
     <details>
+      <summary>息屏后任务像停了一样，怎么办？</summary>
+      <p>v1.9.254 起任务运行期间会保持屏幕常亮，不再因为息屏被系统冻结。若仍然中断，请到系统设置里给助手「电池优化 → 不限制」「允许后台活动 / 自启动」，并把助手加入省电白名单；部分机型（MIUI / ColorOS / OriginOS）还需要在最近任务里长按助手图标加锁。</p>
+    </details>
+    <details>
+      <summary>小怪列表里为什么显示「怪物#数字」？</summary>
+      <p>这类怪的出生包本身没带名字（幻象怪、活动召唤怪常见）。新版会用客户端配置表按怪物类型补出真实名字，配置表里也没有的才会退化成「怪物#类型ID」。旧版这里显示的是 <code>uid=-xxxx</code>，属于同一个原因。</p>
+    </details>
+    <details>
       <summary>浏览器下载失败怎么办？</summary>
       <p>换用系统自带浏览器或 Chrome 重试；若下载文件名变成 <code>.apk.1</code>，重命名去掉末尾 <code>.1</code> 即可安装。</p>
     </details>
@@ -205,6 +216,6 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   </section>
 </main>
 
-<footer><div class="wrap">神将世界助手 · v1.9.248 · <a href="index.html">首页</a> · <a href="api.html">脚本 API</a> · <a href="index.html#changelog">更新日志</a></div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.254 · <a href="index.html">首页</a> · <a href="api.html">脚本 API</a> · <a href="index.html#changelog">更新日志</a></div></footer>
 </body>
 </html>

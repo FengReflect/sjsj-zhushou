@@ -77,18 +77,17 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">v1.9.248 · Android / iOS · 2026-12-13</div>
+  <div class="badge">v1.9.254 · Android / iOS · 2026-12-13</div>
   <h1>神将世界助手<br><em>自动副本，轻松日常</em></h1>
   <p>副本、活动、定时任务，一个助手搞定。</p>
   <div class="actions">
-    <a class="btn" href="download.html">下载最新版（自动跳转下载）</a>
+    <a class="btn" href="download.html">下载 Android 最新版 v1.9.254</a>
     <a class="btn ghost" href="download.html?to=ios">iOS 安装包（网盘）</a>
     <a class="btn ghost" href="help.html">查看使用帮助</a>
     <a class="btn ghost" href="api.html">脚本 API</a>
   </div>
   <div class="meta">Android 8.0 及以上 · 覆盖安装即可；若文件名变成 <b>.apk.1</b>，重命名为 <b>.apk</b> 再安装。</div>
-  <div class="meta">下载链接改为<b>网盘动态分发</b>：点按钮后自动读取网盘分享里的最新链接再跳转，作者换包只改网盘内容，不用改网站。</div>
-  <div class="meta">iOS 安装包为未签名 IPA（需自签：爱思助手 / AltStore / 自有证书），同样走网盘动态链接。</div>
+  <div class="meta">Android 安装包直接放在本站，点按钮即下载（当前 <b>v1.9.254</b>）；iOS 安装包为未签名 IPA（需自签：爱思助手 / AltStore / 自有证书），走网盘动态链接。</div>
 </div></section>
 
 <div class="wrap">
@@ -105,8 +104,42 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <p class="section-sub">最近几个版本的主要变化（只列与使用体验相关的部分）。</p>
   <ul class="changelog">
     <li>
+      <span class="ver">v1.9.252 ~ v1.9.254</span><span class="date">2026-12-13</span>
+      <ul>
+        <li><b>副本排队卡片精简</b>：每行只保留「编辑 / 取消」，<b>「全部命中 / 直接传送门」挪进编辑弹窗</b>作为该副本自己的选项（可逐项配置，卡片标题后直接标出「· 全命中 / · 传送门」）。</li>
+        <li><b>任务运行中保持亮屏</b>：跑图期间屏幕不再自动熄灭，避免息屏后系统冻结进程导致任务中断；任务结束自动恢复省电。</li>
+        <li><b>小怪名字补全</b>：出生包对幻象怪、活动召唤怪经常不带名字，新版按客户端配置表用 classID 补出真实名字；实在补不到显示 <code>怪物#ID</code>，不再出现 <code>uid=-xxxx</code>。</li>
+        <li>修复副本卡片上「全部命中 / 直接传送门」<b>重复出现两组</b>的问题，只保留一组。</li>
+        <li>修复排队里<b>取消“正在执行”的那一项后角色没有真正退出副本</b>：现在会重发退副本请求并等待服务器回主城确认（最多 2 次），停止 / 取消 / 清空排队共用同一套收尾。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">v1.9.251</span><span class="date">2026-12-13</span>
+      <ul>
+        <li><b>鲁肃 1304 选弹判据改回精确匹配</b>：按技能表 <code>skillItemid="21670405,216704052"</code>，伤害弹 shootid 就是<b>技能 ID 本身</b>（21670405，阴阳缔盟 5 级），buff 弹是 <code>×10+2</code>（216704052）。去掉 <code>(skill_id//100)*100</code> 这个把等级后缀抹成 0 级的旧写法，直接按 skill_id 精确匹配，buff 弹天然不会误选。</li>
+        <li>核查确认：<b>「极界·鲁肃」只是礼包道具（itemId 30722），开出的就是界·鲁肃武魂（itemId 10312）</b>，技能 ID 完全一致（21670405），同一套打法通用；武魂表内并无独立的「极·界·鲁肃」条目。</li>
+        <li>buff 说明：鲁肃的「缔盟」由技能 <code>selfBuffList</code> + 魂幡驻场自动生效，不走 <code>send_buff_flyitem_hit_self</code>（那是赵云/关羽的 buff 自激活机制），故排除 buff 弹不影响 buff。PC 实测 <span class="k">149s</span> 通关、5451 评价到达、无熔断无踢线。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">v1.9.250</span><span class="date">2026-12-13</span>
+      <ul>
+        <li><b>界·鲁肃 · 秣马厉兵大幅提速</b>：按肥豆手动抓包逐字节还原 1304 命中盒口径——盒 3000×1800 以玩家为中心（bx=mx∓1500、by=my+900，单包≤8 目标），一波怪一刀清；旧版 1000×400 盒只能罩一簇、每波拆 2~3 刀。PC 实测 <span class="k">245s → 139s</span> 通关（12 刀 / 61 杀，与手动 128s / 13 刀 / 64 杀基本持平），全程无踢线。</li>
+        <li>加 <b>大盒熔断</b>：同关连续 2 次 1304 零命中自动退回小盒逐簇路径（防 71025/71026/71027 远簇无效战斗上报累积触发 10054 踢线），任意一次命中即重置。</li>
+        <li>修复 1304 全程失效的隐性 bug：服务器下发的鲁肃伤害弹 shootid 已是 21670405，而旧代码用 <code>(skill_id//100)*100</code> 把等级后缀抹成 21670400 → 精确匹配失配 → 1304 整段被跳过、全走 36864 兜底。</li>
+      </ul>
+    </li>
+    <li>
+      <span class="ver">v1.9.249</span><span class="date">2026-12-13</span>
+      <ul>
+        <li><b>赵云 · 秣马厉兵大幅提速</b>：对照手动抓包重写战斗节奏——清完一波不再干等到技能 CD 结束才收工（本波清空立刻穿门）、清场静默判定 8s → 2s、大招 CD 8s → 7.3s（服务端真实 CD 7000ms）、跨波次先等 CD 转好再开火。PC 实测 <span class="k">148s → 111s</span> 通关（65 杀，与手动 110.6s 基本持平），关卡耗时第 1 关 7.3s → 0.9s。</li>
+        <li>赵云特殊模式固化「按 1305 确认再上报命中」：实测不等确认就发 36864 会被服务端判无子弹命中（36872 hit_count=0），连续几次后整刀被静默丢弃甚至被踢回主城，现已加注释避免以后再踩。</li>
+      </ul>
+    </li>
+    <li>
       <span class="ver">v1.9.242 ~ v1.9.248</span><span class="date">2026-12-13</span>
       <ul>
+        <li>下载方式调整：<b>Android 安装包回归本站直下</b>（当前 v1.9.248，约 35MB，点「下载最新版」即开始下载）；iOS 未签名 IPA 体积过大，继续走网盘动态链接。</li>
         <li><b>赵云 · 施法确认窗口 1.5s → 8s</b>：原来服务器确认包（1305）晚到 4~10 秒就被判「施法被拒」，一刀白扔还白扣内力；现在按包内 x/y 精确认领本刀子弹，迟到也能救回。实测同一关 16 刀里 5 刀被救回、真被拒仅 2 次，184s 通关 61 杀（改前内力耗尽卡死）。</li>
         <li>被拒退避不再雪崩：等待期间确认包到达即把连续被拒计数归零，但仍等满本轮退避再开火（避免 CD 未转好硬开火反而更慢）。</li>
         <li><b>秣马厉兵提速</b>：走门后不再空等自动切图，撞门确认 0.5s 未切就立刻发过图包，过图从 6~11s 降到 1.5~2.6s，无双关羽整关 <span class="k">124s → 87s</span>。</li>
@@ -206,6 +239,6 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   </ul>
 </div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.248 · <a href="help.html">使用帮助</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.254 · <a href="help.html">使用帮助</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
 </body>
 </html>

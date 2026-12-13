@@ -37,7 +37,7 @@
   // 点击后解析「腾讯云网盘分享」里的飞书安装包链接：优先直读网盘页，
   // 被跨域挡住时读同源的 ios_link.txt（GitHub Actions 每 10 分钟从网盘同步一次）。
   var SHARE_KEY = "75572fc7e2865e5540cfd0b7586491f3";
-  var SHARE_URL = "https://sharechain.qq.com/" + SHARE_KEY;
+  var SHARE_URL = "https://sharechain.qq.com/" + SHARE_KEY + "?qq_aio_chat_type=2";
 
   var isIOS = new URLSearchParams(location.search).get("to") === "ios" ||
               /iPhone|iPad|iPod/i.test(navigator.userAgent);

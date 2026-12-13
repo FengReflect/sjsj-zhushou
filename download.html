@@ -33,9 +33,9 @@
 </div>
 <script>
 (function () {
-  // Android：站点内直接放最新安装包，点按钮就是本站下载
+  // Android：安装包挂在仓库 Release 资产上（仍在 GitHub 本站内，直链下载；仓库单文件 25MB 上限只对普通文件生效）
   var APK_FILE = "SjsjBot-v1.9.254.apk";
-  var APK_URL = "apk/" + APK_FILE;
+  var APK_URL = "https://github.com/FengReflect/sjsj-zhushou/releases/download/v1.9.254/" + APK_FILE;
 
   // iOS：仍走网盘（站内放不下双端安装包）
   var SHARE_KEY = "75572fc7e2865e5540cfd0b7586491f3";

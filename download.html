@@ -33,11 +33,9 @@
 </div>
 <script>
 (function () {
-  // Android：安装包挂在仓库 Release 资产上（仍在 GitHub 本站内，直链下载；仓库单文件 25MB 上限只对普通文件生效）
-  var APK_FILE = "SjsjBot-v1.9.254.apk";
-  var APK_URL = "https://github.com/FengReflect/sjsj-zhushou/releases/download/v1.9.254/" + APK_FILE;
-
-  // iOS：仍走网盘（站内放不下双端安装包）
+  // 下载链路（风兮）：本站不存安装包、也不放直链。
+  // 点击后解析「腾讯云网盘分享」里的飞书安装包链接：优先直读网盘页，
+  // 被跨域挡住时读同源的 ios_link.txt（GitHub Actions 每 10 分钟从网盘同步一次）。
   var SHARE_KEY = "75572fc7e2865e5540cfd0b7586491f3";
   var SHARE_URL = "https://sharechain.qq.com/" + SHARE_KEY;
 
@@ -50,24 +48,9 @@
   var go = document.getElementById("go");
   var spin = document.getElementById("spin");
 
-  if (!isIOS) {
-    title.textContent = "最新安装包 v1.9.254";
-    msg.textContent = "正在开始下载…如果没有反应，点下面的按钮。";
-    hint.textContent = "覆盖安装即可；若文件名变成 .apk.1，重命名为 .apk 再安装。";
-    go.textContent = "下载 Android 安装包";
-    go.href = APK_URL;
-    go.setAttribute("download", APK_FILE);
-    go.style.display = "inline-block";
-    spin.style.display = "none";
-    var a = document.createElement("a");
-    a.href = APK_URL;
-    a.setAttribute("download", APK_FILE);
-    document.body.appendChild(a);
-    setTimeout(function () { try { a.click(); } catch (e) {} }, 400);
-    return;
-  }
-
-  hint.innerHTML = "iOS 安装包为未签名 IPA，下载后需自签（爱思助手 / AltStore / 自有证书）。";
+  hint.innerHTML = isIOS
+    ? "iOS 安装包为未签名 IPA，下载后需自签（爱思助手 / AltStore / 自有证书）。"
+    : "覆盖安装即可；若文件名变成 .apk.1，重命名为 .apk 再安装。";
 
   function jump(url) {
     msg.textContent = "已获取下载地址，正在跳转…";
@@ -77,11 +60,11 @@
   function fail(text) {
     spin.style.display = "none";
     title.textContent = "暂时没拿到下载地址";
-    msg.textContent = text || "可以点下面的按钮直接打开下载页。";
+    msg.textContent = text || "可以点下面的按钮打开网盘下载页。";
     go.style.display = "inline-block";
     go.href = SHARE_URL;
     go.target = "_blank";
-    go.textContent = "打开下载页";
+    go.textContent = "打开网盘下载页";
   }
 
   // 1) 同源 ios_link.txt：由 GitHub Actions 每 10 分钟从网盘同步，无跨域问题
@@ -95,7 +78,7 @@
       .catch(function () { return ""; });
   }
 
-  // 2) 直接读网盘页（若哪天腾讯放开跨域，这条最快）
+  // 2) 直接读网盘页（若哪天腾讯放开跨域，这条最快也最新）
   function fromShare() {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 3000);
@@ -109,11 +92,14 @@
       .catch(function () { clearTimeout(timer); return ""; });
   }
 
-  fromLocal().then(function (link) {
+  title.textContent = "正在获取最新安装包";
+  msg.textContent = "正在解析网盘里的飞书安装包地址…";
+
+  fromShare().then(function (link) {
     if (link) { jump(link); return; }
-    return fromShare().then(function (link2) {
+    return fromLocal().then(function (link2) {
       if (link2) { jump(link2); return; }
-      fail("下载地址同步中，可先打开下载页；稍后再点一次本站按钮即可自动跳转。");
+      fail("下载地址同步中，可先打开网盘页；稍后再点一次本站按钮即可自动跳转。");
     });
   });
 })();

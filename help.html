@@ -3,31 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>使用帮助 · 神将世界助手</title>
+<title>使用文档 · 神将世界助手</title>
+<meta name="description" content="神将世界助手完整使用文档：安装登录、副本与打法选择、抓器灵、内置脚本、脚本市场、自定义脚本、姜姜 MCP、安全规范与常见问题。">
+<!-- 作者：风兮 -->
 <style>
 :root{
   --bg:#0b111c; --card:#16202f; --card2:#1d2a3f; --stroke:#26354d;
-  --text:#e9eff9; --dim:#8fa0ba; --accent:#4fc3f7; --warn:#fbbf24;
+  --text:#e9eff9; --dim:#8fa0ba; --accent:#4fc3f7; --warn:#fbbf24; --ok:#4ade80;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:90px}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.75}
+  -webkit-font-smoothing:antialiased;line-height:1.78}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(11,17,28,.9);
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,17,28,.92);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--stroke)}
 header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
-.brand{font-size:17px;font-weight:700;letter-spacing:.3px}
+.brand{font-size:17px;font-weight:700;letter-spacing:.3px;color:var(--text)}
 .brand span{color:var(--accent)}
 nav.top{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--dim)}
 nav.top a{color:var(--dim)}
 nav.top a:hover,nav.top a.active{color:var(--accent)}
-.hero{padding:52px 0 32px;text-align:center}
+.hero{padding:48px 0 28px;text-align:center}
 .hero h1{font-size:34px;line-height:1.3;margin:0 0 12px}
-.hero p{color:var(--dim);font-size:15px;margin:0 auto 24px}
+.hero p{color:var(--dim);font-size:15px;margin:0 auto 24px;max-width:720px}
 .badge{display:inline-block;padding:5px 12px;border:1px solid var(--stroke);border-radius:999px;
   color:var(--dim);font-size:12px;margin-bottom:16px;letter-spacing:.4px}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -35,45 +37,57 @@ nav.top a:hover,nav.top a.active{color:var(--accent)}
   font-weight:700;font-size:14px;padding:11px 22px;border-radius:12px}
 .btn:hover{filter:brightness(1.08);text-decoration:none}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--stroke);font-weight:600}
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 26px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 22px}
 .quick .item{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:18px}
 .quick .num{color:var(--accent);font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.12em}
-.quick h2{font-size:16px;margin:5px 0 4px}
+.quick h2{font-size:16px;margin:5px 0 4px;border:0;padding:0;background:none}
 .quick p{font-size:13px;color:var(--dim);margin:0}
+.lead{background:var(--card2);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;
+  padding:12px 18px;margin:0 0 18px;font-size:13.5px;color:#cfd9e8}
+.lead p{margin:4px 0}
+.lead blockquote{margin:0;padding:0;border:0;background:none}
+.toc-panel{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:18px 22px;margin:0 0 18px}
+.toc-title{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px}
+.toc-item{min-width:0}
+.toc-main{display:block;font-weight:600;font-size:13.5px;color:var(--text);padding:3px 0}
+.toc-main:hover{color:var(--accent)}
+.toc-sub{display:flex;flex-wrap:wrap;gap:2px 10px;padding-left:2px;margin-top:2px}
+.toc-sub a{font-size:12px;color:var(--dim)}
+.toc-sub a:hover{color:var(--accent)}
 section.panel{background:var(--card);border:1px solid var(--stroke);border-radius:14px;
-  padding:22px 24px;margin:0 0 18px;scroll-margin-top:90px}
-section.panel h2{font-size:20px;margin:0 0 12px}
-section.panel h3{font-size:15.5px;color:var(--accent);margin:20px 0 8px}
+  padding:22px 24px;margin:0 0 18px;scroll-margin-top:90px;overflow-wrap:anywhere}
+section.panel h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--stroke)}
+section.panel h3{font-size:15.5px;color:var(--accent);margin:22px 0 8px}
+section.panel h4{font-size:14px;margin:16px 0 6px}
 section.panel p,section.panel li{font-size:14px;color:#cfd9e8}
 section.panel p{margin:8px 0}
 section.panel ol,section.panel ul{margin:8px 0;padding-left:22px}
-section.panel li+li{margin-top:6px}
+section.panel li+li{margin-top:5px}
 strong{color:var(--text)}
 code{background:var(--card2);color:#9fe3ff;padding:2px 6px;border-radius:6px;
   font-family:ui-monospace,Consolas,monospace;font-size:12.8px;overflow-wrap:anywhere}
-.note{border-left:3px solid var(--accent);background:var(--card2);border-radius:0 10px 10px 0;
-  padding:10px 14px;margin:14px 0}
-.note.warn{border-left-color:var(--warn)}
-.note p{margin:0;color:#cfd9e8;font-size:13.5px}
-.function-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.function-list div{background:var(--card2);border-radius:10px;padding:12px 14px}
-.function-list h3{margin:0 0 3px;font-size:14.5px}
-.function-list p{margin:0;color:var(--dim);font-size:13px}
-details{border-top:1px solid var(--stroke);padding:12px 0}
-details:last-child{padding-bottom:0}
-summary{cursor:pointer;color:var(--text);font-size:14.5px;font-weight:600}
-details p{margin:8px 0 0;color:var(--dim);font-size:13.5px}
+blockquote{border-left:3px solid var(--accent);background:var(--card2);border-radius:0 10px 10px 0;
+  padding:10px 14px;margin:14px 0;color:#cfd9e8}
+blockquote p{margin:0;font-size:13.5px}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13.2px;display:block;overflow-x:auto}
+thead,tbody{display:table;width:100%;table-layout:auto}
+th,td{border:1px solid var(--stroke);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2);color:var(--text);font-weight:600;white-space:nowrap}
+td{color:#cfd9e8}
+tr:nth-child(even) td{background:rgba(29,42,63,.35)}
+hr{border:0;border-top:1px solid var(--stroke);margin:18px 0}
 footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);font-size:12.5px;text-align:center}
 @media(max-width:760px){
   header.top .wrap{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
   nav.top{width:100%;margin-left:0;gap:8px 16px;flex-wrap:wrap;line-height:1.5}
   html{scroll-padding-top:130px}
-  section.panel{scroll-margin-top:130px}
-  .hero{padding:38px 0 26px}
+  section.panel{scroll-margin-top:130px;padding:18px}
+  .hero{padding:36px 0 24px}
   .hero h1{font-size:29px}
   .quick{grid-template-columns:1fr}
-  .function-list{grid-template-columns:1fr}
-  section.panel{padding:18px}
+  .toc-grid{grid-template-columns:1fr}
+  table{font-size:12.5px}
 }
 </style>
 </head>
@@ -82,7 +96,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <div class="brand">神将世界<span>助手</span></div>
   <nav class="top">
     <a href="index.html">首页</a>
-    <a class="active" href="help.html">使用帮助</a>
+    <a class="active" href="help.html">使用文档</a>
     <a href="api.html">脚本 API</a>
     <a href="index.html#changelog">更新日志</a>
     <a href="download.html">下载最新版</a>
@@ -90,132 +104,732 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">适用于 v1.9.254 · 2026-12-13</div>
-  <h1>使用帮助</h1>
-  <p>下载、安装、任务操作与安全说明，一页看懂。</p>
+  <div class="badge">适用于 v1.9.301 · 2026-12-20</div>
+  <h1>神将世界助手 · 使用文档</h1>
+  <p>从安装登录、副本与武魂打法选择、抓器灵、内置脚本、脚本市场、自定义脚本、姜姜 MCP 到安全规范与常见问题，一页掌握全部功能。</p>
   <div class="actions">
     <a class="btn" href="download.html">下载最新版</a>
-    <a class="btn ghost" href="index.html#changelog">查看更新日志</a>
     <a class="btn ghost" href="api.html">脚本 API</a>
+    <a class="btn ghost" href="index.html#changelog">查看更新日志</a>
   </div>
 </div></section>
 
 <main class="wrap">
   <div class="quick">
-    <div class="item"><div class="num">01</div><h2>下载 APK</h2><p>点击下载按钮，网站自动读取网盘里的最新安装包地址并跳转。</p></div>
-    <div class="item"><div class="num">02</div><h2>安装或覆盖更新</h2><p>确认后缀为 .apk，再按系统提示安装。</p></div>
-    <div class="item"><div class="num">03</div><h2>登录并选择功能</h2><p>先看配置与消耗，再启动任务。</p></div>
+    <div class="item"><div class="num">01</div><h2>安装并登录</h2><p>下载 APK 覆盖安装 → 填写 4399 账号密码 → 选择线路 → 上线，顶部显示「在线」。</p></div>
+    <div class="item"><div class="num">02</div><h2>选择副本与打法</h2><p>先选武魂槽位，再选模式与具体副本，打法选同名武魂；特殊包默认「自动（推荐）」。</p></div>
+    <div class="item"><div class="num">03</div><h2>日常与脚本</h2><p>脚本页可使用 20 个内置功能（抓器灵、一键领取、神秘商店等），也支持市场与自写脚本。</p></div>
   </div>
-
-  <section class="panel" id="install">
-    <h2>1. 安装与更新</h2>
-    <ol>
-      <li>点击页面顶部或本页的「下载最新版」，网站会自动读取网盘里的最新下载地址并跳转（作者换包只改网盘内容，链接不变）。</li>
-      <li>下载完成后确认文件名以 <code>.apk</code> 结尾。若变成 <code>.apk.1</code>，请在文件管理器中重命名，去掉末尾的 <code>.1</code>。</li>
-      <li>在 Android 8.0 及以上设备打开 APK，按系统提示允许本次安装。签名一致的旧版本通常可直接覆盖安装。</li>
-      <li>安装后打开助手，核对版本号，再检查原有配置与脚本是否正常。</li>
-    </ol>
-    <div class="note"><p><strong>助手与游戏客户端相互独立。</strong>更新助手不会更新游戏客户端或游戏资源；游戏版本与资源更新请以游戏内提示为准。</p></div>
-  </section>
-
-  <section class="panel" id="start">
-    <h2>2. 启动、停止与重新登录</h2>
-    <ul>
-      <li>登录当前游戏账号后，选择需要的功能，检查副本、品质、时间或消耗设置，再启动。</li>
-      <li>任务运行时以助手日志为准。需要切换账号或退出时，先停止当前任务，避免流程停在战斗、领奖或结算阶段。</li>
-      <li>网络异常时先查看日志与网络状态，不要连续重登或同时启动多个相同任务。</li>
-      <li><b>停止与取消排队会真正退出副本：</b>停止任务、取消排队里“正在执行”的那一项、清空排队，都会发送退副本请求并等待服务器确认回到主城（最多重发 2 次，约数秒）。看到「退副本完成」日志后再操作账号，避免角色停在副本里。</li>
-      <li><b>任务运行期间会保持屏幕常亮：</b>跑图时屏幕不会自动熄灭，任务结束后自动恢复。如果希望息屏也不中断，另外在系统里给助手「电池优化 → 不限制 / 允许后台活动」。</li>
-    </ul>
-    <div class="note warn"><p><strong>秣马厉兵特别注意：</strong>异常或零击杀时不要贸然重新登录，重登可能损失奖励次数。当前版本已避免在这些情况下冒险自动重登；手动操作前也应先停止任务并确认状态。</p></div>
-  </section>
-
-  <section class="panel" id="features">
-    <h2>3. 常用功能</h2>
-    <div class="function-list">
-      <div><h3>自动副本</h3><p>选择副本与打法，自动走位、战斗和结算。</p></div>
-      <div><h3>副本排队</h3><p>一次加入多个副本，按顺序自动刷完；每行只有「编辑 / 取消」，「全部命中」「直接传送门」在编辑弹窗里逐项设置；取消正在执行的那一项会等角色真正回主城。</p></div>
-      <div><h3>定时任务</h3><p>配置执行时间，到点运行已选任务。</p></div>
-      <div><h3>抓器灵</h3><p>按目标品质抓取，达到条件后停止。</p></div>
-      <div><h3>煮酒答题 / 品酒</h3><p>自动答题；品酒奖励可领取时自动领取。</p></div>
-      <div><h3>神秘商店</h3><p>查看商品与价格，补购刷新券后刷新。</p></div>
-      <div><h3>自定义脚本</h3><p>导入可信 Python 脚本，扩展自动流程。</p></div>
-    </div>
-  </section>
-
-  <section class="panel" id="shop">
-    <h2>4. 神秘商店：什么时候会扣银两</h2>
-    <ul>
-      <li><strong>查看商店：</strong>读取商品、银两、刷新券、还需补购数量与倒计时，不会购买商品。</li>
-      <li><strong>刷新商店：</strong>刷新券足够时消耗刷新券；不足时先按 <strong>200 银两/张</strong>补购所缺数量，再自动刷新。</li>
-      <li><strong>购买商品：</strong>是独立操作，会根据商品标价扣除对应货币。请先核对商品、数量、价格和是否已购买。</li>
-    </ul>
-    <div class="note warn"><p>执行“购买刷新券并刷新商店”前，请确认“还需补购数量 × 200 银两”是你可以接受的花费。若补券成功但之后刷新失败，已购买的刷新券和已花费银两不会自动回滚。</p></div>
-  </section>
-
-  <section class="panel" id="bonfire">
-    <h2>5. 品酒自动领取</h2>
-    <p>活动已开启、奖励可领取且当天尚未达到上限时，助手会自动领取，无需反复打开个人面板手动操作。</p>
-    <ul>
-      <li>领取成功每次增加 <strong>10 活力</strong>，每日最多领取 <strong>8 次</strong>。</li>
-      <li>活力已达 180、活动未开启、美酒已过期或当日次数已满时，不会领取成功；请结合日志判断。</li>
-      <li>自动流程包含重复请求、并发与冷却保护，不需要用自定义脚本高频循环领取。</li>
-    </ul>
-    <p>脚本开发者可在 <a href="api.html#343">脚本 API：篝火品酒 / 财神敬酒</a> 查看状态字段和手动补领接口。</p>
-  </section>
-
-  <section class="panel" id="scripts">
-    <h2>6. 自定义脚本与账号安全</h2>
-    <ul>
-      <li>只导入来源可信、内容已检查的脚本。脚本可能读取状态、购买物品、消耗资源或发送游戏协议。</li>
-      <li>脚本复用助手内已经登录的连接；不要在脚本中再次登录、另建机器人或读取登录缓存，以免顶掉当前连接。</li>
-      <li>高频发包、并行操作和原始协议调用可能导致断线、踢线或账号处罚。不了解协议含义时不要运行。</li>
-      <li>出现异常消耗、异常日志或不符合说明的行为时，立即停止脚本并保留日志。</li>
-    </ul>
-    <p>开发说明与风险边界见 <a href="api.html">脚本 API 参考</a>。反馈问题时不要公开账号、密码或完整登录凭据。</p>
-  </section>
-
-  <section class="panel" id="faq">
-    <h2>7. 常见问题</h2>
-    <details>
-      <summary>息屏后任务像停了一样，怎么办？</summary>
-      <p>v1.9.254 起任务运行期间会保持屏幕常亮，不再因为息屏被系统冻结。若仍然中断，请到系统设置里给助手「电池优化 → 不限制」「允许后台活动 / 自启动」，并把助手加入省电白名单；部分机型（MIUI / ColorOS / OriginOS）还需要在最近任务里长按助手图标加锁。</p>
-    </details>
-    <details>
-      <summary>小怪列表里为什么显示「怪物#数字」？</summary>
-      <p>这类怪的出生包本身没带名字（幻象怪、活动召唤怪常见）。新版会用客户端配置表按怪物类型补出真实名字，配置表里也没有的才会退化成「怪物#类型ID」。旧版这里显示的是 <code>uid=-xxxx</code>，属于同一个原因。</p>
-    </details>
-    <details>
-      <summary>浏览器下载失败怎么办？</summary>
-      <p>换用系统自带浏览器或 Chrome 重试；若下载文件名变成 <code>.apk.1</code>，重命名去掉末尾 <code>.1</code> 即可安装。</p>
-    </details>
-    <details>
-      <summary>下载的是 .apk.1，无法安装怎么办？</summary>
-      <p>在文件管理器中将文件名末尾的 <code>.apk.1</code> 改为 <code>.apk</code>，然后重新点击安装。</p>
-    </details>
-    <details>
-      <summary>覆盖安装失败或提示签名冲突怎么办？</summary>
-      <p>先确认下载的是本页提供的版本。不要直接卸载旧版；卸载可能清除助手私有目录中的配置、题库与脚本。先备份需要保留的数据，再决定后续操作。</p>
-    </details>
-    <details>
-      <summary>品酒奖励为什么没有自动领取？</summary>
-      <p>依次检查活动是否开启、奖励是否已可领取、活力是否已达 180、每日 8 次是否已领完，并查看日志中的未成功原因。</p>
-    </details>
-    <details>
-      <summary>只刷新神秘商店，为什么扣了银两？</summary>
-      <p>刷新券不足时，功能会先补购所缺刷新券，每张 200 银两，再刷新商店。执行前请确认补购数量与总花费。</p>
-    </details>
-    <details>
-      <summary>任务异常后应该立即重登吗？</summary>
-      <p>不建议连续重登。先停止任务、保存日志并检查网络；秣马厉兵异常或零击杀时尤其要谨慎，避免损失奖励次数。</p>
-    </details>
-    <details>
-      <summary>反馈问题时需要提供什么？</summary>
-      <p>提供助手版本、发生时间、使用的功能、操作步骤和关键日志即可。不要发送密码或完整登录凭据。</p>
-    </details>
-  </section>
+<div class="lead"><blockquote>
+<p>适用版本：<strong>v1.9.301（Android 8.0 及以上）</strong><br />
+更新时间：2026-12-20 · 作者：风兮<br />
+官网与脚本 API：<a href="https://fengreflect.github.io/sjsj-zhushou/">神将助手主页</a> · <a href="https://fengreflect.github.io/sjsj-zhushou/api.html">脚本 API 参考</a></p>
+</blockquote>
+<p>本文覆盖助手的全部主要功能、页面入口、参数选择与常见问题。第一次使用建议按「快速开始 → 副本页 → 常用内置脚本 → 安全规范」顺序阅读；老用户可直接跳到「选择速查表」。</p></div><nav class="toc-panel" aria-label="文档目录"><div class="toc-title">目录</div><div class="toc-grid"><div class="toc-item"><a class="toc-main" href="#1">1. 安装、更新与登录</a><div class="toc-sub"><a href="#11">下载与安装</a><a href="#12">登录页</a></div></div><div class="toc-item"><a class="toc-main" href="#2">2. 主界面与个人面板</a><div class="toc-sub"><a href="#21">顶部栏</a><a href="#22">个人信息面板</a><a href="#23">外观与主题（🎨）</a></div></div><div class="toc-item"><a class="toc-main" href="#3">3. 副本页：从选武魂到自动刷本</a><div class="toc-sub"><a href="#31-14">武魂出战（槽位 1~4）</a><a href="#32">选择副本与模式</a><a href="#33">打法选择（与武魂对应）</a><a href="#34">特殊打法包（高级设置）</a><a href="#35">三个复选项怎么选</a><a href="#36">次数、开始、停止</a><a href="#37">副本排队</a><a href="#38">战魂殿</a><a href="#39">内置武魂打法要点与修复说明</a></div></div><div class="toc-item"><a class="toc-main" href="#4-241">4. 抓器灵（协议版 2.4.1）</a><div class="toc-sub"><a href="#41">参数怎么设</a><a href="#42">工作方式（为什么不用等场景刷出）</a><a href="#43">怎么选品质/数量</a></div></div><div class="toc-item"><a class="toc-main" href="#5">5. 内置脚本全功能说明</a></div><div class="toc-item"><a class="toc-main" href="#6">6. 脚本市场：用户 / 开发者 / 维护者</a><div class="toc-sub"><a href="#61">用户</a><a href="#62">开发者</a><a href="#63">维护者</a></div></div><div class="toc-item"><a class="toc-main" href="#7">7. 自定义脚本：导入、新建、运行</a><div class="toc-sub"><a href="#71">编写/导入</a><a href="#72">运行与停止</a><a href="#73">安全提醒</a></div></div><div class="toc-item"><a class="toc-main" href="#8">8. 角色养成与日常设置</a><div class="toc-sub"><a href="#81">武魂长按菜单</a><a href="#82">背包与扩展</a><a href="#83">煮酒与品酒</a><a href="#84">桃源村切换</a><a href="#85">权限与保活</a></div></div><div class="toc-item"><a class="toc-main" href="#9-mcp">9. 姜姜（MCP 助手）</a><div class="toc-sub"><a href="#91">聊天与悬浮姜姜</a><a href="#92">姜姜权限等级</a><a href="#93-ai">AI 接口设置</a><a href="#94-mcp">MCP 服务</a></div></div><div class="toc-item"><a class="toc-main" href="#10">10. 调试页与日志页</a><div class="toc-sub"><a href="#101">调试页</a><a href="#102">日志页</a></div></div><div class="toc-item"><a class="toc-main" href="#11_1">11. 安全规范与设备违规名单</a><div class="toc-sub"><a href="#111">脚本保护</a><a href="#112">违规名单与处罚</a><a href="#113">使用建议</a></div></div><div class="toc-item"><a class="toc-main" href="#12_1">12. 选择速查表</a></div><div class="toc-item"><a class="toc-main" href="#13-faq">13. 常见问题 FAQ</a></div></div></nav><section class="panel"><h2 id="1">1. 安装、更新与登录</h2>
+<h3 id="11">1.1 下载与安装</h3>
+<ol>
+<li>在官网「下载最新版」下载 APK；当前最新为 <strong>v1.9.301</strong>。</li>
+<li>Android 8.0 及以上均可安装；首次安装需允许「安装未知来源应用」。</li>
+<li>若下载后的文件名变成 <code>xxx.apk.1</code>，在文件管理器里重命名为 <code>xxx.apk</code> 再安装。</li>
+<li>新版本与旧版本使用相同签名，一般可以直接覆盖安装，原有配置、脚本与登录记录会保留。</li>
+<li>不建议直接卸载旧版：卸载会清空助手的私有数据（配置、自定义脚本、题库、日志等）。如遇签名冲突，先备份需要保留的内容再处理。</li>
+</ol>
+<blockquote>
+<p>助手与游戏客户端是两个独立应用。更新助手不会更新游戏客户端或游戏资源；游戏版本与资源更新请在游戏内更新，或使用助手个人面板的「更新神将世界（整包重装）」。</p>
+</blockquote>
+<h3 id="12">1.2 登录页</h3>
+<ul>
+<li><strong>账号 / 密码</strong>：填写 4399 账号与密码。</li>
+<li><strong>记住账号密码</strong>：勾选后登录成功会记住；下次进入可在账号上方下拉选择已保存账号，也可点「删除」移除当前保存的账号。</li>
+<li><strong>线路</strong>：一般保持默认即可；如果某条线路经常掉线，可切换其他线路重试。</li>
+<li><strong>上线</strong>：点击后登录并同步角色、背包、配置等数据。顶部状态变为「在线」、个人面板能显示角色名与活力值，即登录成功。</li>
+<li><strong>右上角能力</strong>：<code>☀</code> 切换深浅主题；底部「导出日志」可导出日志文件用于反馈问题；底部显示当前客户端版本。</li>
+<li><strong>多端顶号</strong>：同一个游戏账号不要同时登录多台设备/多个助手实例，否则会互相顶下线。</li>
+</ul>
+<p>登录失败时先检查：账号密码是否正确、网络是否正常、是否已在别处登录；如果偶尔提示证书/网络错误，可稍等后重试一次。</p></section>
+<section class="panel"><h2 id="2">2. 主界面与个人面板</h2>
+<p>登录后共有 5 个标签页：<strong>副本 / MCP / 脚本 / 调试 / 日志</strong>。</p>
+<h3 id="21">2.1 顶部栏</h3>
+<ul>
+<li>左侧标题与 <code>🎨</code>：外观/皮肤设置。</li>
+<li><code>☀ / 🌙</code>：一键切换浅色/深色主题。</li>
+<li>中间状态胶囊（在线/离线）：点击可打开<strong>个人信息面板</strong>。</li>
+<li>右侧「下线」：主动退出当前登录。</li>
+<li>底部小字：当前客户端版本号。</li>
+</ul>
+<h3 id="22">2.2 个人信息面板</h3>
+<p>点击顶部状态胶囊或「个人信息」打开右侧抽屉，包含：</p>
+<ul>
+<li><strong>角色信息</strong>：角色名、身份标签（内测玩家 / VIP 玩家 / 普通玩家）、GP 徽章、助手称号、活力值。</li>
+<li><strong>内测优待</strong>：仅内测玩家可用；打开后按弹窗提示查看/执行优待云脚本。云脚本执行后不会写入本地脚本列表。</li>
+<li><strong>进入脚本市场</strong>：发布版当前仅对内测玩家开放；调试版可直接进入。</li>
+<li><strong>桃源村场景</strong>：点击切换「新桃源村 / 旧桃源村」（发送 8955 后重登生效）。<strong>天降宝箱</strong>等主城活动要求在新桃源村，参加前先切到新桃源村。</li>
+<li><strong>PVE 设置</strong>：</li>
+<li><strong>活力不足吃活力果</strong>：进入副本体力/活力不足时自动使用背包中的活力果，避免白进。</li>
+<li><strong>内力低于 30 先进训练场恢复</strong>：内力低于 30 时先去训练场回蓝再进副本，适合依赖内力的打法，防止进本后放不出技能。</li>
+<li><strong>日志设置</strong>：</li>
+<li>关闭收发包日志显示写入：减少日志体积，排障时再打开。</li>
+<li>关闭短日志显示写入：只保留关键日志时使用。</li>
+<li>允许不固定日志占用：允许日志自动增长；限制磁盘占用时可关闭。</li>
+<li>清空日志缓存：清空已保存的本地日志。</li>
+<li><strong>煮酒</strong>：显示「篝火品酒：登录后自动领取，无需手动操作」；每天活动开启且奖励可领取时自动领取。</li>
+<li><strong>权限设置</strong>：</li>
+<li>后台保活（电池优化白名单，锁屏继续运行）</li>
+<li>自启动权限</li>
+<li>悬浮窗权限</li>
+<li>通知权限（闹钟提醒）</li>
+<li>精确闹钟（到点准时执行）</li>
+<li>一键检测所有权限</li>
+<li>建议全部授权；小米 / OPPO / vivo 等机型再在系统「最近任务」里给助手加锁、允许后台活动。</li>
+<li><strong>启动游戏</strong>：已安装游戏时直接拉起游戏；未安装时按提示下载/安装。拉起游戏前助手会先退出登录，防止顶号。</li>
+<li><strong>更新神将世界（整包重装）</strong>：按弹窗确认后下载并重装最新游戏整包，不替换助手本体。</li>
+<li><strong>更多</strong>：附加说明与版本信息。</li>
+</ul>
+<h3 id="23">2.3 外观与主题（🎨）</h3>
+<ul>
+<li><strong>按钮配色</strong>：蓝 / 绿等按钮主题。</li>
+<li><strong>背景界面</strong>：跟随身份 / 经典 / 内测青紫 / VIP 暗金。</li>
+<li>背景选择「内测青紫 / VIP 暗金」时会自带按钮配色，覆盖单独的按钮配色选择。</li>
+<li>右上角 <code>☀/🌙</code> 控制白天/黑夜主题，皮肤与深浅可独立组合。</li>
+</ul></section>
+<section class="panel"><h2 id="3">3. 副本页：从选武魂到自动刷本</h2>
+<p>副本页是核心页面。推荐严格按以下顺序操作：</p>
+<p><strong>① 选武魂 → ② 选副本（模式→具体副本）→ ③ 选打法 → ④ 选开关/次数 → ⑤ 开始副本 → ⑥ 需要连续刷多个时用副本排队。</strong></p>
+<h3 id="31-14">3.1 武魂出战（槽位 1~4）</h3>
+<ul>
+<li>页面最上方显示 4 个槽位：点某个槽位即可切换为当前出战武魂，高亮表示正在出战。</li>
+<li>「刷新武魂列表」：重新读取账号当前可出战的武魂；首次使用或切号后先刷新。</li>
+<li>「当前出战武魂技能」展开后可查看技能名、描述与装备状态；<strong>主动技能需要装上快捷技能栏，被动技能按游戏规则生效</strong>。</li>
+<li><strong>长按槽位</strong>弹出菜单：</li>
+<li>卸下武魂</li>
+<li>查看灵炼</li>
+<li>魂解品质</li>
+<li>查看心法</li>
+<li>星魂</li>
+<li>取消</li>
+<li><strong>重要</strong>：请先在副本页手动切好武魂再开始副本，脚本不会自动替你换武魂；进本后死亡会回退进度，走位与等待由助手自动处理。</li>
+</ul>
+<h3 id="32">3.2 选择副本与模式</h3>
+<p>副本 ID 区域支持三种方式：</p>
+<ol>
+<li><strong>模式卡选择（推荐）</strong>：先点模式，再点具体副本，自动把副本 ID 填入输入框。</li>
+<li><strong>手动输入副本 ID</strong>：在输入框直接填 ID（例如 <code>182522</code>）。</li>
+<li><strong>常用副本</strong>：选中后点「加入常用」，之后点快捷标签即可填入；长按自建常用可移除，服务器解析的当期副本不可手动移除。</li>
+</ol>
+<p>辅助按钮：
+- <strong>刷新副本列表</strong>：重新读取服务器当前可打的副本/当期轮换 ID（兵贵神速、秣马厉兵等会随周期变化）。
+- <strong>刷新配置</strong>：重新同步配置表（活动更新、副本名、物品等变更后使用）。</p>
+<h4 id="pve">PVE 模式怎么选（速查）</h4>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>包含/入口</th>
+<th>怎么选、适合什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活动副本</td>
+<td>当前在架活动（如广宗戍守、残念涤荡、地火回龙、灵武秘境、引火通脉、龙穴安魂等）</td>
+<td>活动更新后先点「刷新配置」；先点模式再点具体活动，自动填 ID。想做当期活动任务选这里。</td>
+</tr>
+<tr>
+<td>远航副本·日常</td>
+<td>35 张地图 / 143 个关卡</td>
+<td>先选地图（按等级段选），再选具体关卡；适合日常清关、按等级挑图。</td>
+</tr>
+<tr>
+<td>神兵宝鉴</td>
+<td>天地宝鉴 1~25 层</td>
+<td>选层进入；按自己战力/需求选层数。</td>
+</tr>
+<tr>
+<td>军营组队</td>
+<td>动动停、勇斗树妖、极速大作战、功夫足球、风之国度/火之国度/水之国度</td>
+<td>组队类玩法，按活动开放时间与队伍情况选择。</td>
+</tr>
+<tr>
+<td>塔与挑战</td>
+<td>剑冢（Lv80+）、小将快跑、无限火力、海上渔场、无主之地、战神之魂、迷失之塔</td>
+<td>刷剑冢/挑战类选这里；剑冢会按武魂套用特殊打法包。</td>
+</tr>
+<tr>
+<td>兵贵神速</td>
+<td>每周 7 个轮换 ID</td>
+<td>每周换一个副本 ID，<strong>先点「刷新副本列表」取本周 ID</strong>；属于特殊模式，可用特殊打法包。</td>
+</tr>
+<tr>
+<td>秣马厉兵</td>
+<td>每日 7 个轮换 ID</td>
+<td>每天换一个副本 ID，<strong>先点「刷新副本列表」取当日 ID</strong>；属于特殊模式，可用特殊打法包。异常/零击杀时不要贸然重登，避免损失奖励次数。</td>
+</tr>
+<tr>
+<td>试炼塔</td>
+<td>新卧龙塔 Lv30+、卧龙塔负层 Lv50+</td>
+<td>主城试炼塔入口，按等级选择。</td>
+</tr>
+<tr>
+<td>过关斩将·特殊自动</td>
+<td>普通 / 精英 / 挑战</td>
+<td>独立特殊模式：自动选武魂连打 5 关，与普通副本解析隔离；先选难度再点开始。</td>
+</tr>
+<tr>
+<td>天命兽副本</td>
+<td>天命鲮龙/神鹿/巴蛇/风狐/夔牛/蜈蚣/蛊雕，各含多个副本</td>
+<td>先选天命兽，再选具体副本，自动填 290xxx ID。</td>
+</tr>
+<tr>
+<td>精英讨伐·New</td>
+<td>冰龙之灾、堕落树妖等</td>
+<td>按活动需求选择具体副本；未适配模式可手动填 ID 尝试。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>当前没有在列表里的副本，可直接手动填副本 ID；不确定活动是否在架时先「刷新副本列表 / 刷新配置」。</p>
+</blockquote>
+<h3 id="33">3.3 打法选择（与武魂对应）</h3>
+<p>「打法」下拉框包含系统内置 5 项和自定义打法：</p>
+<table>
+<thead>
+<tr>
+<th>打法</th>
+<th>资源条</th>
+<th>对应武魂/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无双关羽</td>
+<td>怒气</td>
+<td>当前出战武魂为无双关羽时选；依赖怒气与领域/全屏节奏。</td>
+</tr>
+<tr>
+<td>无双赵云</td>
+<td>内力</td>
+<td>当前出战武魂为无双赵云时选；特殊模式会按 1305 确认后上报，节奏更稳。</td>
+</tr>
+<tr>
+<td>界鲁肃</td>
+<td>内力</td>
+<td>当前出战武魂为界·鲁肃（含极界·鲁肃开出的界鲁肃）时选。</td>
+</tr>
+<tr>
+<td>灵·杨修</td>
+<td>内力</td>
+<td>当前出战武魂为灵·杨修时选；多波巨影走 0.06s 节流合并上报。</td>
+</tr>
+<tr>
+<td>神孙策</td>
+<td>内力</td>
+<td>当前出战武魂为神孙策时选；满蓄力 3 次后直放 217604054。</td>
+</tr>
+<tr>
+<td>自定义打法（已保存）</td>
+<td>内力</td>
+<td>自己新增并保存的打法，名称前显示自定义标识。</td>
+</tr>
+<tr>
+<td>➕ 新增自定义打法</td>
+<td>内力</td>
+<td>需要先登录并选中当前出战武魂，读取技能后自行勾选配置。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么选</strong>：
+- 优先选与当前出战武魂同名的内置打法；武魂不匹配时不会正常出伤或浪费技能。
+- 切换打法后，资源条会自动切换（关羽=怒气，其余=内力）。
+- 同一个副本有特殊模式（兵贵神速/秣马厉兵/剑冢）时，打法仍选对应武魂，由「特殊打法包」决定是否套用该武魂专用脚本。</p>
+<h4 id="_1">新增自定义打法</h4>
+<ol>
+<li>下拉框选 <code>➕ 新增自定义打法</code>（需已登录并选好出战武魂）。</li>
+<li>输入打法名称，勾选需要释放的技能。</li>
+<li>每个技能可设置：</li>
+<li><strong>释放</strong>：自动 / 瞬发 / 吟唱 / 蓄力 / 选点 / 循环 / 巨影多波。</li>
+<li><strong>上报</strong>：自动 / 36864 瞬发 / 1304 领域。</li>
+<li><strong>CD 秒</strong>：留空按技能表自动；可手动指定冷却。</li>
+<li><strong>蓄力时长 / 吟唱时长 ms</strong>：仅选「蓄力」「吟唱」时显示；留空用默认（神孙策默认 3200）。</li>
+<li><strong>释放 ID</strong>：仅蓄力时显示，留空自动按 <code>技能ID*10+2</code>。</li>
+<li><strong>全部命中（全屏命中，不贴脸）</strong>：该技能无视距离命中全部怪。</li>
+<li>保存后出现在打法下拉框；可选中后点「删除当前自定义打法」删除（内置 5 种系统打法不可删除）。</li>
+</ol>
+<h3 id="34">3.4 特殊打法包（高级设置）</h3>
+<p>控制兵贵神速 / 秣马厉兵 / 剑冢等特殊模式下，是否套用当前武魂的专用打法包：</p>
+<ul>
+<li><strong>自动（推荐）</strong>：处于特殊模式且当前武魂有专用包时自动套用，例如界面标签显示 <code>自动：关羽·兵贵神速专用</code>。</li>
+<li><strong>强制使用特殊包</strong>：即使当前不是特殊模式也强制使用特殊包（仅在你清楚该打法逻辑时使用）。</li>
+<li><strong>关闭特殊包</strong>：一律走普通打法，用于排查特殊包问题或测试普通流程。</li>
+</ul>
+<p>支持专用包的武魂：无双关羽、无双赵云、界鲁肃、灵·杨修、神孙策。没有专用包的武魂会提示「无专用包，将使用普通打法」。</p>
+<h3 id="35">3.5 三个复选项怎么选</h3>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>全部命中</strong></td>
+<td>全屏命中，无视距离必定命中全部怪</td>
+<td>全屏/大范围技能刷本建议开；普攻或贴脸命中异常的关卡尝试关闭；开启后仍以实际日志为准。</td>
+</tr>
+<tr>
+<td><strong>直接传送门</strong></td>
+<td>清怪后直接置位传送门 + 5380，零走路时间</td>
+<td>普通清怪关建议开；若出现过门异常、卡图或特殊模式判定异常，关闭后重试。</td>
+</tr>
+<tr>
+<td><strong>杨修二段补发</strong></td>
+<td>只对「灵·杨修」打法显示；提升伤害 / 增加耗蓝 / 回复部分内力</td>
+<td>内力充足、想提升伤害时开启；内力吃紧时可关闭。多波巨影会自动按 0.06s 节流合并，不会像旧版那样瞬间连发导致掉线。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36">3.6 次数、开始、停止</h3>
+<ul>
+<li><strong>连续刷本次数</strong>：1~99，按需求设置。</li>
+<li><strong>开始副本</strong>：按当前配置启动；若当前不在主城/正在其他任务，会先处理再进入。</li>
+<li><strong>停止</strong>：停止当前任务并发送退副本请求，等待服务器确认回主城（可能重发，约数秒）。看到「退副本完成」日志后再操作账号或切换功能。</li>
+</ul>
+<h3 id="37">3.7 副本排队</h3>
+<ul>
+<li>配置好当前副本/次数/模式/打法/开关后点「开始副本」（或按界面按钮加入排队），会加入副本排队列表。</li>
+<li>每项排队支持：<strong>编辑 / 取消</strong>。编辑弹窗里可改模式、次数、全部命中、直接传送门、二段补发（选灵·杨修时）等。</li>
+<li>排队按顺序执行，打完一项自动删除并接下一项；项与项之间有约 3 秒间隔，失败后约 12 秒再试，并会熔断同副本剩余项，避免连续建房被踢线。</li>
+<li>排队运行时禁用「0 击杀自动重登」，降低秣马厉兵等副本损失次数的风险。</li>
+<li><strong>取消正在执行的那一项</strong>与「停止排队」「清空排队」都会先退出副本并等待回主城确认。</li>
+<li><strong>加入躲猫猫</strong>：把躲猫猫任务加入队列；<strong>停止排队</strong>结束队列；<strong>清空排队</strong>删除全部待执行项。</li>
+</ul>
+<h3 id="38">3.8 战魂殿</h3>
+<ol>
+<li>在战魂殿卡片点选敌方武魂（可「刷新」武魂列表）。</li>
+<li>设置攻打次数 1~99（连刷行酒令）。</li>
+<li>点「攻打战魂殿」开始，自动进入战魂殿击杀并退出；打法沿用上方选择；可点「停止」中途取消。</li>
+<li>战魂殿也可用内置脚本「猎取武魂」按酒收复武魂（详见第 5 节）。</li>
+</ol>
+<h3 id="39">3.9 内置武魂打法要点与修复说明</h3>
+<ul>
+<li><strong>神孙策</strong>：前 3 次需要满蓄力（默认 3.2 秒）获得免内力资格；第 4 次起直接释放满蓄力技能，不再蓄力、不耗内力、不做补发。技能伤害为全屏，必须等服务器下发伤害弹后再上报命中；旧版多目标 36864 会导致秣马厉兵被踢下线，现已删除。长图副本会自动追到小怪附近再放技能，不再停在固定位置。</li>
+<li><strong>灵·杨修</strong>：开启二段补发后会产生多波巨影弹；每颗弹会把当前存活小怪合并为一个 1304 包（单包上限 20 目标），逐颗间隔 0.06 秒，并在弹龄接近 2.7 秒时自动跳过，避免 1 秒内狂发几十个包导致掉线或大量临期弹。逐颗日志已合并为按波一行汇总。</li>
+<li><strong>无双关羽 / 无双赵云 / 界鲁肃</strong>：分别按自身技能机制走怒气/内力与领域、1505 子弹确认或特殊模式专用包。遇到卡关可先用电脑端/训练场确认武魂与打法是否对应。</li>
+</ul></section>
+<section class="panel"><h2 id="4-241">4. 抓器灵（协议版 2.4.1）</h2>
+<p>入口：<strong>脚本页 → 内置脚本「抓器灵」</strong>。</p>
+<h3 id="41">4.1 参数怎么设</h3>
+<ol>
+<li><strong>武魂</strong>：下拉选择（自动同步官方 <code>propCatchGod</code> 最新开放列表，如关平、夏侯渊、郭淮等），自动带出武魂 ID；不确定就保持默认或按需要抓取的武魂选择。</li>
+<li><strong>抓捕品质</strong>：全部默认不勾选，手动勾选要抓的品质：</li>
+<li>绿色（品 2）</li>
+<li>蓝色（品 3）</li>
+<li>紫色（品 4）</li>
+<li>金色（品 5）</li>
+<li><strong>目标数量</strong>：每个勾选品质单独填写数量（界面示例为 14 / 7 / 3 / 1，按你的需求修改），填多少抓多少。</li>
+<li><strong>抓到后自动鉴定</strong>：勾选后抓到即自动鉴定；想节省时间/避免额外开销可关闭。</li>
+<li>点击「开始抓器灵」；「停止」可随时结束；全部品质达目标后自动结束并弹出统计。</li>
+</ol>
+<h3 id="42">4.2 工作方式（为什么不用等场景刷出）</h3>
+<ul>
+<li>插件按 <code>1_新.swf</code> 的协议版<code>CheatAutoGodCatchControl</code>逻辑执行：先发 <code>1130</code> 进入抓捕地图，然后每 <strong>150ms</strong> 轮换向未完成品质发送 <code>1132</code> 请求抓捕。</li>
+<li>服务器返回 <code>1133 code=0</code> 表示实际抓到，按<strong>实际到手数量</strong>累计；达到该品质目标数量即停止该品质。</li>
+<li><code>code=3</code>（当前没该品质/场景未刷出）不再被当成满额，会继续按节奏重试；只有 <code>code=4</code>（服务器明确该品质达上限）才跳过该品质。</li>
+<li>同一品质在途请求也计入目标配额，不会超发。</li>
+<li>全部勾选品质完成时自动结束并弹统计；若某个品质一直只有 <code>code=3</code>，会继续重试而不是提前结束。</li>
+</ul>
+<h3 id="43">4.3 怎么选品质/数量</h3>
+<ul>
+<li>只想要特定品质就只勾选该品质；不要勾不需要的品质以免消耗次数/灵力。</li>
+<li>先查看账号当前可用次数与灵力（日志会显示进入地图及上限情况）；灵力不足时按提示处理。</li>
+<li>如果某个品质始终抓不到，先看日志是否有 <code>code=4</code>（该品质达上限）或次数/灵力限制，而不是继续加数量。</li>
+</ul></section>
+<section class="panel"><h2 id="5">5. 内置脚本全功能说明</h2>
+<p>入口：<strong>脚本页</strong>。页面展示内置脚本列表，点击脚本卡片会弹出对应参数界面，设置后点「运行」；运行状态条显示当前脚本，可点「停止当前脚本」。同一时间只运行一个普通脚本；<strong>闹钟任务</strong>为目标时间自动执行，不占用当前脚本位，可在「闹钟任务」区域收起展开、按账号查看或「关闭全部闹钟任务」。</p>
+<blockquote>
+<p>内置脚本与市场脚本为受保护脚本：只支持<strong>运行 / 移动 / 删除</strong>，不能查看或编辑源码；只有自己编写的脚本可以编辑源码。内置脚本删除后不会随更新自动恢复（需要卸载重装/清除数据才恢复），请谨慎删除。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>功能与使用</th>
+<th>怎么选 / 注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抓器灵</strong> v2.4.1</td>
+<td>协议版循环抓捕；选武魂、勾品质、填每个品质目标数量、可选自动鉴定</td>
+<td>见第 4 节；按目标数量抓满即停</td>
+</tr>
+<tr>
+<td><strong>日常·限时活动一键领取</strong> v2.0.0</td>
+<td>一键领取邮件附件、训练营限时活动、福利中心在线宝箱/签到/祈愿、成就、活跃日/周宝箱，最后汇总</td>
+<td>日常上线后点一次，省得逐页点红点</td>
+</tr>
+<tr>
+<td><strong>煮酒答题</strong> v1.0.0</td>
+<td>自动答题；题库没有的题默认选 1，答完从服务器回包记录正确答案到本地题库；支持导入/导出题库</td>
+<td>煮酒活动开启时使用；想带自己的题库可导入</td>
+</tr>
+<tr>
+<td><strong>煮酒·财神敬酒</strong> v1.0.1</td>
+<td>每天 12:00 / 19:00 新桃园村煮酒活动：自动向财神敬酒，财神离开后自动领奖励并领邮件银两</td>
+<td>活动时间前后运行；也可配合自动品酒领取</td>
+</tr>
+<tr>
+<td><strong>神秘商店</strong> v1.1.1</td>
+<td>查看本期商品；刷新券不足按 <strong>200 银两/张</strong>自动补购并刷新；可批量购买选中商品</td>
+<td>想刷新商店时用；确认接受补券银两花费</td>
+</tr>
+<tr>
+<td><strong>神秘商店·定时抢购</strong> v1.0.0</td>
+<td>系统闹钟定时查看神秘商店，勾选关注的商品名称；到点命中就买，都没有则不操作；不占脚本位</td>
+<td>适合不想一直盯刷新；需通知/精确闹钟权限</td>
+</tr>
+<tr>
+<td><strong>背包</strong> v2.2.1</td>
+<td>弹窗版背包：按道具/材料/装备/五行八卦/法宝分类、关键词筛选；物品确认后使用；武魂选择槽位上阵；查看背包扩展剩余天数并按能量续费（7/14 天，仅剩余 6 天以下可续，与游戏规则一致）</td>
+<td>日常整理/使用物品；续费前看能量是否足够</td>
+</tr>
+<tr>
+<td><strong>兵营熔炼</strong> v1.1.1</td>
+<td>兵营异宝：一键全部熔炼（除 Lv.100 与已装备），或手动选择未装备异宝（含 Lv.100）熔炼，或用熔炼值提升未装备异宝等级</td>
+<td>想批量清异宝选一键；想保留/提升特定异宝用手动；<strong>测试时不要用 litao920 账号</strong>（避免影响主号数据）</td>
+</tr>
+<tr>
+<td><strong>分解心法</strong> v1.0.0</td>
+<td>按品质/名称/词条筛选背包里未装备的心法，预览确认后批量分解（9038/9039），统计获得军功</td>
+<td>橙色心法不可分解；先预览再确认，避免误分解</td>
+</tr>
+<tr>
+<td><strong>内测优待·商城购买</strong> v3.0.0</td>
+<td>扫描 0 价格且在活动窗口内的免费商品 → 一键购买；支持更新线上 cfg 获取新活动窗口</td>
+<td>仅适合有内测优待权限的账号；先刷新 cfg 再扫描</td>
+</tr>
+<tr>
+<td><strong>内测优待·商城搜索购买</strong> v2.0.0</td>
+<td>输入关键词搜索商城商品（名称+描述），勾选展开详情、指定数量，统一确认下单</td>
+<td>内测玩家按正常规则购买，付费商品会正常扣费；下单前核对数量与价格</td>
+</tr>
+<tr>
+<td><strong>天狗接月光</strong> v1.2.0</td>
+<td>元宵小游戏一键过关：显示今日剩余次数，开局后上报最高分；若服务器要求等待会自动补等重试，结束显示获得道具</td>
+<td>活动期间使用；注意今日次数是否用完</td>
+</tr>
+<tr>
+<td><strong>星魂对对碰</strong> v1.0.0</td>
+<td>星魂对对碰模式刷材料分：每秒上报一次分数，刷满今日 5000 积分后自动兑换小彩星魂礼包（12076）</td>
+<td>活动期间运行；达到每日上限自动兑换</td>
+</tr>
+<tr>
+<td><strong>天降宝箱</strong> v2.2.0</td>
+<td>新桃园村主城活动：活动期间持续接收宝箱下发并逐个拾取，直到每日上限、活动结束或手动停止</td>
+<td>先确认个人面板已切换到<strong>新桃源村</strong>；需要保持在线</td>
+</tr>
+<tr>
+<td><strong>猫猫时间宝箱</strong> v1.1.0</td>
+<td>猫猫时间宝箱（老虎机）：可抽就抽、可领就领；冷却未到会提示还需多少分钟后退出，不常驻</td>
+<td>冷却期间不用一直挂着，提示后再来或定时运行</td>
+</tr>
+<tr>
+<td><strong>拍卖会</strong> v1.3.0</td>
+<td>查看军营/世界拍卖会商品（名称/起拍价/竞拍价/一口价/出价人/是否可竞价，来自配置表），支持按名称搜索；可自选一口价或竞拍价出价；支持领取每日分红银两（每晚 10 点后，参与过军营活动才有）</td>
+<td>出价前确认价格与货币；分红需当晚 10 点后且参加过军营活动</td>
+</tr>
+<tr>
+<td><strong>猎取武魂</strong> v1.0.0</td>
+<td>战魂殿选武魂 → 选酒（小米酒/桂花酒/女儿红/金鼎酒）→ 开始；每次消耗行酒令，用酒失败会继续直到收复成功；全程统计用酒与行酒令</td>
+<td>想刷行酒令/收复武魂时用；选酒要看库存与成功率</td>
+</tr>
+<tr>
+<td><strong>系统调用孵蛋与产出</strong> v2.1.0</td>
+<td>自动生成两条独立闹钟任务：「领取产出（按最高级作物）」与「领取蛋并孵蛋（按当前蛋时长）」；每次执行后按实际成熟/孵化结束时间自动排下一次，按账号记录，跑完即退不占脚本位</td>
+<td>一次运行即可，在脚本页「闹钟任务」按账号查看；需给通知/精确闹钟权限</td>
+</tr>
+<tr>
+<td><strong>军营任务检查</strong> v2.0.0</td>
+<td>按军营组队活动排行榜判断谁没打军营任务（未上榜=没打）；可选分数阈值，上榜但低于阈值也列出；会获取军营全体成员排除</td>
+<td>想提醒/检查队友时用；结果看脚本弹窗/日志</td>
+</tr>
+<tr>
+<td><strong>城池孵蛋</strong> v1.4.0</td>
+<td>城池孵蛋+石料/肉块：查看池/种子/蛋库存；领取并补种（领多少种多少）、纯种植（有空位就补种，不依赖领取）、自选孵蛋与领取（提示材料差额与时长、随机空闲池）、一键孵满空闲池（最低品质优先、先消耗低品蛋）、自动循环</td>
+<td>想收菜选领取补种/纯种植；想孵蛋选自选或一键孵满；先看材料差额</td>
+</tr>
+</tbody>
+</table></section>
+<section class="panel"><h2 id="6">6. 脚本市场：用户 / 开发者 / 维护者</h2>
+<p>入口：<strong>个人面板 → 进入脚本市场</strong>。发布版当前仅内测玩家可进入；调试版可直接进入。进入后顶部选择身份：用户 / 开发者 / 维护者；右上角「刷新」。</p>
+<h3 id="61">6.1 用户</h3>
+<ul>
+<li>页签：<strong>全部 / 订阅 / 搜索</strong>；支持按脚本名、作者、标签搜索；列表分页「加载更多」。</li>
+<li><strong>全部</strong>：浏览已上架脚本；<strong>订阅</strong>：查看已关注开发者的推荐/更新。</li>
+<li><strong>已安装（市场）</strong>：本机从市场安装的脚本列表。</li>
+<li><strong>我的付费授权</strong>：显示本机已开通的付费脚本；页面显示<strong>本机设备号</strong>（授权绑定设备，换设备需重新开通）。</li>
+<li><strong>购买/安装流程</strong>（付费脚本）：</li>
+<li>在市场选中脚本，点击购买/安装，按弹窗查看作者收款码、金额与订单号/备注要求。</li>
+<li>使用支付宝扫码转账给作者本人，转账备注/留言中填写订单号。</li>
+<li>回到助手点「我已付款」通知作者（或按界面提示提交申请）。</li>
+<li>作者在开发者面板核对到账后点「开通」，把授权绑定到你的设备号。</li>
+<li>回到市场刷新，授权生效后下载/安装脚本即可运行。</li>
+<li>市场安装的脚本受保护：只能运行 / 移动 / 删除，不能查看或编辑源码。</li>
+<li>免费脚本按界面直接安装/运行；若需要登录/密钥，按弹窗提示操作。</li>
+</ul>
+<h3 id="62">6.2 开发者</h3>
+<ul>
+<li>使用开发者密钥解锁后，可查看<strong>我的脚本、待处理申请、发布脚本</strong>等。</li>
+<li><strong>发布脚本</strong>：</li>
+<li>可发布本地脚本或「粘贴 / 导入代码发布」。</li>
+<li>付费脚本必须填写<strong>金额（元）</strong>、<strong>授权天数</strong>（0 表示永久）、上传<strong>自己的支付宝收款码</strong>（支持支付宝/微信个人收款码；页面自动识别二维码并重生成干净小图）。</li>
+<li>发布即上架，无需人工审核；作者署名会被锁定为密钥所有者。</li>
+<li>付费脚本收费直接进入开发者自己的收款账户，平台不经手资金；需自行核对到账并在「待处理申请」中开通授权。</li>
+<li><strong>待处理申请</strong>：用户扫码转账并点「我已付款」后出现在这里；核对到账后点「开通」即可授权到该用户设备；可给用户续费、禁用、解封、删除授权等（按页面可用操作）。</li>
+</ul>
+<h3 id="63">6.3 维护者</h3>
+<ul>
+<li>可用维护者密钥进入，在用户/开发者能力之外可生成<strong>开发者密钥</strong>：</li>
+<li>填写开发者署名（如：风兮）→ 生成；明文密钥只显示一次，请立刻发给对方。</li>
+<li>「查看已发放密钥」只显示哈希前缀，用于吊销/管理；忘了明文可「重新签发」并吊销旧密钥。</li>
+<li>吊销按哈希前缀生效。</li>
+</ul></section>
+<section class="panel"><h2 id="7">7. 自定义脚本：导入、新建、运行</h2>
+<p>入口：<strong>脚本页 → 第三方脚本</strong>。</p>
+<h3 id="71">7.1 编写/导入</h3>
+<ul>
+<li>脚本必须是 <code># @name 名称</code> 头部 + <code>def run(ctx)</code> 入口函数结构（详见 <a href="https://fengreflect.github.io/sjsj-zhushou/api.html">脚本 API 参考</a>）。</li>
+<li>支持：<strong>导入 .py 文件</strong>、<strong>粘贴新建</strong>；列表点脚本可运行，点编辑可改源码。</li>
+<li>只有<strong>自己编写的脚本</strong>可以编辑源码、移动、删除、运行；内置脚本和市场脚本只能运行、移动、删除。</li>
+<li>支持长按脚本行移动到文件夹；列表可收起/展开，顶部显示脚本总数。</li>
+</ul>
+<h3 id="72">7.2 运行与停止</h3>
+<ul>
+<li>点「运行」会打开脚本参数/执行界面（具体交互由脚本实现），运行状态条显示当前脚本；「停止当前脚本」结束当前脚本。</li>
+<li>脚本复用助手当前已登录的游戏连接；<strong>不要在脚本里再次登录或新建连接</strong>，否则会顶掉当前账号。</li>
+<li>不要同时运行多个相同/冲突的高频任务；出现 PK/PVP 场景时助手会提示并禁用自动功能。</li>
+</ul>
+<h3 id="73">7.3 安全提醒</h3>
+<ul>
+<li>只导入来源可信、内容检查过的脚本；脚本可能读取状态、购买物品、消耗资源或发送协议。</li>
+<li>高频发包、并发操作、原始协议调用可能导致断线、踢线或账号风险；不了解协议含义不要运行。</li>
+<li>出现异常消耗或不符合说明的行为，立即停止并保留日志。</li>
+</ul></section>
+<section class="panel"><h2 id="8">8. 角色养成与日常设置</h2>
+<h3 id="81">8.1 武魂长按菜单</h3>
+<p>在主界面副本页长按武魂槽位，可打开：</p>
+<ul>
+<li><strong>卸下武魂</strong>：确认后把槽位武魂卸下回背包。</li>
+<li><strong>查看灵炼</strong>：3 个孔位下拉展开式面板；点击孔位展开对应洗练框，可洗练、查看/替换词条（消耗材料，按界面确认）。</li>
+<li><strong>魂解品质</strong>：选择材料与次数提升品质：</li>
+<li>品质灵丹 +10（12251）</li>
+<li>品质金丹 +50（12253）</li>
+<li>高级洗魂珠 +200（12058）</li>
+<li>每行显示背包剩余数量，数量不足时自动按剩余次数执行；满级/失败即停。</li>
+<li><strong>查看心法</strong>：显示心法格子，可研习/替换/强化/突破；军功显示与操作按弹窗提示。需要批量清未装备心法时用内置脚本「分解心法」。</li>
+<li><strong>星魂</strong>：7 个星魂格；可解锁格、镶嵌/卸下星魂石；「星魂石 · 合成分解」页可合成/分解星魂石（优先用本周免费分解次数）、查看星魂碎片统计；支持「刷新星魂数据」。</li>
+<li><strong>角色属性</strong>：查看角色属性/心法词条等信息。</li>
+</ul>
+<h3 id="82">8.2 背包与扩展</h3>
+<ul>
+<li>用内置脚本「背包」打开弹窗式背包：按分类（道具/材料/装备/五行八卦/法宝）与关键词查找，确认后使用物品；武魂可快速换槽上阵。</li>
+<li>背包扩展：显示普通/时装扩展剩余天数与到期时间、能量余额；剩余 ≤6 天可续 7 天（7000 能量）或 14 天（14000 能量），剩余 ≥7 天会提示无需续费（对齐游戏内规则）。续费后可能需等几秒回包刷新。</li>
+</ul>
+<h3 id="83">8.3 煮酒与品酒</h3>
+<ul>
+<li>个人面板「煮酒」区提示自动领取品酒；活动开启（每天 12:00 / 19:00）、奖励可领且当天未满 8 次、活力未达 180 时，登录后会自动领取，每次 +10 活力。</li>
+<li>「煮酒答题」脚本自动答题并记录题库；「煮酒·财神敬酒」脚本在活动时间自动敬酒/领奖励/领邮件银两。</li>
+<li>自动品酒无需自定义脚本高频循环领取。</li>
+</ul>
+<h3 id="84">8.4 桃源村切换</h3>
+<ul>
+<li>个人面板点「桃源村场景」切换新/旧桃源村（发送 8955 后自动重登），用于参加天降宝箱等需要新桃源村的主城活动。</li>
+</ul>
+<h3 id="85">8.5 权限与保活</h3>
+<ul>
+<li>建议在个人面板「权限设置」逐项检查并申请：后台保活、自启动、悬浮窗、通知、精确闹钟，最后点「一键检测所有权限」。</li>
+<li>小米/OPPO/vivo 等需在系统设置允许后台运行/自启动，并在最近任务中锁定助手。</li>
+<li>任务运行期间会保持屏幕常亮，任务结束自动恢复；想让锁屏继续跑，需授权后台保活/电池优化白名单。</li>
+</ul></section>
+<section class="panel"><h2 id="9-mcp">9. 姜姜（MCP 助手）</h2>
+<p>入口：<strong>MCP 标签页</strong>。</p>
+<h3 id="91">9.1 聊天与悬浮姜姜</h3>
+<ul>
+<li>在输入框输入消息点「发送」，或点「打招呼 / 清空聊天」。</li>
+<li>「启动悬浮姜姜」后出现悬浮宠物：单击喂饭、双击说话（回答显示在头顶并记录到聊天区）、长按或乱戳会生气暴怒、按着转圈会眩晕、拖到边框趴着；可点「收起姜姜」。</li>
+<li>「保存姜姜的对话记忆」开启后重启仍记得聊天；关闭则重启忘记。</li>
+</ul>
+<h3 id="92">9.2 姜姜权限等级</h3>
+<p>权限从低到高：<strong>操作 → 闲谈 → 查询 → 编写 → 全权</strong>（每提升一级能力越大，点击界面等级/提升按钮逐级升级，最高级后按钮禁用并提示已达最高等级）。
+- 操作：切页面、运行/停止已有脚本、开关任务。
+- 闲谈：日常聊天。
+- 查询：查询角色/背包/任务等状态。
+- 编写：辅助编写脚本/代码。
+- 全权：可发包调试、抓包分析、调用所有开放接口。
+- 等级越高能做的事越多；不确定时她会先询问主人。按需要逐步提高，不建议长期保持全权。</p>
+<h3 id="93-ai">9.3 AI 接口设置</h3>
+<ul>
+<li><strong>API 模式</strong>：选择厂商（下拉含 DeepSeek 等热门 AI，选中自动带出 API 地址）、模型下拉、填写自己的 API Key → 保存设置；页面有「去申请 API Key / 去充值 Token」按钮打开官网。</li>
+<li><strong>网页版模式</strong>：无需 API Key；选网页版站点（如豆包、DeepSeek、Kimi 等）→ 点「拉取登录」，在弹出的网页中登录（遇人机验证由用户手动完成，姜姜会提醒）→ 「检测登录」显示已登录 → 保存设置；可点「打开网页自己聊两句」测试。</li>
+<li>建议优先用 DeepSeek / Kimi 网页版；豆包新版聊天框为富文本编辑器，偶尔会出现消息发不出去。</li>
+</ul>
+<h3 id="94-mcp">9.4 MCP 服务</h3>
+<ul>
+<li>预留功能：对接外部 MCP Server，填写服务名称与服务地址（如 <code>http://127.0.0.1:8000/mcp</code>）→ 添加服务 / 测试连接；目前列表可管理已配置服务。</li>
+</ul></section>
+<section class="panel"><h2 id="10">10. 调试页与日志页</h2>
+<h3 id="101">10.1 调试页</h3>
+<ul>
+<li><strong>连接状态</strong>：显示状态、当前任务（空闲/副本/抓器灵/脚本/躲猫猫/战魂殿）、角色、地图；点「刷新」更新。</li>
+<li><strong>连接健康</strong>：链路/流量/延迟/异常/请求/最近事件；「清零」重置统计。</li>
+<li><strong>原始协议发送</strong>：输入协议号与参数 HEX，点「发送封包」；有快捷按钮 <code>5392 退出副本</code>、<code>28684 退房间</code>、<code>退脚本状态</code>。<strong>普通用户不要随意发送未知协议</strong>，可能造成断线或异常。</li>
+<li><strong>配置管理</strong>：</li>
+<li>「下载并更新 CFG」：地址留空会自动去官网读取最新 <code>resVersion</code>，下载并导入最新 cfg（物品、商店、成就、副本名、活动大厅活动名称/开始结束时间等）。活动是否在架由服务器 5447 下发；官网活动更新后点一次即可同步，不必手改 ID。</li>
+<li>支持「从文件导入 cfg」、「重新加载配置」与查看「配置状态」。</li>
+</ul>
+<h3 id="102">10.2 日志页</h3>
+<ul>
+<li>顶部<strong>副本进度</strong>：未在副本/展开；显示出战武魂、HP、副本名、小怪存活数、击杀数、是否通关。</li>
+<li>过滤关键词：留空显示全部；输入关键字只看相关日志。</li>
+<li>两个页签严格分离：</li>
+<li><strong>全部日志（含收发包）</strong>：包含收发协议包，用于排障；支持收起/复制/清空。</li>
+<li><strong>打印日志（不含收发包）</strong>：只看助手调试/流程信息。</li>
+<li>日志设置（个人面板）可关闭收发包/短日志写入、允许不固定日志占用或清空缓存；减小日志体积提高流畅度。</li>
+<li>反馈问题请提供：助手版本、发生时间、使用功能/副本/武魂/打法、操作步骤和关键日志；不要发送密码或完整登录凭据。登录页「导出日志」可直接导出文件。</li>
+</ul></section>
+<section class="panel"><h2 id="11_1">11. 安全规范与设备违规名单</h2>
+<h3 id="111">11.1 脚本保护</h3>
+<ul>
+<li>内置脚本与脚本市场下载的脚本在安装包/本地数据中均以加密形式保护，运行时才在内存中解密执行；<strong>不允许查看/修改源码</strong>，仅支持运行、移动、删除。</li>
+<li>仅用户自己编写的脚本支持编辑源码、移动、删除、运行。</li>
+<li>不要尝试从安装包、内存、dump 或数据目录中提取/导出受保护脚本源码或副本。</li>
+</ul>
+<h3 id="112">11.2 违规名单与处罚</h3>
+<p>检测到以下行为会记录设备标识并按规则处理：</p>
+<p><strong>发现即拉黑（直接封禁设备）</strong>
+- <code>script_extracted</code>：发现脚本被提取/导出受保护源码（包括通过接口强读锁定脚本、外置目录出现脚本副本等）。
+- <code>memory_tamper</code>：试图修改或读取内存数据（含调试器附加、被跟踪调试）。
+- <code>memory_dump</code>：发现内存 dump/转储文件（<code>.hprof</code>、<code>.dump</code>、<code>.dmp</code>、<code>core</code> 等）。
+- <code>package_tamper</code>：修改安装包（游戏或助手重签名/改包/加图标/改清单）。</p>
+<p><strong>首次提示警告，同项再犯拉黑</strong>
+- <code>root_env</code>：设备处于 Root 环境（su、Magisk、Root 应用等）。
+- <code>hook_env</code>：检测到 Xposed、LSPosed、Frida、Substrate、Zygisk 等注入框架。
+- <code>script_tamper</code>：篡改受保护脚本元数据、锁定目录出现明文源码、尝试修改受保护脚本。
+- <code>guard_bypass</code>：停用或绕过安全守卫组件。
+- <code>api_abuse</code>：短时间大量调用未知或越权接口。
+- <code>device_spoof</code>：伪造或篡改设备标识文件。
+- <code>license_tamper</code>：篡改授权/安装记录或绕过付费校验。
+- <code>debugger_attach</code>：调试器附加/等待调试。
+- <code>automation_tool</code>：检测到非官方自动化/抓包注入工具。
+- 其他未列出的非正规操作同样按「首次警告，再犯拉黑」处理。</p>
+<h3 id="113">11.3 使用建议</h3>
+<ul>
+<li>使用干净、未 Root 的设备；不要在设备上安装/运行 Frida、Xposed、内存修改器、抓包改包工具或 dump 工具。</li>
+<li>不要修改助手或游戏 APK，不要停用助手的安全组件。</li>
+<li>不要尝试读取/提取受保护脚本源码，不要把 <code>main.py.enc</code>、<code>builtin_scripts.dat</code>、<code>plugin_*.py</code> 等文件复制到下载目录或外置存储。</li>
+<li>Root 环境首次会提示并记录，<strong>再次检测到即拉黑</strong>；被拉黑后该设备无法继续使用助手，请勿尝试改设备号绕过。</li>
+</ul></section>
+<section class="panel"><h2 id="12_1">12. 选择速查表</h2>
+<table>
+<thead>
+<tr>
+<th>你的目标</th>
+<th>怎么选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次使用</td>
+<td>登录 → 刷新武魂列表 → 选武魂槽位 → 副本页选「活动副本」或「远航副本·日常」→ 选同名打法 → 全部命中/直接传送门按需 → 次数 1 → 开始副本 → 看日志确认出伤</td>
+</tr>
+<tr>
+<td>刷当期活动副本</td>
+<td>副本页 → 活动副本 → 刷新配置/副本列表 → 选活动 → 对应武魂打法；活动更新后重新刷新</td>
+</tr>
+<tr>
+<td>每周/每日轮换副本</td>
+<td>兵贵神速（每周）/ 秣马厉兵（每日）→ 先刷新副本列表取当期 ID → 选对应打法 → 特殊打法包保持「自动（推荐）」</td>
+</tr>
+<tr>
+<td>打剑冢</td>
+<td>塔与挑战 → 剑冢（Lv80+）→ 对应武魂打法 → 特殊包自动；需适配专属打法可切换/关闭特殊包验证</td>
+</tr>
+<tr>
+<td>过关斩将</td>
+<td>模式选「过关斩将·特殊自动」→ 选难度（普通/精英/挑战）→ 开始（自动连打 5 关）</td>
+</tr>
+<tr>
+<td>想挂机连续刷多个副本</td>
+<td>配置好当前副本后加入副本排队 → 在排队卡片逐项编辑/排序（按加入顺序）/取消；别在排队执行中重复点开始</td>
+</tr>
+<tr>
+<td>抓器灵</td>
+<td>脚本页 → 抓器灵 → 选武魂 → 勾选品质并填每个品质目标数量 → 可选自动鉴定 → 开始；按实抓数量到目标自动停</td>
+</tr>
+<tr>
+<td>每天领东西</td>
+<td>脚本页 → 日常·限时活动一键领取；煮酒活动期间配煮酒答题/财神敬酒；天降宝箱需在新桃源村</td>
+</tr>
+<tr>
+<td>想买神秘商店</td>
+<td>脚本页 → 神秘商店（查看/刷新/购买）或定时抢购；记住刷新券不足会按 200 银两/张补购</td>
+</tr>
+<tr>
+<td>想养武魂</td>
+<td>长按槽位 → 灵炼 / 魂解品质 / 心法 / 星魂；批量分解未装备心法用「分解心法」脚本；整理背包用「背包」脚本</td>
+</tr>
+<tr>
+<td>想用脚本市场</td>
+<td>个人面板 → 进入脚本市场（发布版需内测身份）→ 选身份 → 用户搜索/购买/安装；开发者发布需密钥；维护者生成开发者密钥</td>
+</tr>
+<tr>
+<td>想自己写脚本</td>
+<td>脚本页 → 导入 .py 或粘贴新建 → 按 <code># @name</code> + <code>def run(ctx)</code> 编写 → 运行/编辑；参考官网脚本 API</td>
+</tr>
+<tr>
+<td>脚本跑不动/掉线</td>
+<td>看日志页「打印日志」与副本进度；核对武魂/打法/副本模式/技能栏/资源；更新到最新版；不要频繁重登；秣马厉兵异常先停任务</td>
+</tr>
+<tr>
+<td>想用 AI 助手</td>
+<td>MCP 页 → 配置 API 模式（厂商/模型/Key）或网页版（登录一次即可）→ 按需提高姜姜权限等级；外部 MCP 服务在页面底部添加</td>
+</tr>
+</tbody>
+</table></section>
+<section class="panel"><h2 id="13-faq">13. 常见问题 FAQ</h2>
+<p><strong>Q1：提示解析包错误/签名冲突怎么办？</strong><br />
+确认下载的是最新官网 APK；若曾安装其他签名版本，需先备份数据后卸载旧版再安装。不要随意卸载当前版本，以免丢失配置与自写脚本。</p>
+<p><strong>Q2：下载的文件是 <code>.apk.1</code> 无法安装？</strong><br />
+在文件管理器重命名为 <code>.apk</code> 再安装。</p>
+<p><strong>Q3：登录提示网络/证书错误或一直上不去？</strong><br />
+检查网络，稍后重试；确认没有在其他设备顶号；切换「线路」；查看登录页「导出日志」中的报错。偶发 DNS/TLS 问题重试即可。</p>
+<p><strong>Q4：选好副本点开始没反应/没伤害？</strong><br />
+依次检查：1）是否已登录且在线；2）是否已选对武魂槽位并刷新武魂列表；3）是否选了对应武魂打法；4）技能是否装上快捷技能栏；5）是否缺少活力/内力；6）副本 ID 是否为空/过期（轮换副本需刷新列表）；7）日志页有无报错。</p>
+<p><strong>Q5：为什么神孙策前几刀要蓄力，后面直接放？</strong><br />
+神孙策满蓄力 3 次后获得免内力资格，之后直接释放满蓄力技能，不耗内力、不蓄力、不补发；长图会自动追怪后施法。</p>
+<p><strong>Q6：灵·杨修开二段补发还会掉线吗？</strong><br />
+已修复多波巨影的 1304 上报节奏：每颗弹合并≤20 目标、0.06s 间隔、2.7s 临期跳过；如果仍掉线，请确认版本为最新并保留日志反馈。</p>
+<p><strong>Q7：秣马厉兵异常/0 击杀后可以重登吗？</strong><br />
+不建议贸然重登，可能损失奖励次数。先停止任务、保留日志并检查网络；排队/异常流程已尽量避免自动重登。</p>
+<p><strong>Q8：抓器灵为什么某个品质一直抓不到？</strong><br />
+新版按协议持续请求，不再受场景刷没刷出影响；若日志显示该品质 <code>code=4</code>（达上限）或次数/灵力不足，就说明受限；否则会继续重试。勾选品质/目标数量后再开始。</p>
+<p><strong>Q9：神秘商店为什么只刷新就扣了银两？</strong><br />
+刷新券不足时会按 200 银两/张补购所缺数量再刷新；执行前确认补购数量和总花费，购买商品是单独操作会按标价扣费。</p>
+<p><strong>Q10：品酒为什么没有自动领取？</strong><br />
+检查活动是否开启（每天 12:00 / 19:00）、奖励是否可领、活力是否已到 180、当日 8 次是否已领完，并看日志原因。</p>
+<p><strong>Q11：为什么内置/市场脚本不能编辑源码？</strong><br />
+内置与市场脚本受加密保护，只允许运行/移动/删除；只有自己编写的脚本支持编辑源码。请不要尝试提取或修改脚本，否则会触发安全规则。</p>
+<p><strong>Q12：什么是「首次警告、再犯拉黑」？</strong><br />
+Root、注入环境、调试器、脚本篡改、停用安全组件等首次检测会提示警告并记录；同一设备再次触发即封禁。脚本提取、修改/读取内存、dump 文件、修改安装包属于发现即拉黑。</p>
+<p><strong>Q13：脚本市场为什么进不去？</strong><br />
+发布版脚本市场目前对内测玩家开放；普通玩家会提示「仅对内测玩家开放」。调试版可直接进入。进入后按用户/开发者/维护者身份选择操作。</p>
+<p><strong>Q14：怎么反馈问题？</strong><br />
+提供助手版本、发生时间、功能/副本/武魂/打法、操作步骤和关键日志；登录页可「导出日志」。反馈时请勿发送账号密码或完整登录凭据。</p>
+<hr />
+<p><em>神将世界助手 · 使用文档 v1.9.301 · 2026-12-20 · 风兮</em></p></section>
 </main>
 
-<footer><div class="wrap">神将世界助手 · v1.9.254 · <a href="index.html">首页</a> · <a href="api.html">脚本 API</a> · <a href="index.html#changelog">更新日志</a></div></footer>
+<footer><div class="wrap">神将世界助手 · 使用文档 v1.9.301 · 2026-12-20 · 作者：风兮 · <a href="index.html">首页</a> · <a href="api.html">脚本 API</a> · <a href="download.html">下载最新版</a></div></footer>
 </body>
 </html>

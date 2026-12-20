@@ -77,17 +77,17 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">v1.9.254 · Android / iOS · 2026-12-13</div>
+  <div class="badge">v1.9.301 · Android / iOS · 2026-12-20</div>
   <h1>神将世界助手<br><em>自动副本，轻松日常</em></h1>
   <p>副本、活动、定时任务，一个助手搞定。</p>
   <div class="actions">
-    <a class="btn" href="download.html?v=254">下载 Android 最新版 v1.9.254</a>
-    <a class="btn ghost" href="download.html?v=254&to=ios">iOS 安装包（网盘）</a>
-    <a class="btn ghost" href="help.html">查看使用帮助</a>
+    <a class="btn" href="download.html?v=301">下载 Android 最新版 v1.9.301</a>
+    <a class="btn ghost" href="download.html?v=301&to=ios">iOS 安装包（网盘）</a>
+    <a class="btn ghost" href="help.html">使用文档</a>
     <a class="btn ghost" href="api.html">脚本 API</a>
   </div>
   <div class="meta">Android 8.0 及以上 · 覆盖安装即可；若文件名变成 <b>.apk.1</b>，重命名为 <b>.apk</b> 再安装。</div>
-  <div class="meta">Android 安装包不放在本站：点下载会解析网盘分享，自动跳到其中的<b>飞书安装包链接</b>（当前 <b>v1.9.254</b>）；iOS 安装包为未签名 IPA（需自签：爱思助手 / AltStore / 自有证书），走网盘动态链接。</div>
+  <div class="meta">Android 安装包不放在本站：点下载会解析网盘分享，自动跳到其中的<b>飞书安装包链接</b>（当前 <b>v1.9.301</b>）；iOS 安装包为未签名 IPA（需自签：爱思助手 / AltStore / 自有证书），走网盘动态链接。</div>
 </div></section>
 
 <div class="wrap">
@@ -103,6 +103,16 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <h2 class="section-title" id="changelog">更新日志</h2>
   <p class="section-sub">最近几个版本的主要变化（只列与使用体验相关的部分）。</p>
   <ul class="changelog">
+    <li>
+      <span class="ver">v1.9.285 ~ v1.9.301</span><span class="date">2026-12-20</span>
+      <ul>
+        <li><b>全新完整使用文档</b>：本页更新为 v1.9.301 全功能指南，涵盖安装登录、副本/模式/武魂打法选择、抓器灵、20 个内置脚本、脚本市场、自定义脚本、姜姜 MCP、安全规范与常见问题。</li>
+        <li><b>脚本加密保护</b>：内置与脚本市场脚本加密存储并仅允许运行 / 移动 / 删除，无法查看或修改源码；只有用户自己编写的脚本可以编辑源码、移动、删除、运行。</li>
+        <li><b>设备违规名单</b>：脚本被提取、修改/读取内存、dump 文件、修改安装包发现即拉黑；Root、Xposed/LSPosed/Frida 注入、脚本篡改、停用守卫、调试器附加、异常接口调用、设备号伪造等首次警告、同项再犯拉黑。</li>
+        <li><b>战斗修复</b>：神孙策满蓄力 3 次后直接释放 217604054（不耗内力、不蓄力、不补发），删除导致秣马厉兵掉线的 36864 上报，并修复长图不追屏外怪；灵·杨修多波巨影改为每颗合并 ≤20 目标、0.06s 节流上报并合并日志，修复掉线与临期弹刷屏。</li>
+        <li><b>抓器灵 2.4.1 协议版</b>：1130 进图后每 150ms 轮换发送 1132，按 1133 实抓数量达到指定目标即停，不再受场景是否刷出影响；code=3 继续重试，code=4 才标记该品质达上限。</li>
+      </ul>
+    </li>
     <li>
       <span class="ver">v1.9.252 ~ v1.9.254</span><span class="date">2026-12-13</span>
       <ul>
@@ -239,6 +249,6 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   </ul>
 </div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.254 · <a href="help.html">使用帮助</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
+<footer><div class="wrap">神将世界助手 · v1.9.301 · <a href="help.html">使用文档</a> · <a href="api.html">脚本 API</a> · 文档随版本更新</div></footer>
 </body>
 </html>

@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>脚本 API 参考 · 神将世界助手</title>
+<!-- 神将世界助手 · 脚本 API 参考页 · 风兮 -->
 <style>
 :root{
   --bg:#0b111c; --bg2:#111a29; --card:#16202f; --card2:#1d2a3f;
   --stroke:#26354d; --text:#e9eff9; --dim:#8fa0ba; --accent:#4fc3f7; --ok:#4ade80;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.75}
+  -webkit-font-smoothing:antialiased;line-height:1.75;overflow-x:hidden}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(11,17,28,.9);
+header.top{position:sticky;top:0;z-index:30;background:rgba(11,17,28,.9);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--stroke)}
 header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .brand{font-size:17px;font-weight:700;letter-spacing:.3px}
@@ -24,62 +26,74 @@ header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
 nav.top{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--dim)}
 nav.top a{color:var(--dim)}
 nav.top a:hover{color:var(--accent)}
-.hero{padding:72px 0 44px;text-align:center}
-.hero h1{font-size:38px;line-height:1.25;margin:0 0 14px;letter-spacing:-.5px}
+nav.top a.cur{color:var(--accent);font-weight:600}
+.hero{padding:44px 0 22px;text-align:center}
+.hero h1{font-size:32px;line-height:1.25;margin:0 0 12px;letter-spacing:-.5px}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{color:var(--dim);font-size:15px;margin:0 auto 26px;max-width:620px}
+.hero p{color:var(--dim);font-size:14.5px;margin:0 auto 14px;max-width:680px}
 .badge{display:inline-block;padding:5px 12px;border:1px solid var(--stroke);border-radius:999px;
-  color:var(--dim);font-size:12px;margin-bottom:18px;letter-spacing:.4px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#06121f;
-  font-weight:700;font-size:15px;padding:13px 26px;border-radius:12px;transition:.15s}
-.btn:hover{filter:brightness(1.08);text-decoration:none}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--stroke);font-weight:600}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.meta{margin-top:16px;color:var(--dim);font-size:12.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:24px 0 60px}
-.card{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:20px}
-.card h3{margin:0 0 8px;font-size:15px;color:var(--text)}
-.card p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.7}
-.card .k{color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  color:var(--dim);font-size:12px;margin-bottom:14px;letter-spacing:.4px}
+.meta{color:var(--dim);font-size:12.5px}
+.searchwrap{position:sticky;top:60px;z-index:25;background:rgba(11,17,28,.95);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke);padding:12px 0}
+.searchbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.searchbar input{flex:1 1 260px;min-width:0;background:var(--card);border:1px solid var(--stroke);
+  color:var(--text);border-radius:10px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.searchbar input::placeholder{color:var(--dim)}
+.hits{color:var(--dim);font-size:12.5px;white-space:nowrap}
 footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);font-size:12.5px;text-align:center}
 
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:34px 0 70px}
-aside.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:26px 0 70px}
+aside.toc{position:sticky;top:120px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;
   border-right:1px solid var(--stroke);padding-right:16px}
 aside.toc .t{font-size:12px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
 aside.toc ul{list-style:none;margin:0;padding:0;font-size:13.5px}
-aside.toc ul ul{padding-left:12px}
 aside.toc li{margin:3px 0}
-aside.toc a{color:var(--dim);display:block;padding:4px 8px;border-radius:8px;border-left:2px solid transparent}
+aside.toc a{color:var(--dim);display:flex;gap:8px;align-items:baseline;justify-content:space-between;
+  padding:4px 8px;border-radius:8px;border-left:2px solid transparent;min-width:0}
+aside.toc a span.n{color:#5f728a;font-size:11.5px;flex:0 0 auto}
 aside.toc a:hover{color:var(--text);background:var(--card);text-decoration:none}
-article h1{font-size:30px;margin:0 0 18px;letter-spacing:-.4px}
-article h2{font-size:21px;margin:38px 0 14px;padding-top:6px;border-top:1px solid var(--stroke);padding-top:18px}
-article h3{font-size:16.5px;margin:26px 0 10px;color:var(--accent)}
-article h2,article h3{scroll-margin-top:84px}
+
+article{min-width:0}
 article p{color:#cfd9e8;font-size:14.5px}
-article li{color:#cfd9e8;font-size:14.5px}
-article strong{color:var(--text)}
 article code{background:var(--card2);color:#9fe3ff;padding:2px 6px;border-radius:6px;
   font-family:ui-monospace,Consolas,monospace;font-size:12.8px}
-article pre{background:#070c14;border:1px solid var(--stroke);border-radius:12px;padding:16px 18px;
-  overflow:auto;font-size:12.8px;line-height:1.65}
-article pre code{background:none;padding:0;color:#cfe6ff}
-article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px;display:block;overflow:auto}
-article th,article td{border:1px solid var(--stroke);padding:8px 12px;text-align:left}
-article th{background:var(--card);color:var(--text)}
-article td{color:#cfd9e8}
-article blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--accent);
-  background:var(--card);border-radius:0 10px 10px 0;color:var(--dim)}
-article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
+.group{background:var(--card);border:1px solid var(--stroke);border-radius:14px;
+  padding:18px 20px 6px;margin:0 0 16px;scroll-margin-top:132px;min-width:0}
+.group h2{margin:0 0 4px;font-size:18.5px;padding:0 0 12px;border-bottom:1px solid var(--stroke);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;letter-spacing:-.2px}
+.group .gcount{color:var(--dim);font-size:11.5px;font-weight:400;letter-spacing:0}
+.group.conventions{border-color:#2f4a6b;background:linear-gradient(180deg,#16263a,#16202f)}
+.group.conventions .desc p{margin:6px 0;color:#cfd9e8;font-size:14px}
+.api-item{padding:12px 0;border-top:1px solid var(--stroke);min-width:0}
+.api-item:first-of-type{border-top:none}
+.api-item h3{margin:0;font-weight:400;font-size:13px;line-height:1.5}
+.api-item h3 code{display:inline-block;max-width:100%;background:var(--card2);color:var(--accent);
+  padding:4px 9px;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:12.8px;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.api-item .desc{margin-top:8px}
+.api-item .desc p{margin:0 0 6px;color:#cfd9e8;font-size:14px;overflow-wrap:anywhere}
+.api-item .desc p:last-child{margin-bottom:0}
+.api-item .desc ul{margin:4px 0 6px;padding-left:20px;color:#cfd9e8;font-size:14px}
+.hidden{display:none !important}
+.empty{display:none;color:var(--dim);font-size:14px;text-align:center;padding:40px 0}
+.empty.show{display:block}
 @media(max-width:900px){
   header.top .wrap{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
   nav.top{width:100%;margin-left:0;gap:8px 16px;flex-wrap:wrap;line-height:1.5}
-  .layout{grid-template-columns:1fr;gap:18px}
+  .hero{padding:30px 0 16px}
+  .hero h1{font-size:25px}
+  .searchwrap{position:static}
+  .layout{grid-template-columns:1fr;gap:16px;padding-top:18px}
   aside.toc{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--stroke);
-    padding:0 0 14px}
-  article h2{border-top:none;padding-top:0}
-  article h2,article h3{scroll-margin-top:130px}
-  .hero h1{font-size:28px}
+    padding:0 0 12px;overflow:visible}
+  aside.toc ul{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  aside.toc li{margin:0;flex:0 0 auto}
+  aside.toc a{border:1px solid var(--stroke);border-radius:999px;white-space:nowrap;gap:6px}
+  aside.toc a:hover{border-left-color:var(--stroke)}
+  .group{scroll-margin-top:20px;padding:16px 14px 4px}
+  .group h2{font-size:16.5px}
 }
 </style>
 </head>
@@ -89,1463 +103,1161 @@ article hr{border:none;border-top:1px solid var(--stroke);margin:26px 0}
   <nav class="top">
     <a href="index.html">首页</a>
     <a href="help.html">使用帮助</a>
-    <a href="api.html">脚本 API</a>
+    <a class="cur" href="api.html">脚本 API</a>
     <a href="index.html#changelog">更新日志</a>
     <a href="download.html">下载最新版</a>
   </nav>
 </div></header>
 
-<div class="wrap"><div class="layout">
-  <aside class="toc"><div class="t">目录</div><div class="toc">
-<ul>
-<li><a href="#0">0. 一句话理解</a></li>
-<li><a href="#1">1. 脚本文件规范</a><ul>
-<li><a href="#11">1.1 文件头（必须）</a></li>
-<li><a href="#12">1.2 入口函数（必须）</a></li>
-<li><a href="#13">1.3 保存与调用</a></li>
-</ul>
-</li>
-<li><a href="#2">2. 运行时规则</a></li>
-<li><a href="#3-ctx">3. ctx 完整接口</a><ul>
-<li><a href="#31">3.1 基础</a></li>
-<li><a href="#32">3.2 信息</a></li>
-<li><a href="#33-app">3.3 交互（仅 App 内）</a></li>
-<li><a href="#34">3.4 战斗与数据</a></li>
-<li><a href="#341">3.4.1 异兽营 / 孵蛋</a></li>
-<li><a href="#342">3.4.2 煮酒答题</a></li>
-<li><a href="#343">3.4.3 篝火品酒 / 财神敬酒</a></li>
-<li><a href="#344">3.4.4 神秘商店</a></li>
-<li><a href="#35">3.5 已登录对象（高级）</a></li>
-<li><a href="#36">3.6 原始协议（危险）</a></li>
-<li><a href="#37-v19157">3.7 协议级开放接口（v1.9.157 新增）</a></li>
-</ul>
-</li>
-<li><a href="#4">4. 退出与错误</a></li>
-<li><a href="#5">5. 完整示例：城池孵蛋（插件式，不登录）</a></li>
-<li><a href="#6">6. 调试建议</a></li>
-<li><a href="#7">7. 限制与后续</a></li>
-<li><a href="#8">8. 安全</a></li>
-<li><a href="#9-v19157">9. 内置插件与协议速查（v1.9.163）</a><ul>
-<li><a href="#91-plugin_treasure_droppy-v220">9.1 天降宝箱（plugin_treasure_drop.py v2.2.0）</a></li>
-<li><a href="#92-plugin_minigame_ddppy-v100">9.2 星魂对对碰（plugin_minigame_ddp.py v1.0.0）</a></li>
-<li><a href="#93-plugin_forgepy-v220">9.3 锻造锤击（已移除，接口保留）</a></li>
-<li><a href="#94-vs">9.4 协议编号 vs 用途（易错）</a></li>
-<li><a href="#95-v19163">9.5 战魂殿攻打 &amp; 轮换副本（v1.9.163）</a></li>
-</ul>
-</li>
-</ul>
-</div>
-</aside>
-  <article><h1 id="09-api-v1">09 - 脚本 API 参考（v1）</h1>
-<blockquote>
-<p>适用版本：Android App <strong>1.9.166+</strong>（脚本宿主 API v1；本文档核对至 <strong>v1.9.251</strong>）<br />
-脚本目录：<code>/data/data/com.sjsj.bot/files/scripts/&lt;id&gt;/main.py</code><br />
-目的：让第三方脚本以“插件”方式复用 App 内<strong>已经登录</strong>的连接，不需要在脚本里再登录一次。</p>
-</blockquote>
-<hr />
-<h2 id="0">0. 一句话理解</h2>
-<p>脚本不是独立程序，而是<strong>跑在 App 内部、拿到已登录机器人对象的一段 Python</strong>：</p>
-<pre><code>App 登录 → bot.gs（已连接）
-              ↓
-        脚本 ctx.bot / ctx.gs
-              ↓
-     发协议、读状态、弹窗问用户
-</code></pre>
-<p>所以：</p>
-<ul>
-<li>✅ 脚本里<strong>不要</strong>再调用登录、不要再 new <code>SjsjBot</code>、不要读 <code>.cred_cache.json</code></li>
-<li>✅ 直接用 <code>ctx.gs</code> / <code>ctx.send()</code> 操作当前连接</li>
-<li>✅ 二次登录会顶掉 App 的连接，这就是之前“软件被卡掉”的原因</li>
-</ul>
-<hr />
-<h2 id="1">1. 脚本文件规范</h2>
-<h3 id="11">1.1 文件头（必须）</h3>
-<pre><code class="language-python"># @name 城池孵蛋
-# @version 1.0.0
-# @author 你的名字
-# @api 1
-# @desc 一句话说明
-# @entry run
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>必填</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>@name</code></td>
-<td>是</td>
-<td>列表显示名；编辑页名称留空时用它</td>
-</tr>
-<tr>
-<td><code>@version</code></td>
-<td>否</td>
-<td>默认 <code>1.0.0</code></td>
-</tr>
-<tr>
-<td><code>@author</code></td>
-<td>否</td>
-<td>默认“未知”</td>
-</tr>
-<tr>
-<td><code>@api</code></td>
-<td>否</td>
-<td>脚本要求的宿主 API 版本，超过 App 支持版本会拒绝保存</td>
-</tr>
-<tr>
-<td><code>@desc</code></td>
-<td>否</td>
-<td>列表里的说明文字</td>
-</tr>
-<tr>
-<td><code>@entry</code></td>
-<td>否</td>
-<td>入口函数名，默认 <code>run</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="12">1.2 入口函数（必须）</h3>
-<pre><code class="language-python">def run(ctx):
-    ...
-</code></pre>
-<ul>
-<li>必须有且只有一个参数 <code>ctx</code>。</li>
-<li>保存时会做 <code>ast.parse</code> 语法检查，并检查入口函数是否存在。</li>
-<li>单文件、UTF-8、最大 256 KB。</li>
-</ul>
-<h3 id="13">1.3 保存与调用</h3>
-<ul>
-<li>App「脚本」页：<strong>导入 .py</strong> / <strong>粘贴新建</strong> → 保存后变成列表里的卡片</li>
-<li>卡片按钮：<strong>运行 / 编辑 / 删除</strong></li>
-<li>运行中禁止删除、禁止修改当前脚本</li>
-<li>同一时间只能跑一个任务（脚本与副本/器灵互斥）</li>
-</ul>
-<hr />
-<h2 id="2">2. 运行时规则</h2>
-<table>
-<thead>
-<tr>
-<th>规则</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>后台线程</td>
-<td>脚本在独立 daemon 线程运行，不阻塞界面</td>
-</tr>
-<tr>
-<td>协作式停止</td>
-<td>循环里必须调用 <code>ctx.check_stop()</code>；阻塞等待用 <code>ctx.sleep()</code></td>
-</tr>
-<tr>
-<td>异常隔离</td>
-<td>脚本报错只写日志，不会让 App 崩溃</td>
-</tr>
-<tr>
-<td>停止</td>
-<td>点“停止当前脚本”会置停止位；正在 <code>ctx.dungeon()</code> 时会等本关结束</td>
-</tr>
-<tr>
-<td>弹窗</td>
-<td>交互 API 会阻塞脚本线程，直到用户操作完成；停止时会自动按“取消”返回</td>
-</tr>
-<tr>
-<td>线程安全</td>
-<td>不要在脚本里自己开线程操作 <code>ctx.gs</code>，协议并发会触发风控</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="3-ctx">3. ctx 完整接口</h2>
-<h3 id="31">3.1 基础</h3>
-<table>
-<thead>
-<tr>
-<th>接口</th>
-<th>返回</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.api_version</code></td>
-<td><code>int</code></td>
-<td>宿主 API 版本，当前 <code>1</code></td>
-</tr>
-<tr>
-<td><code>ctx.name</code></td>
-<td><code>str</code></td>
-<td>脚本名</td>
-</tr>
-<tr>
-<td><code>ctx.meta</code></td>
-<td><code>dict</code></td>
-<td>文件头元数据（只读副本）</td>
-</tr>
-<tr>
-<td><code>ctx.log(msg)</code></td>
-<td><code>None</code></td>
-<td>写 App 日志，自动加 <code>[脚本:名字]</code> 前缀</td>
-</tr>
-<tr>
-<td><code>ctx.sleep(sec)</code></td>
-<td><code>None</code></td>
-<td>可被停止打断的等待</td>
-</tr>
-<tr>
-<td><code>ctx.check_stop()</code></td>
-<td><code>None</code></td>
-<td>已请求停止时抛 <code>ScriptStop</code></td>
-</tr>
-<tr>
-<td><code>ctx.stopped</code></td>
-<td><code>bool</code></td>
-<td>是否已请求停止</td>
-</tr>
-<tr>
-<td><code>ctx.exit(msg="")</code></td>
-<td>不返回</td>
-<td>主动结束脚本，抛 <code>ScriptExit</code></td>
-</tr>
-<tr>
-<td><code>ctx.require_online()</code></td>
-<td><code>gs</code></td>
-<td>未登录时抛 <code>RuntimeError</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="32">3.2 信息</h3>
-<table>
-<thead>
-<tr>
-<th>接口</th>
-<th>返回</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.info()</code></td>
-<td><code>dict</code></td>
-<td>框架、App、账号、脚本、任务信息，见下表</td>
-</tr>
-<tr>
-<td><code>ctx.status()</code></td>
-<td><code>dict</code></td>
-<td>账号在线状态、角色、uid、地图、HP</td>
-</tr>
-</tbody>
-</table>
-<p><code>ctx.info()</code> 返回：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>类型</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>api_version</code></td>
-<td>int</td>
-<td>宿主 API 版本</td>
-</tr>
-<tr>
-<td><code>app_version</code></td>
-<td>str</td>
-<td>App 版本名，如 <code>1.9</code>；PC 上为 <code>unknown</code></td>
-</tr>
-<tr>
-<td><code>script_id</code></td>
-<td>str</td>
-<td>当前脚本 ID</td>
-</tr>
-<tr>
-<td><code>script_name</code></td>
-<td>str</td>
-<td>当前脚本名</td>
-</tr>
-<tr>
-<td><code>online</code></td>
-<td>bool</td>
-<td>是否在线</td>
-</tr>
-<tr>
-<td><code>uid</code></td>
-<td>int</td>
-<td>角色 uid</td>
-</tr>
-<tr>
-<td><code>role</code></td>
-<td>str</td>
-<td>角色名</td>
-</tr>
-<tr>
-<td><code>map</code></td>
-<td>str</td>
-<td>当前地图</td>
-</tr>
-<tr>
-<td><code>task</code></td>
-<td>str</td>
-<td><code>script</code> / <code>dungeon</code> / <code>catch</code> / <code>idle</code></td>
-</tr>
-<tr>
-<td><code>elapsed</code></td>
-<td>int</td>
-<td>脚本已运行秒数</td>
-</tr>
-</tbody>
-</table>
-<p><code>ctx.status()</code> 返回：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>类型</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>online</code></td>
-<td>bool</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>str</td>
-</tr>
-<tr>
-<td><code>uid</code></td>
-<td>int</td>
-</tr>
-<tr>
-<td><code>map</code></td>
-<td>str</td>
-</tr>
-<tr>
-<td><code>hp</code></td>
-<td>int / None</td>
-</tr>
-</tbody>
-</table>
-<h3 id="33-app">3.3 交互（仅 App 内）</h3>
-<table>
-<thead>
-<tr>
-<th>接口</th>
-<th>返回</th>
-<th>取消时</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.input(title, hint="", default="", password=False)</code></td>
-<td><code>str</code></td>
-<td><code>None</code></td>
-</tr>
-<tr>
-<td><code>ctx.input_multiline(title, hint="", default="")</code></td>
-<td><code>str</code></td>
-<td><code>None</code></td>
-</tr>
-<tr>
-<td><code>ctx.select(title, options, default=0)</code></td>
-<td><code>int</code> 下标</td>
-<td><code>-1</code></td>
-</tr>
-<tr>
-<td><code>ctx.confirm(title, message)</code></td>
-<td><code>bool</code></td>
-<td><code>False</code></td>
-</tr>
-<tr>
-<td><code>ctx.alert(title, message)</code></td>
-<td><code>None</code></td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>ctx.toast(message)</code></td>
-<td><code>None</code></td>
-<td>不阻塞</td>
-</tr>
-<tr>
-<td><code>ctx.copy_text(text)</code></td>
-<td><code>bool</code></td>
-<td>写入系统剪贴板</td>
-</tr>
-<tr>
-<td><code>ctx.get_clipboard()</code></td>
-<td><code>str</code></td>
-<td>读取系统剪贴板，失败返回 <code>""</code></td>
-</tr>
-<tr>
-<td><code>ctx.save_text(name, content)</code></td>
-<td><code>str</code> / <code>None</code></td>
-<td>保存到 <code>下载/SJSJBot/</code>，返回可读路径；失败回退 App 外部目录</td>
-</tr>
-</tbody>
-</table>
-<p>说明：</p>
-<ul>
-<li><code>options</code> 传 Python 列表，元素会转成字符串。</li>
-<li><code>password=True</code> 时输入框内容显示为圆点。</li>
-<li>弹窗在 App 主线程显示，脚本线程等待；用户点返回键等同取消。</li>
-<li>PC 端没有 UI，以上接口会记录一条日志并返回默认值（<code>None</code> / <code>-1</code> / <code>False</code>），方便干跑逻辑。</li>
-</ul>
-<p>示例：</p>
-<pre><code class="language-python">def run(ctx):
-    mode = ctx.select(&quot;选择模式&quot;, [&quot;普通&quot;, &quot;高级&quot;, &quot;全部&quot;], 0)
-    if mode &lt; 0:
-        return
-
-    times_text = ctx.input(&quot;孵化次数&quot;, &quot;输入数字&quot;, &quot;10&quot;)
-    if times_text is None:
-        return
-    try:
-        times = int(times_text)
-    except ValueError:
-        ctx.alert(&quot;参数错误&quot;, &quot;次数必须是整数&quot;)
-        return
-
-    if not ctx.confirm(&quot;确认&quot;, &quot;将孵化 %d 次，是否继续？&quot; % times):
-        return
-
-    ctx.toast(&quot;开始孵化&quot;)
-    for i in range(times):
-        ctx.check_stop()
-        ctx.log(&quot;第 %d/%d 次&quot; % (i + 1, times))
-        ctx.sleep(1.5)
-    ctx.alert(&quot;完成&quot;, &quot;孵化结束&quot;)
-</code></pre>
-<h3 id="34">3.4 战斗与数据</h3>
-<table>
-<thead>
-<tr>
-<th>接口</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.dungeon(pass_id, style="guanyu", times=1, max_stages=10)</code></td>
-<td>同步刷副本，复用现有打法</td>
-</tr>
-<tr>
-<td><code>ctx.catch(qualities=(5,), soul_id=None, appraise=False)</code></td>
-<td>进入抓器灵并循环，直到停止</td>
-</tr>
-<tr>
-<td><code>ctx.start_catchcat(style="guanyu", hit_all=False, resource=None)</code></td>
-<td>一键完成今日躲猫猫；<code>style</code>=打法名，<code>hit_all</code>=全屏命中，<code>resource</code>=覆盖默认资源类型(neili/rage/special)</td>
-</tr>
-<tr>
-<td><code>ctx.stop_catchcat()</code></td>
-<td>停止躲猫猫（中断战斗→退战魂殿，保持在线）</td>
-</tr>
-<tr>
-<td><code>ctx.catchcat_state()</code></td>
-<td>查询今日躲猫猫谜题状态（不占任务位）</td>
-</tr>
-<tr>
-<td><code>ctx.soul_list(timeout=6)</code></td>
-<td>拉武魂列表，返回 <code>list[dict]</code></td>
-</tr>
-<tr>
-<td><code>ctx.switch_soul(slot, timeout=8)</code></td>
-<td>切换武魂，返回 0 表示成功</td>
-</tr>
-<tr>
-<td><code>ctx.bag(timeout=10)</code></td>
-<td>刷新背包，返回 <code>list[dict]</code>，每条带 <code>name</code>（本地名称映射）；武魂异宝（<code>type=5</code>）额外带 <code>treasureLevel</code>、<code>treasureEquip</code></td>
-</tr>
-<tr>
-<td><code>ctx.bag_use(index, timeout=6)</code></td>
-<td>使用背包物品（1031/1060），返回 <code>{ok,msg,itemId,count,code}</code></td>
-</tr>
-<tr>
-<td><code>ctx.soul_equip(slot, bag_index, timeout=8)</code></td>
-<td>把器魂球装到出战槽（5635/5636）</td>
-</tr>
-<tr>
-<td><code>ctx.soul_unequip(slot, timeout=8)</code></td>
-<td>卸下武魂到背包（5658 封印/5659）</td>
-</tr>
-</tbody>
-</table>
-<h3 id="341">3.4.1 异兽营 / 孵蛋</h3>
-<table>
-<thead>
-<tr>
-<th>接口</th>
-<th>返回</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.camp_state()</code></td>
-<td><code>dict</code></td>
-<td>读取孵蛋池 + 异兽营背包 + 资源，见下</td>
-</tr>
-<tr>
-<td><code>ctx.camp_incubate(building_id, bag_index)</code></td>
-<td><code>dict</code></td>
-<td>开始孵蛋；<code>building_id</code>=103/104，<code>bag_index</code>=<code>eggs[i]["index"]</code></td>
-</tr>
-<tr>
-<td><code>ctx.camp_collect(building_id)</code></td>
-<td><code>dict</code></td>
-<td>领取孵蛋产物</td>
-</tr>
-<tr>
-<td><code>ctx.camp_speedup(building_id)</code></td>
-<td><code>dict</code></td>
-<td>加速孵蛋（会消耗资源，默认不用）</td>
-</tr>
-<tr>
-<td><code>ctx.camp_farm_plant(building_id, count=0, seed_id=0)</code></td>
-<td><code>dict</code></td>
-<td>种植石料/肉块；<code>building_id</code>=2 石料地 / 3 肉块地，<code>count=0</code> 种满所有空格，<code>seed_id=0</code> 沿用已有种子或默认（104/4）</td>
-</tr>
-<tr>
-<td><code>ctx.camp_farm_collect(building_id, count=0)</code></td>
-<td><code>dict</code></td>
-<td>领取石料/肉块；<code>building_id</code>=2 石料地 / 3 肉块地，<code>count=0</code> 表示领取全部已成熟组</td>
-</tr>
-<tr>
-<td><code>ctx.camp_claim_rewards(max_count=20)</code></td>
-<td><code>dict</code></td>
-<td>城池战报：领取所有胜利且未领的铜币奖励（30503/30507，每条间隔 800ms）</td>
-</tr>
-<tr>
-<td><code>ctx.camp_repair_wall(times=3)</code></td>
-<td><code>dict</code></td>
-<td>城池战报：城墙耐久 &lt;100 时用石料修补（30480/30481，每次捐 10，<code>ret=1</code> 成功）</td>
-</tr>
-</tbody>
-</table>
-<p><code>ctx.camp_state()</code> 返回：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>类型</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pools</code></td>
-<td><code>list[dict]</code></td>
-<td>池状态，固定 2 个（103 太虚池 / 104 太清池）</td>
-</tr>
-<tr>
-<td><code>eggs</code></td>
-<td><code>list[dict]</code></td>
-<td>背包里的天命蛋（610001~610999）</td>
-</tr>
-<tr>
-<td><code>others</code></td>
-<td><code>list[dict]</code></td>
-<td>背包里其它物品（原始记录）</td>
-</tr>
-<tr>
-<td><code>res</code></td>
-<td><code>dict</code></td>
-<td><code>{33: 石料, 34: 肉块, 36: 神军石}</code></td>
-</tr>
-<tr>
-<td><code>farms</code></td>
-<td><code>list[dict]</code></td>
-<td>石料地/肉块地，见下</td>
-</tr>
-<tr>
-<td><code>bagNum</code></td>
-<td><code>int</code></td>
-<td>异兽营背包容量</td>
-</tr>
-<tr>
-<td><code>text</code></td>
-<td><code>str</code></td>
-<td>可直接弹窗/打印的中文摘要</td>
-</tr>
-</tbody>
-</table>
-<p><code>farms[i]</code> 字段（资源生产建筑）：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>building</code></td>
-<td>2 石料地 / 3 肉块地 / 101 材料地</td>
-</tr>
-<tr>
-<td><code>name</code> / <code>resName</code></td>
-<td>显示名 / 产出资源名</td>
-</tr>
-<tr>
-<td><code>level</code> / <code>total</code> / <code>ready</code></td>
-<td>等级 / 总格数 / 已成熟的组数</td>
-</tr>
-<tr>
-<td><code>empty</code> / <code>seed</code></td>
-<td>空格数 / 上次使用的种子 ID（无则默认 104/4）</td>
-</tr>
-<tr>
-<td><code>grids</code></td>
-<td><code>[{index, farmId, status, endTs, remain}]</code>，<code>status</code>=empty/growing/ready</td>
-</tr>
-<tr>
-<td><code>grids[i].farmId</code></td>
-<td>该格种子 ID，0 表示空格</td>
-</tr>
-</tbody>
-</table>
-<p><code>camp_farm_plant</code> 返回：</p>
-<pre><code class="language-python">{&quot;ok&quot;: True,  &quot;done&quot;: 3, &quot;empty&quot;: 3, &quot;seed&quot;: 104, &quot;refreshed&quot;: True, &quot;msg&quot;: &quot;种植成功 3 格&quot;}
-{&quot;ok&quot;: False, &quot;ret&quot;: -12, &quot;done&quot;: 0, &quot;msg&quot;: &quot;种植失败：建筑等级与种子等级不符&quot;}
-</code></pre>
-<p>种植错误码（30471）：<code>-9</code> 生产资源建筑错误、<code>-10</code> 建筑不存在、<code>-12</code> 建筑等级与种子等级不符、<code>-13</code> 地块已在生产中、<code>-15</code> 资源满、<code>-16</code> 资源不足、<code>-17</code> 仓库容量不足。<br />
-<code>count=0</code> 或达到空格数时走客户端「一键种满」（<code>gridIndex=0</code>），只发一包。</p>
-<p><code>camp_farm_collect</code> 返回：</p>
-<pre><code class="language-python">{&quot;ok&quot;: True,  &quot;done&quot;: 2, &quot;ready&quot;: 2, &quot;msg&quot;: &quot;领取成功 2 组&quot;}
-{&quot;ok&quot;: False, &quot;ret&quot;: -17, &quot;done&quot;: 0, &quot;msg&quot;: &quot;领取失败：仓库容量不足&quot;}
-</code></pre>
-<p>资源领取错误码（30473）：<code>1</code> 成功、<code>-11</code> 无法采集、<code>-14</code> 时间未到、<code>-15</code> 资源满、<code>-17</code> 仓库容量不足。</p>
-<p><code>pools[i]</code> 字段：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>building</code></td>
-<td>103 / 104</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>太虚池 / 太清池</td>
-</tr>
-<tr>
-<td><code>level</code></td>
-<td>池等级</td>
-</tr>
-<tr>
-<td><code>duration</code></td>
-<td>该等级总孵蛋时长（秒）</td>
-</tr>
-<tr>
-<td><code>eggId</code> / <code>eggName</code></td>
-<td>正在孵的蛋；空闲为 0/空串</td>
-</tr>
-<tr>
-<td><code>beastId</code> / <code>quality</code> / <code>ability</code></td>
-<td>产物预览</td>
-</tr>
-<tr>
-<td><code>endTs</code></td>
-<td>完成时间戳（秒）</td>
-</tr>
-<tr>
-<td><code>remain</code></td>
-<td>剩余秒数（已夹到 ≥0）</td>
-</tr>
-<tr>
-<td><code>status</code></td>
-<td><code>idle</code> 空闲 / <code>hatching</code> 孵化中 / <code>ready</code> 可领取</td>
-</tr>
-</tbody>
-</table>
-<p><code>eggs[i]</code> 字段：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>index</code></td>
-<td>背包记录下标，<strong>孵蛋时传给 <code>camp_incubate</code></strong></td>
-</tr>
-<tr>
-<td><code>id</code> / <code>name</code></td>
-<td>蛋 ID / 中文名</td>
-</tr>
-<tr>
-<td><code>num</code></td>
-<td>数量</td>
-</tr>
-<tr>
-<td><code>cost33</code> / <code>cost34</code></td>
-<td>需要石料 / 肉块</td>
-</tr>
-<tr>
-<td><code>enough</code></td>
-<td>当前资源是否够（已按 <code>res</code> 判断）</td>
-</tr>
-<tr>
-<td><code>quality</code> / <code>qualityId</code></td>
-<td>品质字段（原样）</td>
-</tr>
-</tbody>
-</table>
-<p><code>ctx.camp_incubate</code> / <code>camp_collect</code> / <code>camp_speedup</code> 返回：</p>
-<pre><code class="language-python">{&quot;ok&quot;: True,  &quot;msg&quot;: &quot;开始孵蛋：三才蛋&quot;, ...}       # 成功
-{&quot;ok&quot;: False, &quot;msg&quot;: &quot;材料不足&quot;, &quot;ret&quot;: -16}        # 失败，ret 为服务器错误码
-</code></pre>
-<p>孵蛋错误码（30601）：<code>1</code> 蛋不足、<code>-16</code> 材料不足、<code>-13</code> 孵蛋中。<br />
-领取（30603）：<code>ret=1</code> 背包满。<br />
-加速（30605）：<code>ret=1</code> 资源不足。</p>
-<p>孵蛋总时长只由池等级决定（<code>propUnifyBuilding</code> 配置）：</p>
-<table>
-<thead>
-<tr>
-<th>池等级</th>
-<th>总时长</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Lv1</td>
-<td>5 小时</td>
-</tr>
-<tr>
-<td>Lv2</td>
-<td>4 小时 30 分</td>
-</tr>
-<tr>
-<td>Lv3</td>
-<td>4 小时</td>
-</tr>
-<tr>
-<td>Lv4</td>
-<td>3 小时 30 分</td>
-</tr>
-<tr>
-<td>Lv5</td>
-<td>3 小时</td>
-</tr>
-</tbody>
-</table>
-<p>孵蛋协议速查：</p>
-<table>
-<thead>
-<tr>
-<th>请求</th>
-<th>回包</th>
-<th>包体</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>30600</code></td>
-<td><code>30601</code></td>
-<td><code>int buildingId, int bagIndex</code></td>
-</tr>
-<tr>
-<td><code>30602</code></td>
-<td><code>30603</code></td>
-<td><code>int buildingId</code></td>
-</tr>
-<tr>
-<td><code>30604</code></td>
-<td><code>30605</code></td>
-<td><code>int buildingId</code></td>
-</tr>
-<tr>
-<td><code>1180</code> / <code>1170</code></td>
-<td><code>1181</code> / <code>1171</code></td>
-<td>异兽营背包（1171 多一个 <code>isFull</code>）</td>
-</tr>
-<tr>
-<td><code>30466</code></td>
-<td><code>30467</code></td>
-<td><code>int ret, uint pid</code> + 资源段 + 建筑段（103/104 各带 5 个 int 池状态）</td>
-</tr>
-<tr>
-<td><code>30476</code></td>
-<td><code>30477</code></td>
-<td>王国状态，回包后客户端再发 <code>30466</code></td>
-</tr>
-<tr>
-<td><code>30470</code></td>
-<td><code>30471</code></td>
-<td><code>int buildingId, int gridIndex, int seedId</code> → <code>int ret, uint pid</code>（种植；<code>gridIndex=0</code> 种满空格）</td>
-</tr>
-<tr>
-<td><code>30472</code></td>
-<td><code>30473</code></td>
-<td><code>int buildingId, int gridIndex</code> → <code>int ret</code>（领取资源地一组）</td>
-</tr>
-</tbody>
-</table>
-<p>资源地数据在 30467 建筑段内：建筑 <code>2/3/101</code> 附带 <code>int count</code> + count × (<code>short gridIndex, int farmId, int readyTs</code>)，<code>farmId=0</code> 为空格，<code>readyTs &lt;= now</code> 且 <code>farmId != 0</code> 即可领取。</p>
-<blockquote>
-<p>池状态 5 个 int：<code>eggId, endTs(秒), beastId, quality, ability</code>。</p>
-</blockquote>
-<h3 id="342">3.4.2 煮酒答题</h3>
-<p>本地题库随 App 内置（种子 140 条），学习到的新答案写入 App 私有目录 <code>bonfire_answers.json</code>。</p>
-<table>
-<thead>
-<tr>
-<th>接口</th>
-<th>返回</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.bonfire_state()</code></td>
-<td><code>dict</code>/<code>None</code></td>
-<td>发 9006 并等 9007，返回当前答题状态；超时返回 <code>None</code></td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_open()</code></td>
-<td><code>dict</code>/<code>None</code></td>
-<td>9008(flag=1, idx=0) 开启答题，返回 9009</td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_answer(index)</code></td>
-<td><code>dict</code>/<code>None</code></td>
-<td>9008(flag=0, idx=index) 提交答案，<code>index</code> 1~4，返回 9009</td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_bank_size()</code></td>
-<td><code>int</code></td>
-<td>本地题库条数</td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_bank_answer(qid)</code></td>
-<td><code>int</code></td>
-<td>题库答案；<code>0</code> 表示没有</td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_learn(qid, answer)</code></td>
-<td><code>bool</code></td>
-<td>写入/纠正答案（自动落盘）</td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_import(text)</code></td>
-<td><code>(新增数, 总数)</code></td>
-<td>解析 <code>123: 4</code> 或 <code>var importMap = {123:4}</code></td>
-</tr>
-<tr>
-<td><code>ctx.bonfire_export()</code></td>
-<td><code>str</code></td>
-<td>导出为 <code>var importMap = {...};</code></td>
-</tr>
-</tbody>
-</table>
-<p><code>ctx.bonfire_state()</code> 返回字段：</p>
-<table>
-<thead>
-<tr>
-<th>字段</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>answerStatus</code></td>
-<td><code>0</code> 未开始 / <code>1</code> 答题中 / <code>2</code> 已作答（<code>answerIndex</code> 即正确答案）/ <code>3</code> 已结束</td>
-</tr>
-<tr>
-<td><code>statusEndTime</code></td>
-<td>本状态结束时间戳（秒）</td>
-</tr>
-<tr>
-<td><code>questionId</code></td>
-<td>题目 ID（学习时作为 key）</td>
-</tr>
-<tr>
-<td><code>selectAnswerIndex</code></td>
-<td>已选答案，<code>0</code> 表示未作答</td>
-</tr>
-<tr>
-<td><code>answerIndex</code></td>
-<td>正确答案，<code>0</code> 表示尚未公布</td>
-</tr>
-<tr>
-<td><code>answerReward</code></td>
-<td>累计奖励</td>
-</tr>
-<tr>
-<td><code>questionIndex</code></td>
-<td>第几题</td>
-</tr>
-</tbody>
-</table>
-<p>协议速查：</p>
-<table>
-<thead>
-<tr>
-<th>请求</th>
-<th>回包</th>
-<th>包体</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>9006</code>（空）</td>
-<td><code>9007</code></td>
-<td><code>7×int32</code>，无前导字段</td>
-</tr>
-<tr>
-<td><code>9008</code></td>
-<td><code>9009</code></td>
-<td>请求 <code>int flag, int idx</code>；回包 <code>int result, int questionId, int selectAnswerIndex</code></td>
-</tr>
-</tbody>
-</table>
-<p>节奏要点：答完后需<strong>主动再发一次 9006</strong> 才会推进到下一题（约 2~3 秒）；只在 <code>answerStatus=2</code> 或 <code>selectAnswerIndex&gt;0</code> 时学习答案，未作答时 <code>sel=0/ans=0</code> 不能学。</p>
-<h3 id="343">3.4.3 篝火品酒 / 财神敬酒</h3>
-<p>品酒状态来自服务器 9002 / 9003 / 9005 被动包。App 解析到活动已开启、奖励可领取且未达到每日上限时，会自动领取奖励；重复状态包不会并发或频繁重复请求。脚本通常只需读取状态，不必编写领取循环。</p>
-<table>
-<thead>
-<tr><th>接口</th><th>返回</th><th>说明</th></tr>
-</thead>
-<tbody>
-<tr><td><code>ctx.bonfire_drink()</code></td><td><code>dict</code></td><td>最近一次品酒状态快照；<strong>不主动发送查询</strong></td></tr>
-<tr><td><code>ctx.bonfire_drink_claim(timeout=8)</code></td><td><code>dict</code>/<code>None</code></td><td>手动领取品酒奖励（9004 → 9005）；成功活力 +10，每日最多 8 次</td></tr>
-<tr><td><code>ctx.bonfire_toast_state(timeout=6)</code></td><td><code>dict</code>/<code>None</code></td><td>主动查询财神敬酒状态（9012 → 9013）</td></tr>
-<tr><td><code>ctx.bonfire_toast(wine, timeout=6)</code></td><td><code>dict</code>/<code>None</code></td><td>消耗对应酒道具敬酒（9016 → 9017）；<code>wine</code> 只能取 <code>22001~22004</code></td></tr>
-<tr><td><code>ctx.bonfire_toast_claim(timeout=8)</code></td><td><code>dict</code>/<code>None</code></td><td>领取财神敬酒奖励（9014 → 9015）</td></tr>
-</tbody>
-</table>
-<p><code>bonfire_drink()</code> 常用字段：<code>open</code>（活动是否开启）、<code>rewardCount</code>（已领次数）、<code>progress</code>（品酒进度）、<code>rewardStatus</code>（<code>1</code> 表示可领取）、<code>rewardTime</code>（奖励时间）。<code>bonfire_toast_state()</code> 返回 <code>toastStatus</code>、<code>toastProgress</code>、<code>myToastValue</code>、<code>toastTime</code>、<code>toastRewardStatus</code> 等字段。</p>
-<pre><code class="language-python">drink = ctx.bonfire_drink()
-ctx.log("品酒进度 %s，已领取 %s/8" % (
-    drink.get("progress"), drink.get("rewardCount", 0)))
-
-# 通常由 App 自动领取；仅需要主动补领时调用：
-# result = ctx.bonfire_drink_claim()
-
-toast = ctx.bonfire_toast_state()
-if toast:
-    ctx.log("敬酒进度：%s" % toast.get("toastProgress"))
-
-# 确认要消耗酒道具后再调用：
-# ctx.bonfire_toast(22001)
-</code></pre>
-<blockquote><p><code>bonfire_drink()</code> 读取的是缓存快照，刚登录时可能尚无数据；高频调用不会促使服务器更新状态。主动操作超时返回 <code>None</code>，无效酒道具 ID 会抛出 <code>ValueError</code>。</p></blockquote>
-<h3 id="344">3.4.4 神秘商店</h3>
-<p>查看商品、补券刷新和购买商品均复用 App 当前登录连接。<strong>刷新与购买会实际消耗刷新券或银两</strong>，脚本应先展示商品与费用，再由用户确认。</p>
-<table>
-<thead>
-<tr><th>接口</th><th>返回</th><th>说明</th></tr>
-</thead>
-<tbody>
-<tr><td><code>ctx.shop_view(timeout=8)</code></td><td><code>dict</code></td><td>重新获取商店，返回商品、银两、刷新券和倒计时</td></tr>
-<tr><td><code>ctx.shop_refresh(timeout=8)</code></td><td><code>dict</code></td><td>刷新商品；券不足时先按 <strong>200 银两/张</strong>购买所缺数量（商城序号 <code>429</code>），再刷新</td></tr>
-<tr><td><code>ctx.shop_buy(ui_index, timeout=8)</code></td><td><code>dict</code></td><td>购买指定商品；<code>ui_index</code> 必须传商品的 <code>ui</code> 字段（从 1 开始），不是数组下标</td></tr>
-</tbody>
-</table>
-<p><code>shop_view()</code> 主要返回字段：</p>
-<table>
-<thead>
-<tr><th>字段</th><th>说明</th></tr>
-</thead>
-<tbody>
-<tr><td><code>ok</code> / <code>msg</code></td><td>操作是否成功 / 提示文本</td></tr>
-<tr><td><code>money</code></td><td>当前银两；未知时为 <code>-1</code></td></tr>
-<tr><td><code>scroll</code></td><td>当前刷新券数量</td></tr>
-<tr><td><code>refreshCount</code></td><td>已刷新次数</td></tr>
-<tr><td><code>staticNeed</code></td><td>本次刷新所需刷新券总数</td></tr>
-<tr><td><code>need</code></td><td>当前还需补购的刷新券数量</td></tr>
-<tr><td><code>couponPrice</code></td><td>每张刷新券价格，当前为 <code>200</code> 银两</td></tr>
-<tr><td><code>tick</code></td><td>距下次固定刷新的倒计时文本</td></tr>
-<tr><td><code>items</code></td><td>商品列表；每项含 <code>ui</code>、<code>configId</code>、<code>name</code>、<code>num</code>、<code>price</code>、<code>resType</code>、<code>resName</code>、<code>treasure</code>、<code>buyed</code></td></tr>
-</tbody>
-</table>
-<p><code>shop_refresh()</code> 的结果还包含 <code>bought</code>（本次补购券数）、<code>cost</code>（补购花费银两）和 <code>refreshCount</code>。若补购成功但刷新失败，也会返回已产生的 <code>bought</code> 与 <code>cost</code>。</p>
-<pre><code class="language-python">shop = ctx.shop_view()
-if not shop.get("ok"):
-    ctx.log(shop.get("msg", "读取商店失败"))
-else:
-    ctx.log("银两 %s，刷新券 %s，还需补购 %s 张" % (
-        shop.get("money"), shop.get("scroll"), shop.get("need")))
-    items = shop.get("items") or []
-    if items:
-        first = items[0]
-        ctx.log("首件商品 ui=%s：%s" % (first["ui"], first.get("name")))
-        # 确认商品和价格后，使用 ui，而不是列表下标 0：
-        # result = ctx.shop_buy(first["ui"])
-
-    # 确认愿意补购所缺刷新券并刷新后再执行：
-    # result = ctx.shop_refresh()
-    # ctx.log(result.get("msg"))
-</code></pre>
-<h3 id="35">3.5 已登录对象（高级）</h3>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.bot</code></td>
-<td>当前 <code>SjsjBot</code> 实例</td>
-</tr>
-<tr>
-<td><code>ctx.gs</code></td>
-<td>当前 <code>GameSession</code>（已连接 socket）</td>
-</tr>
-<tr>
-<td><code>ctx.pass_handler</code></td>
-<td>副本处理器</td>
-</tr>
-<tr>
-<td><code>ctx.soul</code></td>
-<td>武魂处理器</td>
-</tr>
-<tr>
-<td><code>ctx.goods</code></td>
-<td>背包处理器</td>
-</tr>
-<tr>
-<td><code>ctx.combat</code></td>
-<td>战斗处理器</td>
-</tr>
-</tbody>
-</table>
-<h3 id="36">3.6 原始协议（危险）</h3>
-<pre><code class="language-python">ctx.send(proto, data)
-</code></pre>
-<ul>
-<li><code>proto</code>：协议号，<code>int</code></li>
-<li><code>data</code>：<code>bytes</code> 或十六进制字符串（<code>"01 02 FF"</code> / <code>"0102ff"</code> 均可）</li>
-<li>返回 <code>gs.send</code> 的结果；<strong>只发不收</strong>，不等服务器回复。</li>
-</ul>
-<blockquote>
-<p>⚠ 使用 <code>ctx.send</code> / <code>ctx.bot</code> / <code>ctx.gs</code> 的脚本会在列表里标 <code>⚠ 原始协议</code>。<br />
-高频发包、双弹并行等形态会触发踢线/封号，参考 <code>03-副本战斗与风控.md</code>。</p>
-</blockquote>
-<h3 id="37-v19157">3.7 协议级开放接口（v1.9.157 新增）</h3>
-<blockquote>
-<p>设计原则：<strong>框架只给原语，业务由开发者自己封装</strong>。不再为每个活动单独加接口——<br />
-你能对协议做的事情，这里全部开放。</p>
-</blockquote>
-<h4 id="371-wire">3.7.1 编解码（小端，与游戏 wire 一致）</h4>
-<pre><code class="language-python">w = ctx.writer()
-w.writeInt(5000).writeShort(4).writeUTF(&quot;名字&quot;).writeBoolean(True)
-payload = w.bytes()
-
-r = ctx.reader(payload)
-a = r.readInt()          # 5000
-b = r.readShort()        # 4
-s = r.readUTF()          # &quot;名字&quot;
-c = r.readBoolean()      # True
-r.at_end()               # True
-r.offset / r.remaining / r.peek(4)
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>写</th>
-<th>读</th>
-<th>宽度</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>writeByte</code></td>
-<td><code>readByte</code></td>
-<td>1B 有符号</td>
-</tr>
-<tr>
-<td><code>writeUnsignedByte</code></td>
-<td><code>readUnsignedByte</code></td>
-<td>1B</td>
-</tr>
-<tr>
-<td><code>writeShort</code></td>
-<td><code>readShort</code></td>
-<td>2B 有符号</td>
-</tr>
-<tr>
-<td><code>writeUnsignedShort</code></td>
-<td><code>readUnsignedShort</code></td>
-<td>2B</td>
-</tr>
-<tr>
-<td><code>writeInt</code></td>
-<td><code>readInt</code></td>
-<td>4B 有符号</td>
-</tr>
-<tr>
-<td><code>writeUnsignedInt</code></td>
-<td><code>readUnsignedInt</code></td>
-<td>4B</td>
-</tr>
-<tr>
-<td><code>writeLong</code> / <code>writeUnsignedLong</code></td>
-<td><code>readLong</code> / <code>readUnsignedLong</code></td>
-<td>8B</td>
-</tr>
-<tr>
-<td><code>writeFloat</code> / <code>writeDouble</code></td>
-<td><code>readFloat</code> / <code>readDouble</code></td>
-<td>4B / 8B</td>
-</tr>
-<tr>
-<td><code>writeBoolean</code></td>
-<td><code>readBoolean</code></td>
-<td>1B</td>
-</tr>
-<tr>
-<td><code>writeUTF</code></td>
-<td><code>readUTF</code></td>
-<td>ushort 长度 + UTF-8</td>
-</tr>
-<tr>
-<td><code>writeBytes</code> / <code>writeHex</code></td>
-<td><code>readBytes(n)</code> / <code>readHex(n)</code> / <code>readRest()</code></td>
-<td>原始字节</td>
-</tr>
-</tbody>
-</table>
-<p>越界会抛 <code>ValueError</code>，并带上 <code>offset</code> 与剩余长度，便于定位协议改版。</p>
-<p>便捷发包：</p>
-<pre><code class="language-python">ctx.send_fields(8270, (&quot;uint&quot;, 5000), (&quot;uint&quot;, 4))
-ctx.send_fields(30992, (&quot;short&quot;, 1), (&quot;int&quot;, 0))
-</code></pre>
-<h4 id="372">3.7.2 监听协议</h4>
-<pre><code class="language-python">def on_packet(body):
-    r = ctx.reader(body)
-    score = r.readInt()
-
-h = ctx.listen(8271, on_packet)                       # 所有 8271
-h = ctx.listen(8271, on_packet, match=b&quot;\x00\x01&quot;)     # 包体含该字节段才回调
-h = ctx.listen(8271, on_packet, match=lambda b: len(b) &gt; 8)  # 自定义判定
-h = ctx.listen(8271, on_packet, once=True)             # 命中一次自动解除
-
-ctx.unlisten(h)      # 解除单个
-ctx.unlisten_all()   # 解除全部（脚本结束也会自动清理）
-</code></pre>
-<ul>
-<li><code>match</code> 支持 <code>None</code> / <code>bytes</code> / hex 字符串（<code>"00 01"</code>）/ <code>callable</code></li>
-<li>回调在<strong>接收线程</strong>执行，内部异常会被捕获并写日志，不会中断连接</li>
-<li><strong>不会吞掉框架原有解析</strong>：注册后框架自己对该协议的处理仍会正常执行</li>
-</ul>
-<h4 id="373-">3.7.3 等待与请求-响应</h4>
-<pre><code class="language-python">body = ctx.wait(1068, timeout=5)                    # 等一个包，超时返回 None
-
-body = ctx.request(8274, b&quot;&quot;, expect=8275, timeout=5)  # 发 8274 等 8275
-if body is None:
-    ctx.log(&quot;服务器没回包&quot;)
-</code></pre>
-<h4 id="374">3.7.4 声明式自动应答</h4>
-<pre><code class="language-python"># 收到 8995 且包体含 0x01，就回 8996
-ctx.auto_reply(8995, 8996, match=b&quot;\x01&quot;, reply=b&quot;\x00\x00&quot;)
-
-# 动态构造回包
-def build(body):
-    w = ctx.writer()
-    w.writeInt(len(body))
-    return w.bytes()
-
-ctx.auto_reply(8271, 8272, builder=build, once=True)
-</code></pre>
-<p><code>builder(body) -&gt; bytes</code> 优先于固定 <code>reply</code>。声明式规则同样遵守 <code>match</code> / <code>once</code> 语义。</p>
-<h4 id="375">3.7.5 持久化与辅助</h4>
-<pre><code class="language-python">ctx.save_state(&quot;progress&quot;, {&quot;stage&quot;: 3})    # 跨运行保留，按脚本隔离（JSON）
-ctx.load_state(&quot;progress&quot;, default={})       # 不存在返回 default
-ctx.clear_state(&quot;progress&quot;)                  # 传 None 清空全部
-
-proto, body = ctx.wait_any([8271, 8273], timeout=5)   # 多协议谁先到返回谁
-ctx.sleep_jitter(1.0, 0.3)                   # 1s ±30% 随机，降低机械特征
-ctx.is_online()                              # 长驻脚本自检（断线判断）
-ctx.warn(&quot;提示&quot;)                              # 带 ⚠ 前缀
-ctx.debug(&quot;细节&quot;)                             # 仅调试版输出，发布版静默
-</code></pre>
-<h4 id="376">3.7.6 实战：自己封装一个业务操作</h4>
-<p><strong>① 查询 + 解析（兑换次数）</strong></p>
-<pre><code class="language-python">def exchange_remain(ctx):
-    body = ctx.request(8274, b&quot;&quot;, expect=8275, timeout=5)
-    if body is None:
-        return {}
-    r = ctx.reader(body)
-    n = r.readInt()
-    out = {}
-    for _ in range(n):
-        item_id = r.readInt()
-        out[item_id] = r.readShort()
-    return out
-</code></pre>
-<p><strong>② 进副本（5419 直连）</strong></p>
-<pre><code class="language-python">def enter_dungeon(ctx, pass_id):
-    w = ctx.writer()
-    w.writeInt(int(pass_id))
-    ctx.send(5419, w.bytes())
-    body = ctx.wait(5395, timeout=8)      # 5395 = 副本开始
-    return body is not None
-</code></pre>
-<p><strong>③ 释放技能（1282）</strong></p>
-<pre><code class="language-python">def cast_skill(ctx, skill_id, x, y):
-    w = ctx.writer()
-    w.writeInt(int(skill_id))
-    w.writeShort(int(x)).writeShort(int(y))
-    ctx.send(1282, w.bytes())
-</code></pre>
-<p><strong>④ 条件规则：只在特定包出现时动作</strong></p>
-<pre><code class="language-python">h = ctx.listen(801, lambda b: ctx.send(769, ctx.writer().writeInt(0).bytes()),
-               match=b&quot;\x04&quot;)   # 仅 dropType=4
-</code></pre>
-<h4 id="377">3.7.7 注意事项</h4>
-<ul>
-<li>打包格式为<strong>小端</strong>；<code>writeUTF</code> 为 <code>ushort 长度 + UTF-8</code>，与 <code>readUTF</code>/<code>_read_utf</code> 一致</li>
-<li>脚本结束后所有监听自动解除，无需手动清理（但长驻规则建议显式 <code>unlisten</code>）</li>
-<li>监听/应答只是通道，<strong>风控仍需自己控制频率</strong>；自动应答循环（A→B→A）务必用 <code>once=True</code></li>
-<li>除 PK / PVP 外，所有客户端能发的协议都可以用 <code>ctx.send</code> + <code>ctx.writer</code> 复现</li>
-</ul>
-<hr />
-<h2 id="4">4. 退出与错误</h2>
-<table>
-<thead>
-<tr>
-<th>情况</th>
-<th>结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ctx.exit()</code></td>
-<td>日志“脚本主动退出”，任务回到 idle</td>
-</tr>
-<tr>
-<td><code>ctx.exit("原因")</code></td>
-<td>先写日志再退出</td>
-</tr>
-<tr>
-<td>用户点停止</td>
-<td>抛 <code>ScriptStop</code>，日志“已停止”</td>
-</tr>
-<tr>
-<td>未捕获异常</td>
-<td>日志打印完整 traceback，任务回到 idle，App 不崩</td>
-</tr>
-<tr>
-<td>语法错误</td>
-<td>保存阶段就拒绝，提示行号和列号</td>
-</tr>
-<tr>
-<td>缺入口函数</td>
-<td>保存阶段拒绝</td>
-</tr>
-</tbody>
-</table>
-<p>推荐写法：</p>
-<pre><code class="language-python">def run(ctx):
-    try:
-        do_work(ctx)
-    except Exception as e:
-        ctx.log(&quot;出错：%s&quot; % e)
-        ctx.alert(&quot;脚本出错&quot;, str(e))
-        raise
-</code></pre>
-<hr />
-<h2 id="5">5. 完整示例：城池孵蛋（插件式，不登录）</h2>
-<p>下面是可运行的骨架。协议号/包体需要你按实际抓包结果替换，其余部分是标准写法。</p>
-<pre><code class="language-python"># @name 城池孵蛋
-# @version 1.0.0
-# @author 我
-# @api 1
-# @desc 复用 App 已登录连接，按次数孵蛋
-# @entry run
-
-def run(ctx):
-    info = ctx.info()
-    if not info[&quot;online&quot;]:
-        ctx.alert(&quot;未上线&quot;, &quot;请先在 App 登录，再运行这个脚本&quot;)
-        return
-
-    ctx.log(&quot;当前角色=%s uid=%s 地图=%s&quot; % (info[&quot;role&quot;], info[&quot;uid&quot;], info[&quot;map&quot;]))
-
-    mode = ctx.select(&quot;孵蛋模式&quot;, [&quot;普通蛋&quot;, &quot;高级蛋&quot;, &quot;全部&quot;], 0)
-    if mode &lt; 0:
-        ctx.log(&quot;用户取消&quot;)
-        return
-
-    text = ctx.input(&quot;孵化次数&quot;, &quot;例如 10&quot;, &quot;10&quot;)
-    if text is None:
-        return
-    try:
-        times = max(1, int(text))
-    except ValueError:
-        ctx.alert(&quot;参数错误&quot;, &quot;次数必须是整数&quot;)
-        return
-
-    if not ctx.confirm(&quot;确认&quot;, &quot;模式=%d，次数=%d，开始？&quot; % (mode, times)):
-        return
-
-    for i in range(times):
-        ctx.check_stop()
-
-        # ---- 这里换成你的抓包协议 ----
-        # proto, body = 抓包得到的孵蛋请求
-        # ctx.send(proto, body)
-        # ----------------------------
-
-        ctx.log(&quot;第 %d/%d 次已发送&quot; % (i + 1, times))
-        ctx.sleep(2.0)          # 给服务器结算时间，同时响应停止
-
-    ctx.toast(&quot;孵蛋完成&quot;)
-    ctx.exit(&quot;孵蛋脚本结束&quot;)
-</code></pre>
-<p>要点：</p>
-<ol>
-<li><strong>不登录</strong>：<code>ctx</code> 拿到的就是 App 当前会话。</li>
-<li><strong>参数问用户</strong>：<code>select</code> / <code>input</code> 返回 Python 原生类型，直接参与逻辑。</li>
-<li><strong>节奏自己控</strong>：<code>ctx.sleep</code> 可被停止；不要用 <code>time.sleep</code>。</li>
-<li><strong>结果靠查</strong>：<code>send</code> 是单向的，需要结果时用 <code>ctx.bag()</code> / <code>ctx.status()</code> / <code>ctx.soul_list()</code> 轮询。</li>
-</ol>
-<hr />
-<h2 id="6">6. 调试建议</h2>
-<table>
-<thead>
-<tr>
-<th>现象</th>
-<th>排查</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>运行按钮没反应</td>
-<td>是否已上线；是否已有副本/抓捕在跑</td>
-</tr>
-<tr>
-<td>提示“请先登录”</td>
-<td>App 顶栏是否显示在线</td>
-</tr>
-<tr>
-<td>弹窗不出现</td>
-<td>是否在 App 前台；PC 端没有 UI</td>
-</tr>
-<tr>
-<td>停止很久才生效</td>
-<td>脚本是否在 <code>ctx.dungeon()</code> 里，或循环没写 <code>check_stop</code></td>
-</tr>
-<tr>
-<td>保存被拒</td>
-<td>看提示：语法错误行列 / 缺 <code>def run(ctx)</code> / 超 256KB / <code>@api</code> 过高</td>
-</tr>
-<tr>
-<td>脚本跑完但列表没变</td>
-<td>切到「脚本」页会重新拉取；或点一次运行结束后自动刷新</td>
-</tr>
-</tbody>
-</table>
-<p>日志里会出现：</p>
-<pre><code>[脚本] 开始运行「xxx」（脚本ID）
-[脚本:xxx] ...
-[脚本] 正常结束「xxx」
-[脚本] 已停止「xxx」
-[脚本] 脚本主动退出「xxx」
-</code></pre>
-<hr />
-<h2 id="7">7. 限制与后续</h2>
-<p>当前 API v1 不支持：</p>
-<ul>
-<li>多文件脚本 / 第三方依赖包</li>
-<li>等待某个协议回包的 <code>wait_for(proto)</code>（后续可加）</li>
-<li>多选弹窗（当前只有单选）</li>
-<li>脚本参数配置页（参数用 <code>input/select</code> 现场问）</li>
-<li>脚本之间互相调用</li>
-</ul>
-<hr />
-<h2 id="8">8. 安全</h2>
-<ul>
-<li>第三方脚本拥有与 App 相同的协议能力（包括 <code>ctx.send</code>），<strong>能绕过所有风控节奏</strong>。</li>
-<li>App 首次导入会弹风险确认；脚本列表会对原始协议脚本打标。</li>
-<li>只运行你信任的脚本；脚本导致的封号、回档、装备损失无法恢复。</li>
-</ul>
-<hr />
-<h2 id="9-v19157">9. 内置插件与协议速查（v1.9.163）</h2>
-<h3 id="91-plugin_treasure_droppy-v220">9.1 天降宝箱（<code>plugin_treasure_drop.py</code> v2.2.0）</h3>
-<ul>
-<li>前置：新桃源村（<code>ctx.gs.login_mode == 1</code>）；<code>login_mode == 0</code> 时提示退出，<code>2</code>（未知）时继续以 801 下发为准。</li>
-<li>内部协议：<code>801</code> 掉落物进视野、<code>802</code> 被拾取、<code>8995</code> 活动状态、<code>8996/8997</code> 拾取、<code>769</code> 移动/瞬移。</li>
-<li>逻辑：持续接收 801 → 取最近目标 → 瞬移（<code>769</code> 大坐标）→ <code>8996(id,1)</code> → 等 3.2s → <code>8996(id,2)</code>；无宝箱时等待下一批下发。</li>
-<li>停止条件：拾满 20 个 / <code>ret ∈ {15,25,26}</code> / <code>8995</code> 活动状态归零 / 连续 5 次 <code>ret=22</code> / 兜底 70 分钟。</li>
-<li><code>ret=22</code> 为服务器静默（非必然上限），不再立即停止。</li>
-<li>宝箱 id 为负数，发包用 <code>&lt;ii</code>（等价于 <code>writeUnsignedInt</code> 的 wire 表示）。</li>
-</ul>
-<h3 id="92-plugin_minigame_ddppy-v100">9.2 星魂对对碰（<code>plugin_minigame_ddp.py</code> v1.0.0）</h3>
-<ul>
-<li>无需特定场景，主城在线即可；对应客户端 <code>CheatDuiDuiPengControl</code>。</li>
-<li>协议：<code>8270(score, combo)</code> 上报分数 → <code>8271(当前积分, 今日积分)</code>；<code>8274</code> 查兑换信息 → <code>8275(n, n*(itemId, remain))</code>；<code>8272(itemId)</code> 兑换 → <code>8273(itemId, count, ret)</code>。</li>
-<li>关键机制：上报 <code>5000</code>，服务端按 <code>score/10 = 500</code> 计入，<strong>每日上限 5000</strong>，故 10 次正好刷满。</li>
-<li>默认兑换物：<code>12076</code>（小彩星魂礼包），每日 1 次。</li>
-<li><code>8273 ret</code>：0=成功、1=物品不存在、2=积分不足、3=已达最大兑换次数、4=背包已满。</li>
-<li>脚本会在今日积分已满时自动跳过上报，直接兑换。</li>
-</ul>
-<h3 id="93-plugin_forgepy-v220">9.3 锻造锤击（已移除，接口保留）</h3>
-<ul>
-<li>v1.9.163 起删除内置插件 <code>plugin_forge.py</code>（无双孙尚香·锻造武器），新装与升级都会被清理，不再出现在脚本列表。</li>
-<li>协议 <code>30902→30903</code> 查询、<code>30992(hit)→30993</code> 锤击与 <code>stage/forge_handler.py</code> 全部保留，下次官方活动可直接复用。</li>
-<li>原实现：<code>hit</code> 由客户端计算，脚本固定上报 <code>hit=1</code>（完美命中）；<code>30903</code> 尾部：<code>short duanZaoCount</code>（-1 归一化为 0）+ <code>int duanzaoEndTime</code>（0=无冷却）。</li>
-</ul>
-<h3 id="94-vs">9.4 协议编号 vs 用途（易错）</h3>
-<table>
-<thead>
-<tr>
-<th>场景</th>
-<th>拾取协议</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>新桃源村主城宝箱</td>
-<td><strong>8996 / 8997</strong></td>
-<td><code>checkRedPacketCollect()</code> 为真</td>
-</tr>
-<tr>
-<td>副本宝箱</td>
-<td>5556 / 5557</td>
-<td><code>request_chest_pass_pick</code></td>
-</tr>
-<tr>
-<td>主城普通掉落物</td>
-<td>1027 + 802</td>
-<td>无读条</td>
-</tr>
-</tbody>
-</table>
-<h3 id="95-v19163">9.5 战魂殿攻打 &amp; 轮换副本（v1.9.163）</h3>
-<ul>
-<li>战魂殿：<code>5419</code> 直连进入（前置 <code>8344</code> 拉武魂 → <code>5425</code> 选武魂 → 间隔 150ms → <code>5419</code>）。</li>
-<li>开放接口：<code>list_hunter_souls()</code>（武魂列表）、<code>start_hunter(style, sn, hit_all, resource, times)</code>（<code>times</code> 1~99 连刷行酒令）、<code>stop_hunter()</code>。</li>
-<li>轮换副本：登录后发 <code>5513</code> → 回 <code>5514</code> 两个 int：第 1 个=兵贵神速（700001~700007 组），第 2 个=秣马厉兵（710001~710007 组）。</li>
-<li>PVE 卡只显示当前轮换副本，其余隐藏；副本 ID 输入框锁定，开始时会强制使用当前轮换 ID；每次登录只请求一次 5513。</li>
-</ul>
-<h3 id="96-v19164">9.6 煮酒 9003 / 9013 字段单位（v1.9.164 修正）</h3>
-<ul>
-<li><code>9003 int progress, int rewardStatus, int rewardTime</code>：<code>progress</code> 是本轮煮酒结束的<strong>绝对时间戳</strong>，不是百分比；客户端按 <code>(180-(progress-now))/180*100</code> 显示进度；<code>rewardStatus=1</code> 时显示 <code>rewardTime-now</code> 倒计时。</li>
-<li><code>9013 int toastStatus, int toastProgress, int myToastValue, int toastTime, int toastRewardStatus</code>：<code>toastTime</code> 是财神离开的绝对时间戳；<code>toastProgress</code> 单位 0.01%，显示时除以 100。</li>
-<li><code>9016 int 酒道具ID</code>（22001~22004）→ <code>9017 int ret, itemId, progress, myToastValue</code>；ret：0 成功 / 1 道具不足 / 2 活动未开启。</li>
-<li>状态字典不要命名为 <code>self.toast</code>，会覆盖同名方法（v1.9.164 改为 <code>self.toast_info</code>）。</li>
-</ul></article>
+<div class="hero"><div class="wrap">
+  <div class="badge">v1.9.334 · 2026-12-25</div>
+  <h1>脚本 <em>API</em> 参考</h1>
+  <p>姜姜 / AI 助手可调用的全部接口。接口由 App 内部白名单自动生成，调用方式为动作块
+  <code>{"do":"call_api","fn":"接口名","args":[...],"kwargs":{...}}</code>，也可用 tools 函数直连。</p>
+  <div class="meta">168 个接口 · 24 个分组 · 页面可离线查看</div>
 </div></div>
 
-<footer><div class="wrap">神将世界助手 · v1.9.301 · <a href="help.html">使用文档</a> · <a href="index.html#changelog">更新日志</a> · 脚本 API 参考</div></footer>
+<div class="searchwrap"><div class="wrap">
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="搜索接口名或说明，例如：孵蛋 / login / 星魂 / 支付" autocomplete="off">
+    <span class="hits" id="hits">共 168 个接口</span>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="layout">
+  <aside class="toc">
+    <div class="t">分组目录</div>
+    <ul>
+<li><a id="toc-conventions" href="#conventions">通用约定<span class="n">6</span></a></li>
+<li><a id="toc-g-1" href="#g-1">登录 / 连接 / 状态<span class="n">9</span></a></li>
+<li><a id="toc-g-2" href="#g-2">副本 / 任务<span class="n">14</span></a></li>
+<li><a id="toc-g-3" href="#g-3">过关斩将（斩将台）<span class="n">2</span></a></li>
+<li><a id="toc-g-4" href="#g-4">副本排队<span class="n">6</span></a></li>
+<li><a id="toc-g-5" href="#g-5">武魂 / 出战 / 属性<span class="n">8</span></a></li>
+<li><a id="toc-g-6" href="#g-6">武魂星魂（星盘 + 星魂石）<span class="n">6</span></a></li>
+<li><a id="toc-g-7" href="#g-7">灵炼 / 魂解品质<span class="n">7</span></a></li>
+<li><a id="toc-g-8" href="#g-8">武魂心法<span class="n">9</span></a></li>
+<li><a id="toc-g-9" href="#g-9">抓器灵<span class="n">3</span></a></li>
+<li><a id="toc-g-10" href="#g-10">猎取武魂（战魂殿）<span class="n">8</span></a></li>
+<li><a id="toc-g-11" href="#g-11">天天躲猫猫<span class="n">3</span></a></li>
+<li><a id="toc-g-12" href="#g-12">营地 / 家园<span class="n">8</span></a></li>
+<li><a id="toc-g-13" href="#g-13">煮酒答题<span class="n">9</span></a></li>
+<li><a id="toc-g-14" href="#g-14">煮酒品酒 / 财神敬酒<span class="n">6</span></a></li>
+<li><a id="toc-g-15" href="#g-15">邮件<span class="n">1</span></a></li>
+<li><a id="toc-g-16" href="#g-16">无双孙尚香锻造<span class="n">3</span></a></li>
+<li><a id="toc-g-17" href="#g-17">脚本 / 文件夹 / 内置插件<span class="n">16</span></a></li>
+<li><a id="toc-g-18" href="#g-18">脚本市场<span class="n">7</span></a></li>
+<li><a id="toc-g-19" href="#g-19">授权 / 订阅<span class="n">6</span></a></li>
+<li><a id="toc-g-20" href="#g-20">开发者 / 维护者<span class="n">10</span></a></li>
+<li><a id="toc-g-21" href="#g-21">支付宝当面付<span class="n">3</span></a></li>
+<li><a id="toc-g-22" href="#g-22">姜姜设置 / 权限 / Token<span class="n">17</span></a></li>
+<li><a id="toc-g-23" href="#g-23">配置 / 资源 / 开关<span class="n">6</span></a></li>
+<li><a id="toc-g-24" href="#g-24">其他<span class="n">1</span></a></li>
+    </ul>
+  </aside>
+  <article>
+<p>由 <code>app_api.py</code> 的 <code>_ALLOWED</code> 白名单自动生成，覆盖 MCP/姜姜可调用的全部接口。</p>
+<p>调用方式：动作块 <code>{"do":"call_api","fn":"接口名","args":[...],"kwargs":{...}}</code>，或用 tools 函数直连。</p>
+<p>所有接口返回 dict，通用字段：<code>ok</code>(bool) / <code>msg</code>(给主人看的中文提示)；失败时 <code>ok=false</code> 且 <code>msg</code> 说明原因。</p>
+<p>需要某个接口的细节时用 <code>read_api_ref</code>（可带 keyword 过滤段落）。</p>
+<section class="group conventions" id="conventions" data-title="通用约定">
+<h2>通用约定<span class="gcount">6 条约定</span></h2>
+<div class="desc">
+<p>武魂槽位 <code>slot_id</code>：1/2/3/4，0 表示当前出战。</p>
+<p>副本 <code>pass_id</code>：服务器副本 ID（字符串/整数皆可），名字用 <code>pass_names()</code> 查。</p>
+<p>打法 <code>style</code>：<code>guanyu</code>（无双关羽，默认）等，见 <code>pve_modes()</code>。</p>
+<p>品质：2 绿 / 3 蓝 / 4 紫 / 5 金。</p>
+<p>酒道具：22001 小米酒 / 22002 桂花酒 / 22003 女儿红 / 22004 金鼎酒。</p>
+<p>只做 PVE，任何接口都不得用于 PK/PVP。</p>
+</div>
+</section>
+
+<section class="group" id="g-1" data-title="登录 / 连接 / 状态">
+<h2>登录 / 连接 / 状态<span class="gcount">9 个接口</span></h2>
+<div class="api-item">
+<h3><code>login(user, pwd, captcha="", target_line=None)</code></h3>
+<div class="desc">
+<p>账号密码登录（4399 ptlogin）。<br>每次登录都强制重新获取 sig：4399 的 sig 有效期很短，复用缓存里的旧 sig 会被登录服拒绝——表现就是"退出后再登录，提示登录失败（协议层无响应）"。<br>首次失败时清掉该账号缓存，2 秒后重新取 sig 再试一次。<br>captcha：4399 要求图形验证码时的用户输入。不带验证码的调用若触发CaptchaRequired，返回 need_captcha=True + image_b64 给 UI 弹窗并缓存挑战会话；用户输入后带验证码重调，用同一会话提交。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>logout()</code></h3>
+<div class="desc">
+<p>下线：退出副本/房间并断开连接</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>set_keepalive(on)</code></h3>
+<div class="desc">
+<p>开关掉线自动重连（默认开启）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>resume_after_restart(user="", pwd="")</code></h3>
+<div class="desc">
+<p>服务被系统重启后调用：只在用户正在用助手且不在游戏时恢复，其他时候不上号。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_auto_alarm_cycle(user="", pwd="")</code></h3>
+<div class="desc">
+<p>旧版「系统孵蛋产出」闹钟入口：执行一轮后同样按需自动下线。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>alarm_task_run(task_id="", user="", pwd="", due_ts=0)</code></h3>
+<div class="desc">
+<p>系统闹钟触发的后台入口：按任务类型执行，不占用脚本位、不修改 _task。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>status()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>in_pk()</code></h3>
+<div class="desc">
+<p>查询当前是否处于 PK/PVP 场景（Java 侧轮询调用）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>switch_taoyuan()</code></h3>
+<div class="desc">
+<p>切换新/旧桃源村：发 8955 保存模式 → 断开 → 用缓存的凭据重登。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-2" data-title="副本 / 任务">
+<h2>副本 / 任务<span class="gcount">14 个接口</span></h2>
+<div class="api-item">
+<h3><code>start_dungeon(pass_id, style="guanyu", times=1, resource=None, hit_all=False, direct_portal=False, special_mode="", custom_style=None, special_style_mode="auto", yangxiu_followup=False)</code></h3>
+<div class="desc">
+<p>启动自动刷副本（后台线程）。pass_id 由用户在 App 里填写，times 为连续次数。<br>resource: 武魂资源类型 neili/rage/special（空=用打法默认值）hit_all:  全部命中（全屏命中）开关custom_style: 自定义打法 JSON/dict；非空时忽略 style，按多技能循环执行special_style_mode（风兮）：特殊打法包开关<br>auto  = 自动（默认，保持旧行为：bigg/mali 套 SPECIALS，剑冢套 JIANZHONG_SPECIALS）<br>force = 强制套用特殊包（即使模式不是特殊模式也套 SPECIALS）<br>off   = 关闭特殊包（即使模式是 mali/bigg 也不套，走普通打法）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>stop_dungeon()</code></h3>
+<div class="desc">
+<p>停止副本：中断战斗循环 → 退出副本 → 任务复位（保持在线）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>get_vitality()</code></h3>
+<div class="desc">
+<p>App 个人信息显示活力值：now/max 未同步时为 None</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>dungeon_panel()</code></h3>
+<div class="desc">
+<p>日志页顶部副本面板：出战武魂、HP、副本、小怪列表与血量、通关状态（纯本地，不联网）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>set_auto_vitality(on=True)</code></h3>
+</div>
+<div class="api-item">
+<h3><code>start_pass(pass_id, times=1, style="guanyu", resource=None, hit_all=False, direct_portal=False, special_mode="", custom_style="", special_style_mode="auto", yangxiu_followup=False)</code></h3>
+<div class="desc">
+<p>副本页入口。<br>Java 调 start_pass(passId, times, style, resource, hitAll, directPortal, specialMode, customStyle, specialStyleMode)。<br>special_mode="bigg"/"mali" 时启用该特殊模式的独立怪物解析，普通副本传空。<br>custom_style: 自定义打法 JSON（App 下拉框「➕ 新增自定义打法」保存的内容），非空时 style 被忽略，按该配置的多技能循环执行。<br>special_style_mode（风兮）：特殊打法包开关 auto/force/off，默认 auto 兼容旧调用。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>start_special_pass(mode="bigg", times=1, style="guanyu", resource=None, hit_all=False, direct_portal=True)</code></h3>
+<div class="desc">
+<p>一键启动两个特殊轮换模式（App 底部两个专用按钮调用）。<br>mode: bigg=兵贵神速 / mali=秣马厉兵优先使用 5514 下发的当日轮换副本ID；拿不到时退回组ID （700001 / 710001），建房仍按组类型，服务器自己按轮换开本。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>pve_modes()</code></h3>
+<div class="desc">
+<p>风兮：PVE 副本模式配置（同步安卓副本页：远航/军营/塔/过关斩将/天命兽/精英/兵贵神速/秣马厉兵等）。<br>读取顺序：数据目录 pve_modes.json → 数据目录 resources/pve_modes.json → 内核自带 core/data/pve_modes.json。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>stop_task()</code></h3>
+<div class="desc">
+<p>停止当前任何任务：中断战斗循环 → 退出副本/战斗场景 → 任务复位（不断开连接）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>list_adventures(timeout=6.0)</code></h3>
+<div class="desc">
+<p>动态解析服务器返回的副本 ID 列表。<br>协议：5446 请求冒险列表 → 5447 short N + N*(int passId, int 剩余次数)。<br>不再按本地活动表/时间窗口过滤：今天新开的活动只有服务器知道 ID，展示规则：<br>1) 活动表(activity_passes.json)里登记的 -&gt; 视为活动，排最前；<br>2) 副本名表(adventure_names.json)能查到名字的普通副本 -&gt; 隐藏（避免刷屏）；<br>3) 两张表都查不到的 ID -&gt; 当作新活动候选，排在活动后面显示。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>pass_names()</code></h3>
+<div class="desc">
+<p>返回 副本ID -&gt; {name:...} 映射（纯本地，不需要登录），用于 UI 显示名称。<br>活动表优先，副本名表补齐；这样自定义/常用副本 ID 也能显示中文名。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>list_activity_passes()</code></h3>
+<div class="desc">
+<p>返回 cfg 里所有活动副本的 ID+名字列表（含时间窗口），用于 PVE 卡片候选。<br>即使服务器当前没开放该活动，用户也能在 PVE 卡片里看到并选择。<br>已过期的活动不返回。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>adventure_groups()</code></h3>
+<div class="desc">
+<p>返回「大副本 → 多个小副本」映射，供 UI 把活动副本展开成三级选项。<br>数据来自 cfg propAdventure（LimitAdventure 前置链 + GroupId 同组），由 cfg_import 自动聚合，新增活动不需要改代码。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>rotation_passes()</code></h3>
+<div class="desc">
+<p>当前轮换副本：向服务器发 5495，等待 5514 返回兵贵神速(700001组)/秣马厉兵(710001组) ID。<br>每次调用都会重新请求，跨天后重新打开/PVE卡片刷新即可拿到当天轮换。<br>未登录或服务器未响应时返回 0，Java 侧按未知处理。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-3" data-title="过关斩将（斩将台）">
+<h2>过关斩将（斩将台）<span class="gcount">2 个接口</span></h2>
+<div class="api-item">
+<h3><code>start_conquer(mode=1, style="guanyu", resource=None, hit_all=False, special_mode="")</code></h3>
+<div class="desc">
+<p>启动过关斩将（斩将台）：mode 1=普通 / 2=精英 / 3=挑战对应 SWF net.protocol.conquer.Send.sendEnterConquer(mode) → 5427 + sceneId special_mode="conquer" 时启用过关斩将专用怪物解析（775/容错 791），与普通副本完全隔离；普通卡传空。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>start_special_conquer(mode=1, style="guanyu", resource=None, hit_all=False)</code></h3>
+<div class="desc">
+<p>一键启动过关斩将·独立特殊模式（App 独立按钮调用）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-4" data-title="副本排队">
+<h2>副本排队<span class="gcount">6 个接口</span></h2>
+<div class="api-item">
+<h3><code>queue_add(pass_id=0, times=1, style="guanyu", resource=None, hit_all=False, direct_portal=False, special_mode="", entry="pass", mode=1, custom_style="", special_style_mode="auto", yangxiu_followup=False)</code></h3>
+<div class="desc">
+<p>把当前选择（模式+副本ID+打法+次数）加入排队列表，不立即执行。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>queue_list()</code></h3>
+<div class="desc">
+<p>App 轮询：读当前排队列表、正在执行的项与运行状态。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>queue_edit(qid=0, entry="", pass_id=0, mode=0, style="", times=0, special_mode="", custom_style="", special_style_mode="", hit_all=None, direct_portal=None, yangxiu_followup=None)</code></h3>
+<div class="desc">
+<p>编辑排队项的模式/打法/次数（entry/pass_id/mode/style/times 全量覆盖）。<br>风兮：hit_all/direct_portal 传 None 表示「不改动」，沿用该项原有开关。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>queue_remove(qid=0)</code></h3>
+<div class="desc">
+<p>取消一项排队；正在执行的那项会被立即打断，队列自动接下一项。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>queue_clear()</code></h3>
+<div class="desc">
+<p>清空排队：正在执行的任务一并停掉，队列不再继续。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>queue_start()</code></h3>
+<div class="desc">
+<p>开始串行执行排队列表（已在执行时直接返回）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-5" data-title="武魂 / 出战 / 属性">
+<h2>武魂 / 出战 / 属性<span class="gcount">8 个接口</span></h2>
+<div class="api-item">
+<h3><code>soul_list()</code></h3>
+<div class="desc">
+<p>查询当前账号可出战的武魂槽位（5633/5634），并用背包(1067/1068)+持久化缓存补全武魂ID/名称。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>switch_soul(slot_id)</code></h3>
+<div class="desc">
+<p>手动切换出战武魂（5637/5638），并处理"已出战同槽位被静默丢弃"的情况。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>soul_unequip(slot_id)</code></h3>
+<div class="desc">
+<p>卸下武魂到背包（5658/5659，等价游戏内"封印"）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>attr_info()</code></h3>
+<div class="desc">
+<p>查看属性：返回 1292 全量 + 1281 增量的全部角色属性（含未知号段）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>soul_skills(slot_id="")</code></h3>
+<div class="desc">
+<p>当前出战武魂的全部技能：快捷槽、主动、被动，以及每个技能的名称+描述+装备状态。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>soul_equip_skill(slot_id, active_index, quick_slot)</code></h3>
+<div class="desc">
+<p>把武魂第 active_index 个主动技能（0-5）装到快捷槽 quick_slot（0=技能1…2=技能3）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>soul_unequip_skill(slot_id, quick_slot)</code></h3>
+<div class="desc">
+<p>拆下快捷槽上的技能（quick_slot 0=技能1…2=技能3）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>soul_levelup(slot_id, panel_index)</code></h3>
+<div class="desc">
+<p>升级武魂某个技能位的技能（panel：1 普攻、2 天赋、3-8 主动、9-16 被动）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-6" data-title="武魂星魂（星盘 + 星魂石）">
+<h2>武魂星魂（星盘 + 星魂石）<span class="gcount">6 个接口</span></h2>
+<div class="api-item">
+<h3><code>orbment_info(slot_id)</code></h3>
+<div class="desc">
+<p>读取武魂星魂：7 个插槽 + 星魂石背包 + 星魂碎片。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>orbment_equip(slot_id, slot_no, item_id)</code></h3>
+<div class="desc">
+<p>给指定星魂格镶嵌星魂石（整盘提交，格 itemId 替换为目标石头）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>orbment_unequip(slot_id, slot_no)</code></h3>
+<div class="desc">
+<p>卸下指定星魂格的星魂石（整盘提交，该格 itemId 置 0）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>orbment_upgrade(slot_id, slot_no)</code></h3>
+<div class="desc">
+<p>解锁指定星魂格（5683 升级）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>orbment_synth(item_id)</code></h3>
+<div class="desc">
+<p>星魂石合成（1058 传合成配置 ID）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>orbment_resolve(item_id, mode=1)</code></h3>
+<div class="desc">
+<p>星魂石分解（1160 传合成配置 ID，1 免费 / 2 碎星锤）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-7" data-title="灵炼 / 魂解品质">
+<h2>灵炼 / 魂解品质<span class="gcount">7 个接口</span></h2>
+<div class="api-item">
+<h3><code>soul_quality_info(slot_id)</code></h3>
+<div class="desc">
+<p>查看武魂魂解品质（1068 武魂球 improveQuality/soulPointNum）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>soul_enhance_info(slot_id)</code></h3>
+<div class="desc">
+<p>查看灵炼：返回 3 个孔位的词条/品质/属性/保底/精英勾选。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>enhance_cards(slot_id, enhance_slot)</code></h3>
+<div class="desc">
+<p>查看洗练框：该孔位最近一次洗练得到的卡片（会话内，服务器不保存）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>enhance_lottery(slot_id, enhance_slot, times=1)</code></h3>
+<div class="desc">
+<p>洗练（1614/1615）。成功后自动刷新背包并返回卡片列表。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>enhance_replace(slot_id, enhance_slot, card_index=1)</code></h3>
+<div class="desc">
+<p>替换（1616/1617）：把洗练卡片替换进孔位。成功后刷新背包。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>enhance_set_elite(slot_id, enhance_slot, on=1)</code></h3>
+<div class="desc">
+<p>精英灵炼勾选（1618/1619）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>improve_quality(slot_id, item_id=0, times=1)</code></h3>
+<div class="desc">
+<p>魂解品质提升（5796/5797）。item_id=0 时按当前品质自动选材（&lt;4 → 12251 品质灵丹；4 → 12253 品质金丹；&gt;=5 → 12058）。<br>连续 times 次，每次间隔 1.5s，满级(6)/失败即停。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-8" data-title="武魂心法">
+<h2>武魂心法<span class="gcount">9 个接口</span></h2>
+<div class="api-item">
+<h3><code>mental_method_info(slot_id)</code></h3>
+<div class="desc">
+<p>查看心法：8 格子状态 + 军功/保底。need_idle=False（纯查看）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_learn(channel, times=1)</code></h3>
+<div class="desc">
+<p>自动研习心法（9032/9033）：分类 1~8，每次 1500 军功、间隔 1.5s，军功不足/出错即停（参考 CheatAutoStudyControl）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_replace_list(slot_id, slot)</code></h3>
+<div class="desc">
+<p>某格子(1~8)的可装备候选：背包未装备且品质≥当前格的心法。<br>分类来自内置 propMentalMethod 配置，未知的另列由用户尝试。<br>need_idle=False（纯查看）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_replace(slot_id, slot, new_spec_id)</code></h3>
+<div class="desc">
+<p>替换/装备心法（9034/9035）。客户端预检品质≥当前格，服务器最终校验。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_strengthen(slot_id, grid, times=1, action=1)</code></h3>
+<div class="desc">
+<p>强化（action=1，9036/9037）或突破（action=2）某格心法等级。<br>ret 非 0 即停：铜币不足/材料不足/满级/需先突破/武魂等级不够。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_bag_list(slot_id=0)</code></h3>
+<div class="desc">
+<p>心法背包（用于分解）：列出未装备心法，带格子分类、品质、词条。<br>need_idle=False（纯查看）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_resolve(slot_id=0, spec_ids="")</code></h3>
+<div class="desc">
+<p>分解背包心法（9038/9039），返回获得军功。spec_ids 逗号分隔。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_contribs()</code></h3>
+<div class="desc">
+<p>当前 8 格心法的伤害贡献详情（乘区聚合）。<br>返回 total_pct 总伤害贡献 / zones 各乘区贡献 / details 单词条详情。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mental_method_recommend(avg_atk=0, avg_damage=50000, min_quality_delta=0)</code></h3>
+<div class="desc">
+<p>心法逐格替换推荐：枚举背包候选，按伤害增益 % 排序 Top 5。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-9" data-title="抓器灵">
+<h2>抓器灵<span class="gcount">3 个接口</span></h2>
+<div class="api-item">
+<h3><code>start_catch(quality=5, soul_id=None)</code></h3>
+<div class="desc">
+<p>抓器灵（自动循环）。quality 2~5，soul_id 为空则用默认武魂。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>start_catch_multi(qualities_json, soul_id=None, appraise=False)</code></h3>
+<div class="desc">
+<p>多品质抓器灵。qualities_json 形如 "[3,4,5]"；appraise=True 抓到后自动鉴定。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>stop_catch()</code></h3>
+</div>
+</section>
+
+<section class="group" id="g-10" data-title="猎取武魂（战魂殿）">
+<h2>猎取武魂（战魂殿）<span class="gcount">8 个接口</span></h2>
+<div class="api-item">
+<h3><code>list_hunter_souls()</code></h3>
+<div class="desc">
+<p>战魂殿可攻打武魂列表（读取 catchcat_config.json 的 souls）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>start_hunter(style="guanyu", sn="", hit_all=False, resource=None, times=1)</code></h3>
+<div class="desc">
+<p>攻打战魂殿指定武魂；sn 为空时默认第一个，times 为连续攻打次数（1-99）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>stop_hunter()</code></h3>
+<div class="desc">
+<p>停止战魂殿：中断战斗 → 退出副本 → 任务复位（保持在线）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>hunt_soul_list()</code></h3>
+<div class="desc">
+<p>猎魂列表：行酒令剩余 + 可猎取武魂（评价/消耗/4 种酒剩余与品质概率）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>hunt_soul_start(soul_id, wine_id=0, times=1, max_attempts=100, force=0)</code></h3>
+<div class="desc">
+<p>异步猎取武魂：开始扣行酒令，用酒失败继续，直到成功/酒用完/停止。<br>force=1 时允许强制尝试绝版武魂（token&gt;=100），服务端可能拒绝或白扣行酒令。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>hunt_soul_stop()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>hunt_soul_status()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>hunt_soul_run(soul_id, wine_id=0, times=1, max_attempts=100, force=0)</code></h3>
+<div class="desc">
+<p>同步猎取（给脚本/姜姜用，脚本线程内直接返回统计）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-11" data-title="天天躲猫猫">
+<h2>天天躲猫猫<span class="gcount">3 个接口</span></h2>
+<div class="api-item">
+<h3><code>start_catchcat(style="guanyu", hit_all=False, resource=None)</code></h3>
+<div class="desc">
+<p>一键完成今日躲猫猫。<br>style: 打法名（PROFILES 的 key），决定 SKILL_ID/SOUL_SLOT/SKILL_CD/HIT_MODE/RESOURCE resource: 可覆盖打法默认资源类型（neili/rage/special，空=用打法默认）hit_all: 全部命中（全屏命中）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>stop_catchcat()</code></h3>
+<div class="desc">
+<p>停止躲猫猫：中断战斗 → 退战魂殿 → 任务复位（保持在线）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>catchcat_state()</code></h3>
+<div class="desc">
+<p>只查今日谜题状态（不占任务位，调试/预览用）</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-12" data-title="营地 / 家园">
+<h2>营地 / 家园<span class="gcount">8 个接口</span></h2>
+<div class="api-item">
+<h3><code>camp_state()</code></h3>
+<div class="desc">
+<p>读取异兽营：孵蛋池状态（时长/剩余）、背包天命蛋、石料肉块是否足够。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_incubate(building_id, bag_index)</code></h3>
+<div class="desc">
+<p>开始孵蛋：building_id=103/104，bag_index=背包记录 index（袋位）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_collect(building_id)</code></h3>
+<div class="desc">
+<p>领取孵蛋产物。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_speedup(building_id)</code></h3>
+<div class="desc">
+<p>孵蛋加速（消耗资源）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_farm_collect(building_id, count=0)</code></h3>
+<div class="desc">
+<p>领取石料/肉块：building_id=2/3，count=0 表示领取全部已成熟的组。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_farm_plant(building_id, count=0, seed_id=0)</code></h3>
+<div class="desc">
+<p>种植石料/肉块：building_id=2/3，count=0 表示种满所有空格。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_claim_rewards()</code></h3>
+<div class="desc">
+<p>领取全部守城胜利战报奖励（铜币）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>camp_repair_wall(times=3)</code></h3>
+<div class="desc">
+<p>自动捐石料修补城墙。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-13" data-title="煮酒答题">
+<h2>煮酒答题<span class="gcount">9 个接口</span></h2>
+<div class="api-item">
+<h3><code>bonfire_state()</code></h3>
+<div class="desc">
+<p>查询煮酒答题状态：answerStatus 0未开始/1答题中/2已作答/3已结束。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_open()</code></h3>
+<div class="desc">
+<p>开启煮酒答题（9008 flag=1 idx=0）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_answer(index)</code></h3>
+<div class="desc">
+<p>提交答案 1~4（9008 flag=0）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_bank_size()</code></h3>
+<div class="desc">
+<p>本地题库条数。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_bank_answer(qid)</code></h3>
+<div class="desc">
+<p>查询题库里某题的答案；0 表示没有。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_learn(qid, answer)</code></h3>
+<div class="desc">
+<p>记录/纠正某题答案并落盘。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_import(text)</code></h3>
+<div class="desc">
+<p>导入题库文本（支持 123: 4 与 var importMap = {...}）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_export()</code></h3>
+<div class="desc">
+<p>导出题库为 var importMap = {...}; 文本。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_clear(confirm=False)</code></h3>
+<div class="desc">
+<p>清空本地题库（仅清学习记录，内置种子会重新载入）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-14" data-title="煮酒品酒 / 财神敬酒">
+<h2>煮酒品酒 / 财神敬酒<span class="gcount">6 个接口</span></h2>
+<div class="api-item">
+<h3><code>bonfire_wines()</code></h3>
+<div class="desc">
+<p>可选酒道具：22001 小米酒 / 22002 桂花酒 / 22003 女儿红 / 22004 金鼎酒。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_drink_status()</code></h3>
+<div class="desc">
+<p>个人面板「煮酒」栏：读取被动状态，可领取时兜底触发后台自动领取。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_drink_claim()</code></h3>
+<div class="desc">
+<p>领取品酒奖励（9004 -&gt; 9005），每次活力 +10，每日上限 REWARD_MAX 次。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_toast_status()</code></h3>
+<div class="desc">
+<p>查询财神敬酒状态（9012 -&gt; 9013）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_toast(wine=22001)</code></h3>
+<div class="desc">
+<p>向财神敬酒（9016 -&gt; 9017），wine 取 22001~22004。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>bonfire_toast_claim()</code></h3>
+<div class="desc">
+<p>领取财神敬酒奖励（9014 -&gt; 9015），返回银两/道具信息。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-15" data-title="邮件">
+<h2>邮件<span class="gcount">1 个接口</span></h2>
+<div class="api-item">
+<h3><code>claim_mail_attachments()</code></h3>
+<div class="desc">
+<p>一键领取邮件附件（2817 -&gt; 2831 -&gt; 2829）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-16" data-title="无双孙尚香锻造">
+<h2>无双孙尚香锻造<span class="gcount">3 个接口</span></h2>
+<div class="api-item">
+<h3><code>forge_data(timeout=8)</code></h3>
+<div class="desc">
+<p>查询无双孙尚香锻造状态（今日次数/冷却/进度/材料）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>forge_action(action, weapon_id=0, times=None, max_attempts=30, interval=2.0, forge_before=False, timeout=8, hit=1)</code></h3>
+<div class="desc">
+<p>锻造动作。action: hammer=锤击主循环（始终上报命中） / data=查询。<br>新 bowForge 协议：查询(30902) → 锤击(30992, hit=1)，每日上限 3 次，有冷却。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>forge_run(times=None, interval=2.0)</code></h3>
+<div class="desc">
+<p>同步锤击主循环（给脚本/姜姜用）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-17" data-title="脚本 / 文件夹 / 内置插件">
+<h2>脚本 / 文件夹 / 内置插件<span class="gcount">16 个接口</span></h2>
+<div class="api-item">
+<h3><code>script_list(folder_id="")</code></h3>
+<div class="desc">
+<p>列出脚本。folder_id 为空或 None 时返回全部，否则只返回该文件夹内的。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>script_get(sid)</code></h3>
+</div>
+<div class="api-item">
+<h3><code>script_save(name, code, sid="")</code></h3>
+</div>
+<div class="api-item">
+<h3><code>script_delete(sid)</code></h3>
+</div>
+<div class="api-item">
+<h3><code>folder_list()</code></h3>
+<div class="desc">
+<p>列出所有脚本文件夹。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>folder_create(name)</code></h3>
+<div class="desc">
+<p>创建新文件夹。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>folder_rename(folder_id, name)</code></h3>
+<div class="desc">
+<p>重命名文件夹。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>folder_delete(folder_id)</code></h3>
+<div class="desc">
+<p>删除文件夹（里面的脚本自动移到「其他」）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>folder_move_script(script_id, folder_id)</code></h3>
+<div class="desc">
+<p>移动脚本到指定文件夹。folder_id 为空/null 表示移到「其他」。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>script_run(sid)</code></h3>
+<div class="desc">
+<p>启动用户脚本（后台线程，立即返回）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>script_run_code(name, code)</code></h3>
+<div class="desc">
+<p>直接运行云脚本（不写入脚本列表），后台线程执行，供「内测优待」使用。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>script_stop()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>script_status()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>plugin_list()</code></h3>
+<div class="desc">
+<p>列出所有可直接调用的内置活动玩法插件。<br>返回内置插件（sid 以 builtin_ 开头）的 名字 / sid / 说明 / 版本，供选择要运行的玩法（如「天狗接月光」）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>plugin_run(name, auto_confirm=True)</code></h3>
+<div class="desc">
+<p>按名字运行内置活动玩法插件，如 plugin_run("天狗接月光")。<br>name: 插件显示名（模糊匹配）或完整 sid（如 builtin_plugin_yuanxiao）。<br>auto_confirm: True 时脚本里的 confirm 自动点「确定」、alert 只记日志不弹窗，适合接口 / 自动化无人值守调用；False 走 App 内正常交互。<br>后台线程执行，立即返回；用 script_status() 或 status() 查看进度与结果。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>cleanup_cloud_scripts()</code></h3>
+<div class="desc">
+<p>清理本地脚本列表里残留的内测优待云脚本（Java 启动时调用）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-18" data-title="脚本市场">
+<h2>脚本市场<span class="gcount">7 个接口</span></h2>
+<div class="api-item">
+<h3><code>market_sources()</code></h3>
+<div class="desc">
+<p>脚本市场当前索引源（可用数据目录 market_source.txt 覆盖）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_browse(offset=0, limit=24, keyword="")</code></h3>
+<div class="desc">
+<p>分页浏览市场（懒加载）；带 keyword 时由服务端在全量脚本里搜索。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_index(force=False, keyword="")</code></h3>
+<div class="desc">
+<p>拉取完整脚本索引（安装/离线兜底用；面板浏览请用 market_browse）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_install(script_id)</code></h3>
+<div class="desc">
+<p>下载并安装市场脚本。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_installed()</code></h3>
+<div class="desc">
+<p>已安装的市场脚本清单。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_uninstall(market_id)</code></h3>
+<div class="desc">
+<p>卸载市场脚本（删本地脚本 + 清安装记录）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_package(script_id, market_id="", author="", tags="", desc="")</code></h3>
+<div class="desc">
+<p>把本地脚本整理成发布包。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-19" data-title="授权 / 订阅">
+<h2>授权 / 订阅<span class="gcount">6 个接口</span></h2>
+<div class="api-item">
+<h3><code>market_device()</code></h3>
+<div class="desc">
+<p>本机设备号（授权绑定的 uid）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_license(script_id="", force=False)</code></h3>
+<div class="desc">
+<p>查询授权：传 script_id 查单个脚本，不传返回整机授权表。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_my_grants()</code></h3>
+<div class="desc">
+<p>我（本机）已开通的付费脚本。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_feed()</code></h3>
+<div class="desc">
+<p>订阅流（关注的开发者发布的脚本）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_follow(author, action="follow")</code></h3>
+<div class="desc">
+<p>订阅/取消订阅开发者。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_order(script_id, contact="", nickname="")</code></h3>
+<div class="desc">
+<p>付费脚本「我已付款，申请开通」：钱直接进开发者账户，平台不经手。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-20" data-title="开发者 / 维护者">
+<h2>开发者 / 维护者<span class="gcount">10 个接口</span></h2>
+<div class="api-item">
+<h3><code>market_publish_remote(script_id, market_id="", author="", tags="", desc="", paid=False, price="", pay_qr="", pay_name="", secret="", amount=0, days=30)</code></h3>
+<div class="desc">
+<p>发布本地脚本到市场（必须带密钥；付费必填金额+天数+支付宝收款码）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_publish_code(code, name="", market_id="", author="", tags="", desc="", version="1.0.0", paid=False, price="", pay_qr="", pay_name="", secret="", amount=0, days=30)</code></h3>
+<div class="desc">
+<p>发布现写 / 上传的脚本文本（必须带密钥）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_verify_key(secret="")</code></h3>
+<div class="desc">
+<p>校验密钥：返回角色 admin（维护者）/ dev（开发者）与开发者署名。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_dev_scripts(secret="")</code></h3>
+<div class="desc">
+<p>我的脚本（含授权人数 / 待处理申请数）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_dev_grants(secret="", op="list", script_id="", uid="", name="", days=30, note="", date="", expires_at=None, q="")</code></h3>
+<div class="desc">
+<p>授权管理：list / add / renew / set / disable / enable / remove / note。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_dev_orders(secret="", op="list", status="pending", script_id="", order_id="", days=30)</code></h3>
+<div class="desc">
+<p>用户申请：list 待处理 / grant 开通 / cancel 作废。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_dev_takedown(secret="", script_id="")</code></h3>
+<div class="desc">
+<p>下架自己发布的脚本（维护者密钥可下架任意脚本）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_devkey_new(secret="", author="", note="")</code></h3>
+<div class="desc">
+<p>维护者生成开发者密钥（明文只返回一次）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_devkey_list(secret="")</code></h3>
+<div class="desc">
+<p>开发者密钥列表（只回哈希前缀）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_devkey_revoke(secret="", key_hash="")</code></h3>
+<div class="desc">
+<p>吊销开发者密钥（按哈希前缀）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-21" data-title="支付宝当面付">
+<h2>支付宝当面付<span class="gcount">3 个接口</span></h2>
+<div class="api-item">
+<h3><code>market_pay_create(script_id, nickname="", contact="")</code></h3>
+<div class="desc">
+<p>下单付款：开发者配了支付宝商户就返回二维码/收银台，到账自动开通。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_pay_status(order_id)</code></h3>
+<div class="desc">
+<p>查支付订单状态（客户端轮询自动开通）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>market_dev_pay(secret="", op="get", appid="", private_key="", alipay_public_key="", product="precreate", sandbox=False, seller_name="", author="")</code></h3>
+<div class="desc">
+<p>开发者配置自己的支付宝商户参数（私钥由服务端加密存储）。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-22" data-title="姜姜设置 / 权限 / Token">
+<h2>姜姜设置 / 权限 / Token<span class="gcount">17 个接口</span></h2>
+<div class="api-item">
+<h3><code>mcp_chat(msg)</code></h3>
+<div class="desc">
+<p>姜姜对话</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_greeting()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_clear()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_get_config()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_save_config(base_url="", api_key="", model="")</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_get_permission()</code></h3>
+<div class="desc">
+<p>当前权限等级</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_set_permission(level=2)</code></h3>
+<div class="desc">
+<p>主人调整姜姜权限等级（0闲谈 1查询 2操作 3编写 4全权）</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_get_memory()</code></h3>
+<div class="desc">
+<p>对话记忆是否保存</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_set_memory(on=True)</code></h3>
+<div class="desc">
+<p>主人开关对话记忆</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_list_servers()</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_add_server(name, url, desc="")</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_remove_server(name)</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_test_server(name)</code></h3>
+</div>
+<div class="api-item">
+<h3><code>mcp_set_performance(level=1)</code></h3>
+<div class="desc">
+<p>主人调整性能档位：0低省token / 1中标准 / 2高详细+工具调用</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_get_performance()</code></h3>
+<div class="desc">
+<p>当前性能档位</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_get_token_stats()</code></h3>
+<div class="desc">
+<p>已消耗 token + 预算</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>mcp_reset_token_stats()</code></h3>
+<div class="desc">
+<p>清零 token 计数</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-23" data-title="配置 / 资源 / 开关">
+<h2>配置 / 资源 / 开关<span class="gcount">6 个接口</span></h2>
+<div class="api-item">
+<h3><code>set_vip_mode(vip)</code></h3>
+<div class="desc">
+<p>Java 按身份表判定后设置内测优待（放开 3840/3847/3848 商城协议）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>reload_config()</code></h3>
+<div class="desc">
+<p>重新加载物品名称表、神秘商店、成就和活动副本配置（不重启 App）。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>download_cfg(url="")</code></h3>
+<div class="desc">
+<p>下载最新 cfg.data，解析成 JSON 后自动重新加载配置。<br>url 留空时自动从官网 game.html 读取当前资源版本号，取线上最新那份 cfg。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>import_cfg(path="")</code></h3>
+<div class="desc">
+<p>导入本地 cfg 文件（如 Download 目录里的 cfg*.data），解析后重新加载配置。</p>
+</div>
+</div>
+<div class="api-item">
+<h3><code>check_remote_switch(url=None, timeout=8)</code></h3>
+<div class="desc">
+<p>请求微云分享页，解析 window.syncData.shareData.html_content 判断开关值。<br>返回 dict: {"ok": bool, "enabled": bool, "raw": str, "msg": str}</p>
+<ul><li>enabled=True 表示开关=true，允许使用</li><li>enabled=False 表示开关!=true 或请求失败（fail-closed，安全优先）</li></ul>
+</div>
+</div>
+<div class="api-item">
+<h3><code>set_build_config(is_release)</code></h3>
+<div class="desc">
+<p>Java 侧 BuildConfig.DEBUG 解析后调用。<br>Release 模式(is_release=True) → PK 场景强制禁用所有攻击发包；<br>Debug 模式(is_release=False)  → PK 只打日志，不阻断。</p>
+</div>
+</div>
+</section>
+
+<section class="group" id="g-24" data-title="其他">
+<h2>其他<span class="gcount">1 个接口</span></h2>
+<div class="api-item">
+<h3><code>send_raw(proto, hexstr="")</code></h3>
+<div class="desc">
+<p>调试页：按协议号发送原始字节（hex 字符串，可含空格/换行）。</p>
+</div>
+</div>
+</section>
+    <div class="empty" id="empty">没有匹配的接口，换个关键词试试。</div>
+  </article>
+</div></div>
+
+<footer><div class="wrap">神将世界助手 · v1.9.334 · <a href="help.html">使用文档</a> · <a href="index.html#changelog">更新日志</a> · 脚本 API 参考 · 风兮</div></footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q');
+  var hits=document.getElementById('hits');
+  var empty=document.getElementById('empty');
+  var groups=[].slice.call(document.querySelectorAll('.group'));
+  var items=[].slice.call(document.querySelectorAll('.api-item'));
+  var total=items.length;
+  function norm(s){return (s||'').toLowerCase().replace(/\s+/g,' ');}
+  function apply(){
+    var kw=norm(q.value.trim()), shown=0;
+    items.forEach(function(it){
+      var m = !kw || norm(it.textContent).indexOf(kw)>=0;
+      it.classList.toggle('hidden', !m);
+      if(m) shown++;
+    });
+    groups.forEach(function(g){
+      var any = g.querySelectorAll('.api-item:not(.hidden)').length>0;
+      g.classList.toggle('hidden', !any);
+      var link=document.getElementById('toc-'+g.id);
+      if(link) link.parentNode.classList.toggle('hidden', !any);
+    });
+    hits.textContent = kw ? ('匹配 '+shown+' / '+total+' 个接口') : ('共 '+total+' 个接口');
+    empty.classList.toggle('show', kw && shown===0);
+  }
+  q.addEventListener('input', apply);
+  q.addEventListener('search', apply);
+  q.addEventListener('keydown', function(e){ if(e.key==='Escape'){ q.value=''; apply(); }});
+  apply();
+})();
+</script>
 </body>
 </html>

@@ -1,7 +1,8 @@
-name: sync-ios-link
+name: sync-links
 
-# 读取腾讯网盘分享链里的下载链接，写入站点同源的 ios_link.txt，
-# 让 download.html 直接跳到飞书安装包，而不是打开网盘页面。
+# 读取两条「腾讯分享链（中转站）」里的飞书下载链接，写入站点同源的
+# android_link.txt（安卓助手）与 pc_link.txt（Windows 助手），
+# 让 download.html 直接跳到飞书安装包，而不是打开中转站页面。
 # 只接受含 feishu 的链接；解析失败时保留原值，绝不写入图片/无效地址。
 on:
   schedule:
@@ -17,13 +18,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Resolve sharechain link
+      - name: Resolve sharechain links
         run: |
           python3 - <<'PY'
           import re
           import urllib.request
 
-          SHARE = "https://sharechain.qq.com/75572fc7e2865e5540cfd0b7586491f3?qq_aio_chat_type=2"
+          # 风兮：安卓 / Windows 各一条中转站，换成新分享链时只改这里
+          TARGETS = [
+              ("android_link.txt",
+               "https://sharechain.qq.com/75572fc7e2865e5540cfd0b7586491f3?qq_aio_chat_type=2"),
+              ("pc_link.txt",
+               "https://sharechain.qq.com/783a6a7687ec9cc629011208d6261470?qq_aio_chat_type=2"),
+          ]
           UAS = [
               ("desktop",
                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -35,8 +42,8 @@ jobs:
           ]
           BAD_EXT = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".ico", ".css", ".js")
 
-          def fetch(ua):
-              req = urllib.request.Request(SHARE, headers={
+          def fetch(url, ua):
+              req = urllib.request.Request(url, headers={
                   "User-Agent": ua,
                   "Referer": "https://sharechain.qq.com/",
                   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -66,33 +73,33 @@ jobs:
                   return u
               return ""
 
-          link = ""
-          for name, ua in UAS:
-              try:
-                  html = fetch(ua)
-              except Exception as exc:
-                  print("fetch-fail[%s]: %s" % (name, exc))
-                  continue
-              link = pick(html)
-              print("try[%s] html_len=%d resolved=%r" % (name, len(html), link))
+          for name, share in TARGETS:
+              link = ""
+              for tag, ua in UAS:
+                  try:
+                      html = fetch(share, ua)
+                  except Exception as exc:
+                      print("%s try[%s] fetch-fail: %s" % (name, tag, exc))
+                      continue
+                  link = pick(html)
+                  print("%s try[%s] html_len=%d resolved=%r" % (name, tag, len(html), link))
+                  if link:
+                      break
               if link:
-                  break
-
-          if link:
-              open("ios_link.txt", "w", encoding="utf-8").write(link + "\n")
-              print("写入 ios_link.txt:", link)
-          else:
-              print("未解析到飞书链接，保留 ios_link.txt 原值")
+                  open(name, "w", encoding="utf-8").write(link + "\n")
+                  print("写入 %s: %s" % (name, link))
+              else:
+                  print("%s 未解析到飞书链接，保留原值" % name)
           PY
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ios_link.txt
+          git add android_link.txt pc_link.txt
           if git diff --cached --quiet; then
-            echo "ios_link.txt 未变化"
+            echo "链接未变化"
           else
-            git commit -m "chore: 同步网盘下载链接到 ios_link.txt"
+            git commit -m "chore: 同步中转站下载链接（安卓 / Windows）"
             git push
           fi

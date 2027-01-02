@@ -34,13 +34,19 @@
 <script>
 (function () {
   // 下载链路（风兮）：本站不存安装包、也不放直链。
-  // 点击后解析「腾讯云网盘分享」里的飞书安装包链接：优先直读网盘页，
-  // 被跨域挡住时读同源的 ios_link.txt（GitHub Actions 每 10 分钟从网盘同步一次）。
-  var SHARE_KEY = "75572fc7e2865e5540cfd0b7586491f3";
-  var SHARE_URL = "https://sharechain.qq.com/" + SHARE_KEY + "?qq_aio_chat_type=2";
-
-  var isIOS = new URLSearchParams(location.search).get("to") === "ios" ||
-              /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // 点击后解析「腾讯分享链（中转站）」里的飞书安装包链接：
+  //   安卓助手 = 75572fc7e2865e5540cfd0b7586491f3
+  //   Windows 助手 = 783a6a7687ec9cc629011208d6261470
+  // 优先直读中转站页面；被跨域挡住时读同源的 android_link.txt / pc_link.txt
+  //（GitHub Actions 每 10 分钟从两个中转站各同步一次）。
+  var KEYS = {
+    android: "75572fc7e2865e5540cfd0b7586491f3",
+    win: "783a6a7687ec9cc629011208d6261470"
+  };
+  var to = (new URLSearchParams(location.search).get("to") || "").toLowerCase();
+  var isWin = to === "win" || to === "windows" || to === "pc";
+  var SHARE_URL = "https://sharechain.qq.com/" + (isWin ? KEYS.win : KEYS.android) + "?qq_aio_chat_type=2";
+  var LOCAL = isWin ? "pc_link.txt" : "android_link.txt";
 
   var title = document.getElementById("title");
   var msg = document.getElementById("msg");
@@ -48,8 +54,8 @@
   var go = document.getElementById("go");
   var spin = document.getElementById("spin");
 
-  hint.innerHTML = isIOS
-    ? "iOS 安装包为未签名 IPA，下载后需自签（爱思助手 / AltStore / 自有证书）。"
+  hint.innerHTML = isWin
+    ? "Windows 端为免安装单文件 exe（Windows 10 / 11），下载后双击运行；旧版可直接覆盖。"
     : "覆盖安装即可；若文件名变成 .apk.1，重命名为 .apk 再安装。";
 
   function jump(url) {
@@ -60,16 +66,16 @@
   function fail(text) {
     spin.style.display = "none";
     title.textContent = "暂时没拿到下载地址";
-    msg.textContent = text || "可以点下面的按钮打开网盘下载页。";
+    msg.textContent = text || "可以点下面的按钮打开中转站下载页。";
     go.style.display = "inline-block";
     go.href = SHARE_URL;
     go.target = "_blank";
-    go.textContent = "打开网盘下载页";
+    go.textContent = "打开中转站下载页";
   }
 
-  // 1) 同源 ios_link.txt：由 GitHub Actions 每 10 分钟从网盘同步，无跨域问题
+  // 1) 同源 android_link.txt / pc_link.txt：由 GitHub Actions 每 10 分钟同步，无跨域问题
   function fromLocal() {
-    return fetch("ios_link.txt", { cache: "no-store" })
+    return fetch(LOCAL, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.text() : ""; })
       .then(function (t) {
         var s = (t || "").trim();
@@ -78,7 +84,7 @@
       .catch(function () { return ""; });
   }
 
-  // 2) 直接读网盘页（若哪天腾讯放开跨域，这条最快也最新）
+  // 2) 直接读中转站页（若哪天腾讯放开跨域，这条最快也最新）
   function fromShare() {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 3000);
@@ -92,14 +98,14 @@
       .catch(function () { clearTimeout(timer); return ""; });
   }
 
-  title.textContent = "正在获取最新安装包";
-  msg.textContent = "正在解析网盘里的飞书安装包地址…";
+  title.textContent = isWin ? "正在获取 Windows 端最新安装包" : "正在获取 Android 最新安装包";
+  msg.textContent = "正在解析中转站里的飞书安装包地址…";
 
   fromShare().then(function (link) {
     if (link) { jump(link); return; }
     return fromLocal().then(function (link2) {
       if (link2) { jump(link2); return; }
-      fail("下载地址同步中，可先打开网盘页；稍后再点一次本站按钮即可自动跳转。");
+      fail("下载地址同步中，可先打开中转站页面；稍后再点一次本站按钮即可自动跳转。");
     });
   });
 })();

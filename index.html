@@ -85,17 +85,18 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="badge">v1.9.345 · Android / iOS · 2027-01-01</div>
+  <div class="badge">v1.9.345 · Android / Windows · 2027-01-01</div>
   <h1>神将世界助手<br><em>自动副本，轻松日常</em></h1>
   <p>副本、活动、定时任务，一个助手搞定。</p>
   <div class="actions">
     <a class="btn" href="download.html?v=345">下载 Android 最新版 v1.9.345</a>
-    <a class="btn ghost" href="download.html?v=301&to=ios">iOS 安装包（网盘）</a>
+    <a class="btn ghost" href="download.html?to=win">下载 Windows 端助手（PC 版）</a>
     <a class="btn ghost" href="help.html">使用文档</a>
     <a class="btn ghost" href="api.html">脚本 API</a>
   </div>
   <div class="meta">Android 8.0 及以上 · 覆盖安装即可；若文件名变成 <b>.apk.1</b>，重命名为 <b>.apk</b> 再安装。</div>
-  <div class="meta">Android 安装包不放在本站：点下载会解析网盘分享，自动跳到其中的<b>飞书安装包链接</b>（当前 <b>v1.9.345</b>）；iOS 安装包为未签名 IPA（需自签：爱思助手 / AltStore / 自有证书），走网盘动态链接。</div>
+  <div class="meta">Windows 10 / 11 · 免安装单文件 <b>exe</b>，下载后双击运行，旧版直接覆盖。</div>
+  <div class="meta">两端安装包都不放在本站：点下载会解析<b>中转站</b>里的<b>飞书安装包链接</b>并自动跳转（安卓与 Windows 各一条中转站，换包只改飞书里的文件，站点不用改）。</div>
 </div></section>
 
 <div class="wrap">
@@ -111,12 +112,21 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
   <h2 class="section-title" id="changelog">更新日志</h2>
   <p class="section-sub">最近几个版本的主要变化（只列与使用体验相关的部分）。</p>
   <ul class="changelog">
+    <details class="log" open><summary><span class="ver">站点下载入口</span><span class="date">2027-01-02</span></summary>
+      <ul>
+        <li><b>新增 Windows 端助手下载</b>：PC 版为免安装单文件 exe，点「下载 Windows 端助手」即解析中转站里的飞书链接后自动开始下载，旧版直接覆盖。</li>
+        <li><b>下线 iOS 安装包入口</b>（不再提供未签名 IPA），安卓入口保持不变。</li>
+        <li>两端都用同一种下载方式：<b>中转站（腾讯分享链）→ 飞书文件 → 自动跳转下载</b>，以后换包只改飞书里的文件，站点和按钮都不用动；站点每 10 分钟自动同步一次最新链接。</li>
+      </ul>
+    </details>
     <details class="log"><summary><span class="ver">v1.9.338 ~ v1.9.345</span><span class="date">2026-12-27 ~ 2027-01-01</span></summary>
       <ul>
         <li><b>关羽「兵贵神速」大幅提速</b>：修掉重复空转，同一刀现在能命中 2~3 次（原来 1 次），同一副本实测从 769 秒降到 442 秒；训练营自动补内力也一并修好。</li>
         <li><b>新增国家建设插件</b>：状态一览、一键抽奖、贡赋捐献、自动任务一条龙，副本任务与战魂殿武魂按 ID 自动识别。</li>
         <li><b>模式代码重构</b>：模式注册表集中管理，策略 / 蓄力 / 自定义基础拆成独立模块，赵云、鲁肃单独成文件——以后加新模式不用再改主流程。</li>
         <li><b>内置配置随包落盘修复</b>：新增的两份资源 JSON 正确进包并拷到应用私有目录，覆盖安装也不会丢。</li>
+        <li><b>武魂页从「只能看」改成「能操作」</b>（电脑端）：灵炼洗练/替换/精英、魂解品质提升、心法强化·突破·替换·研习·分解、星魂镶嵌/卸下/解锁/合成分解、技能快捷槽装配与升级，全部可以直接在助手面板里点，不用再切回游戏。</li>
+        <li><b>修掉转生武魂升级误报「能量不足」</b>：60 级以上转生武魂的经验是转生档数值，之前按普通档算需求会变成负数导致升不了；现在自动按转生档计算（三端同步修复）。</li>
         <li>若干小修复与稳定性优化。</li>
       </ul>
     </details>
@@ -186,7 +196,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
       </ul></details>
     
     <details class="log"><summary><span class="ver">v1.9.242 ~ v1.9.248</span><span class="date">2026-12-13</span></summary><ul>
-        <li>下载方式调整：<b>Android 安装包回归本站直下</b>（当前 v1.9.248，约 35MB，点「下载最新版」即开始下载）；iOS 未签名 IPA 体积过大，继续走网盘动态链接。</li>
+        <li>下载方式调整：<b>Android 安装包曾回归本站直下</b>（当时 v1.9.248，约 35MB）；现已统一改为中转站 + 飞书动态链接（见顶部站点条目）。</li>
         <li><b>赵云 · 施法确认窗口 1.5s → 8s</b>：原来服务器确认包（1305）晚到 4~10 秒就被判「施法被拒」，一刀白扔还白扣内力；现在按包内 x/y 精确认领本刀子弹，迟到也能救回。实测同一关 16 刀里 5 刀被救回、真被拒仅 2 次，184s 通关 61 杀（改前内力耗尽卡死）。</li>
         <li>被拒退避不再雪崩：等待期间确认包到达即把连续被拒计数归零，但仍等满本轮退避再开火（避免 CD 未转好硬开火反而更慢）。</li>
         <li><b>秣马厉兵提速</b>：走门后不再空等自动切图，撞门确认 0.5s 未切就立刻发过图包，过图从 6~11s 降到 1.5~2.6s，无双关羽整关 <span class="k">124s → 87s</span>。</li>
@@ -206,7 +216,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
     
     <details class="log"><summary><span class="ver">2026-12-12</span><span class="date">下载方式</span></summary><ul>
         <li>下载入口改为 <span class="k">网盘动态链接</span>：点击「下载最新版」后自动读取网盘分享内容里的最新安装包地址（当前指向飞书匿名下载）再跳转；以后换包只改网盘里的链接，网站不用再改。</li>
-        <li>下线本站 iOS IPA 直链（<code>ios/*.ipa</code> 不再作为下载入口），iOS 安装包改为同样的网盘动态链接，仍需自签后安装。</li>
+        <li>下线本站 iOS IPA 直链：安装包一律走中转站里的飞书动态链接，本站只放解析跳转。</li>
         <li>背包扩展续费对齐游戏规则：剩余 6 天以下才能续费，剩余 ≥7 天直接提示不可续费（与游戏内按钮逻辑一致）。</li>
         <li>内置资源继续对齐官方 <span class="k">resVersion 2026121100</span>；游戏客户端已更新至 v2.3.3（兼容该资源版本）。</li>
       </ul></details>
@@ -216,7 +226,7 @@ footer{border-top:1px solid var(--stroke);padding:26px 0 40px;color:var(--dim);f
         <li>背包插件新增「背包扩展」：显示普通 / 时装扩展的剩余天数与到期时间、当前能量余额、7 天（7000 能量）与 14 天（14000 能量）能否续费；选择后按能量续期并回读最新剩余天数。</li>
         <li>内置游戏资源同步至 <span class="k">resVersion 2026121100</span>（12-11 更新），物品表新增 15 条。</li>
         <li>修复状态数据为整数时导致的崩溃：地图 / 名称 / 任务字段统一转字符串后再拼接。</li>
-        <li>iOS 版同步更新至 <span class="k">1.9.232</span>（未签名 IPA）：修复顶栏 / Tab / 版本号出现白色横条、「下线」按钮被右缘裁切的问题，内置资源同步至 <span class="k">2026121100</span>。</li>
+        <li>修复顶栏 / Tab / 版本号出现白色横条、「下线」按钮被右缘裁切的问题，内置资源同步至 <span class="k">2026121100</span>。</li>
       </ul></details>
     
     <details class="log"><summary><span class="ver">v1.9.231</span><span class="date">2026-12-07</span></summary><ul>
